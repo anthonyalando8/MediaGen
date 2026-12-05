@@ -183,6 +183,45 @@ def _sequential_cut_windows(duration_ms: int) -> list[tuple[int, int]]:
     return windows
 
 
+def _close_unresolved_cut_gaps(layers: list[dict]) -> list[dict]:
+    """Drop sequential-cut layers whose stock search found nothing, letting a
+    neighbouring resolved cut cover the gap.
+
+    Montage/sequential-cut beats split one beat into disjoint `in`/`out`
+    windows, each resolved independently. If one window resolves no asset,
+    keeping its layer leaves that window empty — a black hole in the final
+    video. Instead the previous resolved cut's `out` is extended over it (or,
+    for a leading gap, the next cut's `in` is pulled back). Layers without a
+    numeric window, and beats where nothing resolved at all, are left as-is."""
+    def windowed(layer: dict) -> bool:
+        return (layer.get("role") in ("background", "foreground")
+                and bool(((layer.get("source") or {}).get("query") or "").strip())
+                and isinstance(layer.get("out"), (int, float)))
+
+    cuts = [l for l in layers if windowed(l)]
+    if not any(l.get("asset_id") for l in cuts) or all(l.get("asset_id") for l in cuts):
+        return layers
+
+    out: list[dict] = []
+    pending_start: int | float | None = None   # start of a leading unresolved run
+    for layer in layers:
+        if not windowed(layer):
+            out.append(layer)
+            continue
+        if layer.get("asset_id"):
+            if pending_start is not None:
+                layer["in"] = pending_start
+                pending_start = None
+            out.append(layer)
+            continue
+        prev = next((l for l in reversed(out) if windowed(l) and l.get("role") == layer.get("role")), None)
+        if prev is not None:
+            prev["out"] = layer["out"]
+        elif pending_start is None:
+            pending_start = layer.get("in") or 0
+    return out
+
+
 def _synthesize_bare_visual_layers(contract: dict) -> list[dict]:
     """Visuals-only — no HUD, no keyword, no body. "Sequences where only
     visuals tell the story" (design doc). The beat's `body`/`keyword` (still
@@ -1022,6 +1061,7 @@ def build_scene(
                         "relevance": result.get("relevance", 0.0), "query": result.get("query", q),
                         "alternatives": [], "_source_url": result["url"],
                     }
+            c["layers"] = _close_unresolved_cut_gaps(layers)
 
     # Music-ducking envelope (phase 6b — see audio_mix.py's module docstring
     # for exactly what this is and isn't wired up to yet). Computed whenever

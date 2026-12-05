@@ -17,6 +17,7 @@ services:
       target: dev
     volumes:
       - ./apps/api:/app/apps/api
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
       - ./packages:/app/packages
       - /app/node_modules
       - /app/apps/api/node_modules
@@ -41,6 +42,7 @@ services:
       target: dev
     volumes:
       - ./apps/editor:/app/apps/editor
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
       - ./packages:/app/packages
       - /app/node_modules
       - /app/apps/editor/node_modules
