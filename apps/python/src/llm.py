@@ -19,6 +19,9 @@ contract every format must normalise toward, so it stays shared here.
 """
 
 import hashlib
+
+from research import research_notes
+from storycraft import lint_narration, storycraft_block
 import math
 import pathlib
 import json
@@ -277,6 +280,22 @@ def _content_gate(archetype: str, beat: dict) -> bool:
     items = beat.get("items")
     has_items = isinstance(items, (list, tuple)) and len(items) >= 2
 
+    shot = beat.get("shot")
+    if shot is not None:
+        # Directed script (storycraft): the declared visual purpose wins over
+        # the type-affinity budget. A beat whose image IS the point, or that
+        # the script hands to the presenter, never becomes a text card on a
+        # plain background (those synthesizers emit no image layer).
+        if (archetype in _IMAGELESS_ARCHETYPES and shot not in ("text", "data")
+                and not (archetype == "quote_card" and shot == "evidence")):
+            return False
+        if shot == "presenter" and archetype not in _PRESENTER_CAPABLE:
+            return False
+        if archetype == "full_bleed_video" and str(beat.get("era") or "").lower() == "past":
+            # Stock video has no period footage: a "vintage rivets" clip
+            # search returns something modern and unrelated. Stills only.
+            return False
+
     if archetype == "list_card":
         # _derive_list_items needs ≥2 separator-delimited parts to be a real list.
         return has_items or len(_LIST_SEPARATOR_RE.findall(prose)) >= 1
@@ -294,7 +313,93 @@ def _content_gate(archetype: str, beat: dict) -> bool:
         return bool(_QUOTED_RE.search(prose)) or bool(beat.get("attribution"))
     if archetype == "stat_callout":
         return bool(_NUMERAL_RE.search(prose))
+    if archetype in _TWO_SUBJECT_ARCHETYPES and "shot" in beat:
+        # A directed script (storycraft fields present) only gets a
+        # two-panel layout when it names the second subject — otherwise both
+        # panels resolve the same query and "comparison" is two similar
+        # stock photos with a divider. Undirected scripts keep the old rule.
+        return bool(str(beat.get("visual_query_b") or "").strip())
     return True
+
+
+# Archetypes that show two visual subjects at once.
+_TWO_SUBJECT_ARCHETYPES = {"split_screen", "comparison", "pip"}
+
+# Compositions whose synthesizer emits no background image (scene_export:
+# `"source": {}`) — text on the palette background.
+_IMAGELESS_ARCHETYPES = {"quote_card", "stat_callout", "kinetic_type", "stat_band", "anaphora_stack",
+                         "meta_facts", "definition_card", "list_card", "dialogue_card"}
+# Compositions the presenter can be staged into (mirrors presenter.PRESENTER_OK).
+_PRESENTER_CAPABLE = {"title_card", "text_over_dimmed", "lower_third", "kinetic_type", "case_study"}
+
+# Visual direction (storycraft.py `shot`) → composition. Only applied to
+# beats still on the default archetype, and only where the beat can fill it.
+_PERIOD_CUE_RE = re.compile(r"\b(1[0-9]{3}s?|vintage|archival|archive|antique|old|historic|historical|sepia|black and white|period)\b", re.I)
+
+
+def direct_visuals(data: dict, profile=None) -> dict:
+    """Turn each beat's declared visual purpose into composition choices.
+
+    Runs BEFORE assign_composition (which only diversifies beats still on
+    the default archetype), so meaning-driven choices win over the
+    type-affinity budget. Applies to every format — including calm_narrative,
+    which opts out of budget diversification: these are content decisions,
+    not variety for its own sake. Beats without a `shot` are untouched.
+    """
+    from storycraft import SHOTS, ERAS
+    beats = data.get("beats", [])
+    prev_arch = None
+    text_used = False
+    for i, b in enumerate(beats):
+        shot = str(b.get("shot") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if "shot" in b:
+            b["shot"] = shot if shot in SHOTS else ""
+        era = str(b.get("era") or "").strip().lower()
+        if "era" in b:
+            b["era"] = era if era in ERAS else ""
+        qb = str(b.get("visual_query_b") or "").strip()
+        if not qb:
+            b.pop("visual_query_b", None)
+
+        # Period cue on past-era queries, so a 1919 beat looks like 1919.
+        q = str(b.get("visual_query") or "").strip()
+        if b.get("era") == "past" and q and not _PERIOD_CUE_RE.search(q) and shot != "then_now"                 and len(q.split()) <= 4:
+            b["visual_query"] = f"vintage {q}"
+        # A past-era contrast compares two things from the SAME period: both
+        # sides get the cue (then_now's second side is the present by design).
+        if b.get("era") == "past" and qb and shot == "contrast" and not _PERIOD_CUE_RE.search(qb)                 and len(qb.split()) <= 4:
+            qb = f"vintage {qb}"
+            b["visual_query_b"] = qb
+
+        # Camera follows the shot's purpose when the model left it static.
+        cam = str(b.get("camera") or "static")
+        if cam == "static" and shot == "detail":
+            b["camera"] = "push_in"
+        elif cam == "static" and shot == "wide":
+            b["camera"] = "pull_out"
+        if not shot or i == 0 or b.get("archetype", "text_over_dimmed") != "text_over_dimmed":
+            prev_arch = b.get("archetype", "text_over_dimmed")
+            continue
+        content = _is_content_carrying(b)
+        arch = None
+        if shot == "contrast" and qb:
+            arch = "comparison"
+        elif shot == "then_now" and qb:
+            arch = "split_screen"
+        elif shot == "data" and _content_gate("stat_callout", b):
+            arch = "stat_callout"
+        elif shot == "evidence" and _content_gate("quote_card", b):
+            arch = "quote_card"
+        elif shot in ("archival", "evidence"):
+            arch = "lower_third"
+        elif shot == "text" and not text_used:
+            arch, text_used = "kinetic_type", True
+        elif shot in ("wide", "detail", "people") and not content:
+            arch = "bare_visual"
+        if arch and arch != prev_arch:
+            b["archetype"] = arch
+        prev_arch = b.get("archetype", "text_over_dimmed")
+    return data
 
 
 def _candidates_for(beat_type: str, content_safe: bool) -> list[str]:
@@ -543,9 +648,20 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
     per-attempt/per-provider steps rather than smoothly.
     """
     prompt = fmt.prompt.format(topic=topic)
+    # Storytelling layer (storycraft.py): narrative structure menu, craft
+    # rules, factual grounding and per-beat visual direction — appended to
+    # the format's own prompt; still ONE LLM call per attempt.
+    if len(topic) > 300:
+        notes = "The TOPIC text above is the source material. Base every specific on it."
+    else:
+        if progress:
+            progress(0.0, "researching")
+        notes = research_notes(topic)
+    prompt += storycraft_block(topic, fmt.id, notes)
     profile = fmt.profile
     raw = ""
     max_attempts = _SCRIPT_GEN_MAX_ATTEMPTS
+    lint_retried = False
 
     for attempt in range(1, max_attempts + 1):
         print(f"[llm] Generating script (format={fmt.id}, attempt {attempt}/{max_attempts})…")
@@ -563,12 +679,21 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
             # since `type` is what the archetype affinity table and text_intent's
             # pools both key off. Format-gated (variety: {} opts out).
             data = enforce_type_variety(data, profile)
+            data = direct_visuals(data, profile)
             data = assign_composition(data, profile)
             # P2: composition first, so text_intent's archetype fallback sees
             # the FINAL archetypes. Purely additive — every beat gets a
             # deterministic text_intent (or none, → editor legacy mapping).
             assign_text_intent(data.get("beats", []))
             _validate(data, profile)
+            lint = lint_narration(data.get("beats", []))
+            data["narrative_lint"] = lint
+            data["research_chars"] = len(notes) if len(topic) <= 300 else 0
+            if lint["severe"] and not lint_retried and attempt < max_attempts:
+                lint_retried = True  # one rewrite for generic narration, then accept
+                raise ValueError("narration lint: " + "; ".join(lint["issues"]))
+            if lint["issues"]:
+                print(f"[llm]   narration notes: {'; '.join(lint['issues'])}")
             print(f"[llm] ✓ Script OK — \"{data['title']}\"")
             _print_cinematic_summary(data)
             if progress:

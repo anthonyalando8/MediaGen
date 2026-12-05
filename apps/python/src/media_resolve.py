@@ -75,7 +75,9 @@ _PIXABAY  = _ENV.get("PIXABAY_API_KEY", "")
 
 def _get_json(url: str, headers: dict | None = None) -> dict | None:
     try:
-        req = urllib.request.Request(url, headers=headers or {})
+        # Pexels' CDN now rejects urllib's default "Python-urllib/x.y" agent
+        # with 403, which made every Pexels lookup silently miss.
+        req = urllib.request.Request(url, headers={"User-Agent": "SeaBytes/1.0", **(headers or {})})
         with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
             if r.status != 200:
                 return None
@@ -500,6 +502,43 @@ def resolve_visual(
     """
     if not query:
         return None
+    result = _resolve_visual_once(query, mood, mode, allow_illustration, pace, exclude, orientation,
+                                  min_duration_ms, avoid_tokens, camera)
+    if result:
+        return result
+    # Progressive relaxation: stock search is literal, so a precise query
+    # ("industrial steel storage tank vintage photo") can return nothing.
+    # Drop style/period modifiers and the camera framing hint, then keep the
+    # leading nouns, before giving the beat no visual at all.
+    for relaxed in relaxed_queries(query):
+        result = _resolve_visual_once(relaxed, mood, mode, allow_illustration, pace, exclude, orientation,
+                                      min_duration_ms, avoid_tokens, "")
+        if result:
+            print(f"[media] ↳ relaxed \"{query}\" → \"{relaxed}\"")
+            return result
+    print(f"[media] ✗ no visual for \"{query}\"")
+    return None
+
+
+_MODIFIER_WORDS = {"vintage", "photo", "photograph", "archival", "archive", "old", "historic", "historical",
+                   "antique", "sepia", "close", "up", "closeup", "wide", "shot", "aerial", "view", "macro",
+                   "detail", "overhead", "dark", "night", "morning", "dusk", "soft", "focus", "light", "black",
+                   "and", "white", "cinematic", "modern", "today"}
+
+
+def relaxed_queries(query: str) -> list[str]:
+    """Simpler variants of `query`, most specific first, de-duplicated."""
+    words = query.split()
+    core = [w for w in words if w.lower() not in _MODIFIER_WORDS]
+    out = []
+    for cand in (" ".join(core), " ".join(core[:3]), " ".join(core[:2])):
+        if cand and cand.lower() != query.lower() and cand not in out and len(cand.split()) >= 1:
+            out.append(cand)
+    return out
+
+
+def _resolve_visual_once(query, mood, mode, allow_illustration, pace, exclude, orientation,
+                         min_duration_ms, avoid_tokens, camera) -> dict | None:
     mood = mood or []
     target_ar = _TARGET_AR.get(orientation, _TARGET_AR["portrait"])
     framing = _framing_hint(camera, _tokens(query))
@@ -518,11 +557,7 @@ def resolve_visual(
         # No video candidate cleared the bar — fall through to image so the
         # beat still gets a visual.
 
-    result = _best_image_candidate(query, mood, allow_illustration, orientation, target_ar, exclude, avoid_tokens=avoid_tokens)
-    if result:
-        return result
-    print(f"[media] ✗ no visual for \"{query}\"")
-    return None
+    return _best_image_candidate(query, mood, allow_illustration, orientation, target_ar, exclude, avoid_tokens=avoid_tokens)
 
 
 def resolve_image(query: str) -> str | None:

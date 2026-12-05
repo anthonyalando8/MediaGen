@@ -232,6 +232,10 @@ Key commands:
 
 ---
 
+## Script pipeline (`apps/python`)
+
+Topic → script (one LLM call) → TTS → beat contracts → layer synthesis and stock resolution → presenter plan → scene JSON for the editor. Narrative structure, source grounding, narration lint and meaning-driven visual direction are described in [watchability.md](watchability.md).
+
 ## Per-Span Text Animation
 
 `TextSpan` (in `packages/core/src/types/text-span.ts`) can carry:

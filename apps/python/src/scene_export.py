@@ -287,10 +287,13 @@ def _synthesize_split_screen_layers(contract: dict, orientation: str = "portrait
     candidate, so the two panels are related but visually distinct without
     needing a second query field on the beat."""
     q = contract.get("visual_query") or contract.get("keyword", "")
+    # A directed beat names its second subject (then vs now, this vs that);
+    # otherwise both panels share the query (legacy behaviour).
+    qb = (contract.get("visual_query_b") or "").strip() or q
     slot_a, slot_b = ("left", "right") if orientation == "landscape" else ("top", "bottom")
     return [
         {"role": "background", "slot": slot_a, "source": {"query": q}, "fit": "cover", "in": 0, "out": None},
-        {"role": "foreground", "slot": slot_b, "source": {"query": q}, "fit": "cover", "in": 0, "out": None},
+        {"role": "foreground", "slot": slot_b, "source": {"query": qb}, "fit": "cover", "in": 0, "out": None},
     ]
 
 
@@ -312,10 +315,11 @@ def _synthesize_pip_layers(contract: dict) -> list[dict]:
     in the bottom-right corner. Same same-query-different-asset dedup trick
     as split_screen — the two panels are related but never identical."""
     q = contract.get("visual_query") or contract.get("keyword", "")
+    qb = (contract.get("visual_query_b") or "").strip() or q
     return [
         {"role": "background", "source": {"query": q}, "fit": "cover",
          "animation": {"camera": contract.get("camera", "")}, "in": 0, "out": None},
-        {"role": "foreground", "slot": "pip", "source": {"query": q}, "fit": "cover", "in": 0, "out": None},
+        {"role": "foreground", "slot": "pip", "source": {"query": qb}, "fit": "cover", "in": 0, "out": None},
     ]
 
 

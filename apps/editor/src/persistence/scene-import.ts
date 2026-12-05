@@ -52,6 +52,7 @@ import { LINE_H_BODY, fitTextToBox } from "./text/services/layout";
 import { EASE_OUT, eased } from "./text/services/reveal";
 import { textNode, lowerThirdNodes } from "./text/services/nodes";
 import { buildTextRegion } from "./text/build-text-region";
+import * as textRegistry from "./text/registry";
 import { presenterShotChildren, presenterCharacterNode, presenterPlacement, type SceneCast } from "./presenter";
 
 // Back-compat: fitWrappedLines moved to ./text/services/layout. Re-exported
@@ -1354,6 +1355,15 @@ function buildBeatGroupFromLayers(
   // (lifted verbatim from buildBeatGroup) so the beat keeps its tag + headline.
   // Guarded to this archetype so no other archetype — which consumes
   // `keyword` AS its hero text layer — draws it twice.
+  // The text region is built first: when its representation typesets the
+  // keyword itself (a "title" intent → hero-title / accent-headline /
+  // editorial-lede), the chrome headline is skipped so the keyword isn't
+  // drawn twice.
+  const { nodes: textRegionNodes, representationId } = buildTextRegion({
+    beat, archetype, size,
+    startFrame, durationFrames, fps, palette,
+  });
+  const regionDrawsKeyword = !!representationId && (textRegistry.get(representationId)?.fields ?? []).includes("keyword");
   if (archetype === "text_over_dimmed") {
     const colWidth = W - margin * 2;
     const align: "left" | "center" | "right" =
@@ -1377,7 +1387,7 @@ function buildBeatGroupFromLayers(
         ],
       }));
     }
-    if (beat.keyword) {
+    if (beat.keyword && !regionDrawsKeyword) {
       let fs = rolePx("keyword", W, H);
       const keywordFill = beat.accent_override === "spike" ? palette.spike : palette.fg;
       let w = measureText(beat.keyword, fs, 800);
@@ -1405,10 +1415,6 @@ function buildBeatGroupFromLayers(
     }
   }
 
-  const { nodes: textRegionNodes } = buildTextRegion({
-    beat, archetype, size,
-    startFrame, durationFrames, fps, palette,
-  });
   children.push(...textRegionNodes);
 
   if (brand) {

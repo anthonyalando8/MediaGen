@@ -34,6 +34,9 @@ PRESENTER_OK = {"title_card", "text_over_dimmed", "lower_third", "kinetic_type",
                 "anaphora_stack", "definition_card", "quote_card", "meta_facts"}
 # Text-free footage beats where a small inset presenter covers nothing important.
 CORNER_OK = {"broll_montage", "full_bleed_video"}
+# Script visual direction (storycraft.py `shot`): beats where the IMAGE is the
+# point are never restaged or covered; beats marked "presenter" are preferred.
+IMAGE_SHOTS = {"archival", "evidence", "contrast", "then_now", "data", "detail"}
 
 EMOTION_TO_EXPRESSION = {
     "urgent": "focused", "tense": "worried", "hopeful": "happy", "melancholic": "sad",
@@ -177,14 +180,16 @@ def _plan_gestures(beat: dict, beat_idx: int, last_used: list[str], shot: str, e
 def choose_shots(beats: list[dict], mode: str = "auto") -> list[str]:
     n = len(beats)
     arch = [(b.get("archetype") or "text_over_dimmed") for b in beats]
-    ok = [a in PRESENTER_OK for a in arch]
+    shot_dir = [str(b.get("shot") or "") for b in beats]
+    ok = [a in PRESENTER_OK and shot_dir[i] not in IMAGE_SHOTS for i, a in enumerate(arch)]
+    corner_ok = [a in CORNER_OK and shot_dir[i] not in IMAGE_SHOTS for i, a in enumerate(arch)]
     shots = ["off"] * n
     if n == 0:
         return shots
     if mode == "host":
         for i in range(n):
-            shots[i] = "presenter" if ok[i] else ("corner" if arch[i] in CORNER_OK else "off")
-        return shots
+            shots[i] = "presenter" if ok[i] else ("corner" if corner_ok[i] else "off")
+        return _ensure_presenter(shots, arch)
     # Hook: introduce the presenter immediately (or as soon as a beat allows).
     first = next((i for i in range(min(2, n)) if ok[i]), None)
     if first is not None:
@@ -194,10 +199,15 @@ def choose_shots(beats: list[dict], mode: str = "auto") -> list[str]:
     if last is not None and last != first:
         shots[last] = "presenter"
     if mode == "minimal":
-        return shots
+        return _ensure_presenter(shots, arch)
+    target = max(1, round(n * 0.4))
+    # Beats the script itself directed as "presenter" are honoured (the
+    # prompt caps them at 1-3), never making three presenter beats in a row.
+    for i in range(n):
+        if shot_dir[i] == "presenter" and ok[i] and shots[i] == "off"                 and not (i >= 2 and shots[i - 1] == shots[i - 2] == "presenter")                 and not (0 < i < n - 1 and shots[i - 1] == shots[i + 1] == "presenter"):
+            shots[i] = "presenter"
     # Fill to ~40% presenter shots, spread out (never 3 in a row), and drop
     # corner insets on text-free footage beats between presenter shots.
-    target = max(1, round(n * 0.4))
     while sum(s == "presenter" for s in shots) < target:
         best, best_gap = None, -1
         for i in range(n):
@@ -210,9 +220,22 @@ def choose_shots(beats: list[dict], mode: str = "auto") -> list[str]:
             break
         shots[best] = "presenter"
     for i in range(n):
-        if shots[i] == "off" and arch[i] in CORNER_OK:
+        if shots[i] == "off" and corner_ok[i]:
             prev_p = i > 0 and shots[i - 1] == "presenter"
             shots[i] = "corner" if not prev_p else "off"
+    return _ensure_presenter(shots, arch)
+
+
+def _ensure_presenter(shots: list[str], arch: list[str]) -> list[str]:
+    """A requested presenter must appear at least once. If visual direction
+    excluded every beat, fall back to the last (else first) beat whose
+    composition can host a presenter shot, ignoring the image-first rule."""
+    if "presenter" in shots or not shots:
+        return shots
+    for i in list(range(len(shots) - 1, -1, -1)):
+        if arch[i] in PRESENTER_OK:
+            shots[i] = "presenter"
+            break
     return shots
 
 

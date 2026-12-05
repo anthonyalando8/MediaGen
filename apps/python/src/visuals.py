@@ -537,6 +537,12 @@ def _build_beat_contracts(
             "background":      bg,
             "visual_intent":   beat.get("visual_intent", ""),
             "visual_query":    beat.get("visual_query", ""),
+            # Visual direction (storycraft.py): the beat's visual purpose,
+            # its era, and the second subject for two-panel layouts.
+            # Passthrough; absent on undirected scripts.
+            "shot":            beat.get("shot", ""),
+            "era":             beat.get("era", ""),
+            "visual_query_b":  beat.get("visual_query_b", ""),
             # scene/3.0: which composition family this beat belongs to. Every
             # beat defaults to "text_over_dimmed" (see llm.py's
             # _normalise_schema) — today's only archetype, so this is a
