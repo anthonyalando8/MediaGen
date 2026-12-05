@@ -52,14 +52,14 @@ def _cfg() -> dict:
 def _get(params: dict, timeout: float) -> dict:
     url = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt:
+            if e.code != 429 or attempt == 2:
                 raise
-            time.sleep(2.0)  # rate limited: one polite retry
+            time.sleep(2.0 * (attempt + 1))  # rate limited: back off politely
     return {}
 
 
@@ -171,9 +171,12 @@ def research_notes(topic: str) -> str:
             return ""
         pages = []
         for t in titles:  # full-text extracts come back one page per request
+            # No `exchars`: the API caps it at 1,200 characters (the intro
+            # only). The full plain-text extract is trimmed locally instead.
             ex = _get({"action": "query", "prop": "extracts", "explaintext": 1, "exsectionformat": "plain",
-                       "titles": t, "exchars": 12000}, cfg["timeout_s"])
-            pages += [(p.get("title", ""), p.get("extract", "") or "") for p in (ex.get("query") or {}).get("pages", [])]
+                       "titles": t}, cfg["timeout_s"])
+            pages += [(p.get("title", ""), (p.get("extract", "") or "")[:30000])
+                      for p in (ex.get("query") or {}).get("pages", [])]
         notes = select_passages(terms, pages, cfg["max_chars"])
         print(f"[research] {len(notes)} chars of notes from {[t for t, _ in pages]}" if notes
               else f"[research] no relevant source for {topic!r}")

@@ -29,13 +29,18 @@ import { EASE_OUT } from "./text/services/reveal";
 import { textNode, rectNode, centeredTextNodes } from "./text/services/nodes";
 
 export interface ScenePresenter {
-  shot: "presenter" | "corner" | "off";
+  /** "stage": on a lecture-hall beat the presenter is part of the set for the
+   *  whole beat (see ./lecture-hall.ts). */
+  shot: "presenter" | "corner" | "off" | "stage";
   expression?: string;
   energy?: number;
   intensity?: number;
   actions?: { name: string; at: number; speed?: number }[];
   /** Viseme cue string for this beat's VO ("t:viseme[:amp],...", seconds into the VO file). */
   lipsync?: string;
+  /** Optional per-line expression changes (seconds into the beat). Absent →
+   *  one expression for the whole beat. */
+  segments?: { start: number; end: number; expression: string }[];
 }
 export interface SceneCast { presenter?: { variant?: string; mode?: string } }
 
@@ -84,6 +89,25 @@ export function presenterPlacement(shot: "presenter" | "corner", size: { width: 
   return { x: W * 0.5, y: H * 0.5 + CHAR_TOP * s, scale: s };
 }
 
+/** The performance's beats: one per expression segment when the plan has
+ * them (lecture hall: expressions change line by line), else one beat.
+ * Actions are absolute seconds in the spec, so they ride on the first beat. */
+function perfBeats(p: ScenePresenter, durS: number, words: [number, number][]): PerformanceSpec["beats"] {
+  const actions = (p.actions ?? []).filter((a) => a && typeof a.name === "string" && typeof a.at === "number" && a.at < durS);
+  const segs = (p.segments ?? []).filter((s) => s && typeof s.start === "number" && typeof s.end === "number" && s.end > s.start && s.start < durS);
+  if (!segs.length) {
+    return [{ start: 0, end: durS, expression: p.expression ?? "neutral", intensity: p.intensity ?? 1, actions, words }];
+  }
+  return segs.map((s, i) => ({
+    start: i === 0 ? 0 : s.start,
+    end: i === segs.length - 1 ? durS : Math.min(durS, s.end),
+    expression: s.expression || p.expression || "neutral",
+    intensity: p.intensity ?? 1,
+    actions: i === 0 ? actions : [],
+    words: words.filter(([a]) => a >= (i === 0 ? 0 : s.start) && a < s.end),
+  }));
+}
+
 export function presenterCharacterNode(opts: {
   beat: SceneBeat;
   beatIndex: number;
@@ -109,13 +133,7 @@ export function presenterCharacterNode(opts: {
     duration: durS,
     seed: hash(`${beat.id ?? opts.beatIndex}:${opts.variant}`),
     energy: p.energy ?? 1,
-    beats: [{
-      start: 0, end: durS,
-      expression: p.expression ?? "neutral",
-      intensity: p.intensity ?? 1,
-      actions: (p.actions ?? []).filter((a) => a && typeof a.name === "string" && typeof a.at === "number" && a.at < durS),
-      words,
-    }],
+    beats: perfBeats(p, durS, words),
   };
   const channels: any[] = bakePerformance(spec, id);
   const pos = { x: Math.round(place.x), y: Math.round(place.y), z: 0 };

@@ -593,6 +593,13 @@ def _build_beat_contracts(
             "sz_kw":           calc_kw_font_size(beat["keyword"], layout, scene),
             # ▲▲▲ END ▲▲▲
         }
+        # Lines-format sections (expose.py): the spoken lines with their
+        # per-line visual instructions, the section's narrative role, and each
+        # line's [start, end] in the beat's WAV (tts.py). Only when present,
+        # so every other format's scene.json is unchanged.
+        for key in ("lines", "line_times", "role"):
+            if beat.get(key) is not None:
+                contract[key] = beat[key]
         contracts.append(contract)
 
     # ── Inter-beat pass: transition ───────────────────────────────────

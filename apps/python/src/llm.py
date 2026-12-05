@@ -22,6 +22,7 @@ import hashlib
 
 from research import research_notes
 from storycraft import lint_narration, storycraft_block
+import expose
 import math
 import pathlib
 import json
@@ -93,6 +94,9 @@ _ALLOWED_ARCHETYPES = {
     # date/location metadata is unreliable enough that auto-assigning it to
     # arbitrary topics risks nonsense on screen (see scene_export.py).
     "stat_band", "anaphora_stack", "case_study", "meta_facts",
+    # Exposé (expose.py): one persistent lecture-hall stage. Set by
+    # expose.prepare for lines-format scripts only — never by the composer.
+    "lecture_hall",
 }
 
 # Text-bearing vs textless split of the registry above — used by the composer
@@ -106,6 +110,7 @@ _TEXT_BEARING_ARCHETYPES = {
     "definition_card", "list_card", "dialogue_card",  # P3 (opt-in)
     "stat_band", "case_study",                        # P4 (auto-assignable)
     "anaphora_stack", "meta_facts",                   # P4 (opt-in)
+    "lecture_hall",                                   # Exposé (captions + screen slides)
 }
 _TEXTLESS_ARCHETYPES = {
     "bare_visual", "split_screen", "comparison",
@@ -657,11 +662,19 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
         if progress:
             progress(0.0, "researching")
         notes = research_notes(topic)
-    prompt += storycraft_block(topic, fmt.id, notes)
+    # A lines-format (expose.py) carries its own writing and SHOW rules in its
+    # prompt; it gets the structure menu + facts only. Everything else gets
+    # the storycraft block, unchanged.
+    lines_format = getattr(fmt, "narration", "") == "lines"
+    if lines_format:
+        prompt += expose.prompt_block(topic, fmt.id, notes)
+    else:
+        prompt += storycraft_block(topic, fmt.id, notes)
     profile = fmt.profile
     raw = ""
     max_attempts = _SCRIPT_GEN_MAX_ATTEMPTS
     lint_retried = False
+    last_error = ""
 
     for attempt in range(1, max_attempts + 1):
         print(f"[llm] Generating script (format={fmt.id}, attempt {attempt}/{max_attempts})…")
@@ -673,8 +686,15 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
                 progress((_attempt - 1) / max_attempts, f"attempt {_attempt}/{max_attempts} · trying {name}")
 
         try:
-            raw = generate(prompt, on_provider_start=_on_provider_start)
+            # A retry tells the model why the last draft was rejected (same
+            # single call per attempt — just a better-informed one).
+            attempt_prompt = prompt if not last_error else (
+                prompt + f"\n\nYOUR PREVIOUS DRAFT WAS REJECTED: {last_error}\nWrite a new draft that fixes this.\n")
+            raw = generate(attempt_prompt, on_provider_start=_on_provider_start)
             data = _parse_json(raw.strip())
+            if lines_format:
+                data = expose.prepare(data)
+                expose.validate_lines(data, getattr(fmt, "line_words", None))
             # scene/3.0: break up long runs of one beat `type` BEFORE composition,
             # since `type` is what the archetype affinity table and text_intent's
             # pools both key off. Format-gated (variety: {} opts out).
@@ -686,7 +706,8 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
             # deterministic text_intent (or none, → editor legacy mapping).
             assign_text_intent(data.get("beats", []))
             _validate(data, profile)
-            lint = lint_narration(data.get("beats", []))
+            lint = (expose.lint_expose(data.get("beats", []), notes, topic) if lines_format
+                    else lint_narration(data.get("beats", [])))
             data["narrative_lint"] = lint
             data["research_chars"] = len(notes) if len(topic) <= 300 else 0
             if lint["severe"] and not lint_retried and attempt < max_attempts:
@@ -701,6 +722,8 @@ def generate_script(topic: str, fmt, model: str | None = None, progress=None) ->
             return data
         except Exception as e:
             print(f"[llm]   ✗ attempt {attempt} failed: {e}", file=sys.stderr)
+            # Only content problems are worth feeding back (not provider errors).
+            last_error = str(e)[:300] if isinstance(e, (ValueError, KeyError)) else ""
 
     raise RuntimeError(
         f"[llm] Could not get valid JSON from model after {max_attempts} attempts.\n"
@@ -899,6 +922,7 @@ def _parse_json(raw: str) -> dict:
 
     data = json.loads(blob)
     data = _flatten_sections(data)
+    data = expose.lines_to_text(data)   # beats with lines[] get their spoken `text`
     data = _clean_beat_texts(data)
     data = _normalise_schema(data)
     return data

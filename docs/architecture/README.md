@@ -234,7 +234,7 @@ Key commands:
 
 ## Script pipeline (`apps/python`)
 
-Topic → script (one LLM call) → TTS → beat contracts → layer synthesis and stock resolution → presenter plan → scene JSON for the editor. Narrative structure, source grounding, narration lint and meaning-driven visual direction are described in [watchability.md](watchability.md).
+Topic → script (one LLM call) → TTS → beat contracts → layer synthesis and stock resolution → presenter plan → scene JSON for the editor. Narrative structure, source grounding, narration lint and meaning-driven visual direction are described in [watchability.md](watchability.md). The Exposé format (short-line narration on a lecture-hall stage with timed screen slides and camera framings) is described in [expose-lecture-hall.md](expose-lecture-hall.md).
 
 ## Per-Span Text Animation
 

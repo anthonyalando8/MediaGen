@@ -98,7 +98,7 @@ export type TextureSource = ImageTextureSource | VideoTextureSource | VideoFrame
 export async function loadImageTexture(asset: MediaAssetRef): Promise<ImageTextureSource> {
   const response = await fetch(asset.url);
   const blob = await response.blob();
-  const bitmap = await createImageBitmap(blob);
+  const bitmap = isSvg(asset.url, blob) ? await decodeSvg(blob) : await createImageBitmap(blob);
   return {
     kind: "image",
     assetId: asset.id,
@@ -107,6 +107,37 @@ export async function loadImageTexture(asset: MediaAssetRef): Promise<ImageTextu
     bitmap,
     dispose: () => bitmap.close(),
   };
+}
+
+/** True for SVG images: `createImageBitmap(blob)` rejects an `image/svg+xml` blob in Chromium, so those decode through an `<img>` instead. */
+function isSvg(url: string, blob: Blob): boolean {
+  return blob.type.startsWith("image/svg") || url.startsWith("data:image/svg");
+}
+
+/**
+ * Rasterises an SVG blob at its intrinsic size: decode through an `<img>`
+ * (the only decoder that understands SVG), draw it onto a canvas, and take an
+ * ImageBitmap of the canvas. Without this, generated SVG backdrops never load
+ * and their nodes render as nothing.
+ */
+async function decodeSvg(blob: Blob): Promise<ImageBitmap> {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const w = Math.max(1, Math.round(img.naturalWidth || 1024));
+    const h = Math.max(1, Math.round(img.naturalHeight || 1024));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("decodeSvg: no 2d context");
+    ctx.drawImage(img, 0, 0, w, h);
+    return await createImageBitmap(canvas);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 /** One frame's tolerance is `1/(fps)` seconds; "already parked" uses a fraction of that so genuinely distinct export frames are never collapsed, but a no-op re-seek to the current position doesn't wait for a "seeked" that will never fire. */

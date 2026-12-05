@@ -113,6 +113,16 @@ class Format:
     visuals: VisualProfile = field(default_factory=VisualProfile)
     media: MediaPlan = field(default_factory=MediaPlan)
     default_resolve_visuals: bool = True
+    # Authoring unit. "" = one `text` per beat (every format before Exposé).
+    # "lines" = each beat is a SECTION made of short spoken `lines[]`, each
+    # with its own visual (expose.py); words-per-beat gates the section and
+    # `line_words` bounds each line.
+    narration: str = ""
+    line_words: dict = field(default_factory=dict)   # {"min": 1, "max": 10}
+    # Presentation device. "" = per-beat archetypes (composition pipeline).
+    # "lecture_hall" = every section is staged in one persistent hall with a
+    # projection screen (expose.py → scene_export → editor lecture-hall.ts).
+    presentation: str = ""
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -212,6 +222,9 @@ def load_format(prompts_root, format_id: str | None) -> Format:
         visuals=_visual_profile_from(meta),
         media=_media_plan_from(meta),
         default_resolve_visuals=bool(meta.get("default_resolve_visuals", True)),
+        narration=str(meta.get("narration", "") or ""),
+        line_words=dict(meta.get("line_words") or {}),
+        presentation=str(meta.get("presentation", "") or ""),
     )
 
 

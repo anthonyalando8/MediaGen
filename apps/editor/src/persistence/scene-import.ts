@@ -54,6 +54,7 @@ import { textNode, lowerThirdNodes } from "./text/services/nodes";
 import { buildTextRegion } from "./text/build-text-region";
 import * as textRegistry from "./text/registry";
 import { presenterShotChildren, presenterCharacterNode, presenterPlacement, type SceneCast } from "./presenter";
+import { lectureHallChildren, hallBackdropSvg, hallFrontSvg } from "./lecture-hall";
 
 // Back-compat: fitWrappedLines moved to ./text/services/layout. Re-exported
 // here so existing importers (scene-import-text-fit.test.ts) keep resolving
@@ -420,6 +421,10 @@ function wantsBgImage(bg: string | undefined): boolean {
 /** Generate a comp-sized SVG background (grid/lines/gradient) as a data: URL, tinted from the palette. */
 function bgSvgDataUrl(type: string, W: number, H: number, accent: string, bg: string): string {
   const t = type.toLowerCase();
+  // Exposé lecture hall (./lecture-hall.ts): its own vector set, with and
+  // without a presenter's podium.
+  if (t === "hall" || t === "hall_np") return hallBackdropSvg(W, H, accent, t === "hall");
+  if (t === "hall_front" || t === "hall_front_np") return hallFrontSvg(W, H, accent, t === "hall_front");
   // "studio" is an overlay (transparent base) — it sits over the presenter
   // shot's blurred footage; the comp background shows through otherwise.
   const base = t === "studio" ? "" : `<rect width="${W}" height="${H}" fill="${bg}"/>`;
@@ -1556,6 +1561,48 @@ function buildPresenterBeatGroup(
   } as Node;
 }
 
+// ── Lecture hall (Exposé) ────────────────────────────────────────────────────
+
+function buildLectureHallBeatGroup(
+  beat: SceneBeat,
+  beatIndex: number,
+  startFrame: number,
+  durationFrames: number,
+  fps: number,
+  size: { width: number; height: number },
+  palette: { accent: ColorOKLCH; spike: ColorOKLCH; fg: ColorOKLCH },
+  brand: string,
+  presenter: { variant: string; plan: NonNullable<SceneBeat["presenter"]>; voAssetId?: string } | undefined,
+  ensureBgAsset: (type: string) => string,
+  lingerFrames: number,
+  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined,
+  grade: ThemeGrade | null
+): Node {
+  durationFrames = durationFrames + lingerFrames;
+  const np = presenter ? "" : "_np";
+  const children = lectureHallChildren({
+    beat, beatIndex, start: startFrame, duration: durationFrames, fps, size, palette, brand,
+    backdropAssetId: ensureBgAsset(`hall${np}`), frontAssetId: ensureBgAsset(`hall_front${np}`),
+    media: (o, box) => mediaNode(o, box),
+    presenter,
+  });
+  if (grade) children.push(gradeNode(grade, startFrame, durationFrames));
+  return {
+    id: createId(),
+    kind: "group",
+    name: `Beat ${beatIndex + 1} · lecture hall`,
+    transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: 0, anchor: { x: 0, y: 0 } },
+    opacity: 1,
+    blend: "normal",
+    time: { start: toFrame(startFrame), duration: toFrame(durationFrames) },
+    origin: "user",
+    props: {},
+    channels: [],
+    children,
+    ...(transitionIn ? { transitionIn } : {}),
+  } as Node;
+}
+
 // ── Compile ─────────────────────────────────────────────────────────────────
 
 /** Compiles a validated `SceneDoc` into an editable `Project`. */
@@ -1677,7 +1724,11 @@ export function compileSceneToProject(scene: SceneDoc): Project {
     const castVariant = scene.cast?.presenter ? (scene.cast.presenter.variant ?? "presenter") : undefined;
     const pres = castVariant ? beat.presenter : undefined;
     const voId = beat.audio?.asset_id && assetKind.get(beat.audio.asset_id) === "audio" ? beat.audio.asset_id : undefined;
-    const node = pres?.shot === "presenter"
+    const node = archetype === "lecture_hall"
+      ? buildLectureHallBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand,
+          pres && pres.shot !== "off" ? { variant: castVariant!, plan: pres, voAssetId: voId } : undefined,
+          ensureBgAsset, linger, transitionIn, grade)
+      : pres?.shot === "presenter"
       ? buildPresenterBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, castVariant!, footageFor(beat, visual), voId,
           beats[i - 1]?.presenter?.shot !== "presenter", ensureBgAsset, linger, transitionIn, grade)
       : viaLayers

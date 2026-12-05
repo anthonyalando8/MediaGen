@@ -345,11 +345,20 @@ def synthesize(
             spd   = _speed_for_beat(beat, base_speed, scene, voice_profile.pace_map)
             pace  = voice_profile.pace_map.get(scene) or beat.get("pace", "mid")
             print(f"[tts]   Beat {i+1} [pace={pace} speed={spd}]: {text[:60]}…")
-            if elevenlabs is not None:
-                samples, sr = elevenlabs.synthesize(text, voice=chosen_voice, speed=spd, sample_rate=sample_rate)
+            def _say(t: str):
+                if elevenlabs is not None:
+                    return elevenlabs.synthesize(t, voice=chosen_voice, speed=spd, sample_rate=sample_rate)
+                out, rate = kokoro.create(t, voice=chosen_voice, speed=spd, lang="en-us")
+                return np.asarray(out, dtype=np.float32), rate
+
+            if isinstance(beat.get("lines"), list) and beat["lines"]:
+                # Lines-format section (expose.py): one call per spoken line,
+                # joined with deliberate gaps, so each line's exact window in
+                # the beat WAV is known (beat["line_times"]) — the stage plan
+                # cuts visuals on those boundaries. Still ONE wav per beat.
+                samples, sr, beat["line_times"] = _synthesize_lines(beat["lines"], _say)
             else:
-                samples, sr = kokoro.create(text, voice=chosen_voice, speed=spd, lang="en-us")
-                samples = np.asarray(samples, dtype=np.float32)
+                samples, sr = _say(text)
         final_sr = sr
 
         beat_path = out_dir / f"beat_{i}.wav"
@@ -369,6 +378,39 @@ def synthesize(
     duration = len(combined) / final_sr
     print(f"[tts] ✓ voice.wav — {duration:.1f}s  ({len(beat_paths)} beats)")
     return voice_path, beat_paths
+
+
+def _trim_silence(samples: np.ndarray, sr: int, threshold: float = 0.012, pad_s: float = 0.03) -> np.ndarray:
+    """Cut leading/trailing near-silence from one synthesized line, keeping a
+    short pad so consonants aren't clipped."""
+    loud = np.flatnonzero(np.abs(samples) > threshold)
+    if loud.size == 0:
+        return samples
+    pad = int(sr * pad_s)
+    return samples[max(0, loud[0] - pad): min(len(samples), loud[-1] + pad + 1)]
+
+
+def _synthesize_lines(lines: list[dict], say) -> tuple[np.ndarray, int, list[list[float]]]:
+    """Synthesize each line separately and join them with the format's gaps
+    (expose.LINE_GAP_S, or REVEAL_GAP_S after a line marked pause: beat).
+    Returns (samples, sample_rate, [[start_s, end_s] per line])."""
+    from expose import LINE_GAP_S, REVEAL_GAP_S
+    parts: list[np.ndarray] = []
+    times: list[list[float]] = []
+    t = 0.0
+    sr = 24000
+    for i, ln in enumerate(lines):
+        clip, sr = say(str(ln.get("say") or "").replace("*", ""))
+        clip = _trim_silence(np.asarray(clip, dtype=np.float32), sr)
+        start = t
+        parts.append(clip)
+        t += len(clip) / sr
+        times.append([round(start, 3), round(t, 3)])
+        if i < len(lines) - 1:
+            gap = REVEAL_GAP_S if ln.get("pause") == "beat" else LINE_GAP_S
+            parts.append(np.zeros(int(sr * gap), dtype=np.float32))
+            t += int(sr * gap) / sr
+    return (np.concatenate(parts) if parts else np.zeros(1, dtype=np.float32)), sr, times
 
 
 def beat_durations(beat_paths: list[pathlib.Path]) -> list[float]:

@@ -177,6 +177,90 @@ def _plan_gestures(beat: dict, beat_idx: int, last_used: list[str], shot: str, e
     return out
 
 
+# ── Lecture hall (expose.py) ────────────────────────────────────────────────
+# On a lecture-hall beat the presenter is part of the set for the whole
+# section (shot "stage"); the stage plan's camera framings decide when they
+# fill the frame. Gestures follow the plan: a "present" toward the screen
+# when a new slide lands while the presenter is in frame, a line-driven
+# gesture on presenter close-ups. Expressions change per line.
+STAGE_CLOSEUP_POOL = ["emphasize", "lean_in", "shrug", "explain", "point_forward", "nod", "open_arms"]
+_ROLE_EXPRESSION = {"cold_open": "smug", "claim": "determined", "evidence": "focused", "escalation": "determined",
+                    "return": "smug", "payoff": "smug"}
+_NEGATION_RE = re.compile(r"\b(no|not|never|nobody|nothing|didn't|wasn't|isn't|don't|won't)\b", re.I)
+
+
+def _line_expression(ln: dict, role: str, base: str) -> str:
+    say = str(ln.get("say") or "")
+    if say.rstrip().endswith("?"):
+        return "curious" if ln.get("show") == "presenter" else "skeptical"
+    if ln.get("pause") == "beat":
+        return "smug"
+    if _NEGATION_RE.search(say):
+        return "skeptical"
+    if ln.get("show") == "presenter":
+        return _ROLE_EXPRESSION.get(role, base)
+    return base if base not in ("excited", "happy") else _ROLE_EXPRESSION.get(role, "focused")
+
+
+def plan_stage_performance(beat: dict, last_used: list[str], base_expr: str = "focused") -> tuple[list[dict], list[dict]]:
+    """(actions, segments) for a lecture-hall beat, from its stage plan and
+    line timings. Never two gestures within 2.2 s, never the same gesture
+    twice running; segments carry one expression per line (merged runs)."""
+    stage = beat.get("stage") or {}
+    lines = beat.get("lines") or []
+    times = beat.get("line_times") or []
+    dur = (beat.get("duration_ms") or 4000) / 1000.0
+    role = str(beat.get("role") or "")
+    shots = stage.get("shots") or []
+
+    def framing_at(t_ms: float) -> str:
+        return next((s["framing"] for s in shots if s["in"] <= t_ms < s["out"]), "wide")
+
+    moments: list[tuple[float, str]] = []
+    for sl in stage.get("slides") or []:
+        if sl["in"] > 0 and framing_at(sl["in"] + 1) in ("wide", "medium"):
+            moments.append((sl["in"] / 1000.0, "present"))
+    for i, ln in enumerate(lines):
+        if ln.get("show") != "presenter" or i >= len(times):
+            continue
+        txt = str(ln.get("say") or "").strip()
+        first = re.sub(r"[^A-Za-z']", "", txt.split()[0]) if txt else ""
+        lex = next((g for rx, g in LEXICAL if rx.match(first)), None)
+        if txt.endswith("?"):
+            lex = "shrug"
+        moments.append((float(times[i][0]), lex or ""))
+    moments.sort()
+
+    actions: list[dict] = []
+    busy = -9.0
+    pool = list(STAGE_CLOSEUP_POOL)
+    for at, name in moments:
+        start = max(0.05, at - 0.2)
+        if start < busy + 2.2 or start > dur - 0.6:
+            continue
+        if not name or (actions and actions[-1]["name"] == name) or name in last_used[-1:]:
+            name = next((g for g in pool if g not in last_used[-2:] and (not actions or g != actions[-1]["name"])), "nod")
+        if name in pool:
+            pool.remove(name)
+            pool.append(name)
+        actions.append({"name": name, "at": round(start, 2)})
+        last_used.append(name)
+        busy = start + GESTURE_LEN.get(name, 1.5)
+
+    segments: list[dict] = []
+    for i, ln in enumerate(lines):
+        if i >= len(times):
+            break
+        a = float(times[i][0]) if i else 0.0
+        b = float(times[i + 1][0]) if i + 1 < len(times) else dur
+        ex = _line_expression(ln, role, base_expr)
+        if segments and segments[-1]["expression"] == ex:
+            segments[-1]["end"] = round(b, 3)
+        else:
+            segments.append({"start": round(a, 3), "end": round(b, 3), "expression": ex})
+    return actions, segments
+
+
 def choose_shots(beats: list[dict], mode: str = "auto") -> list[str]:
     n = len(beats)
     arch = [(b.get("archetype") or "text_over_dimmed") for b in beats]
@@ -250,6 +334,20 @@ def apply_presenter(scene: dict, beat_wavs: list[pathlib.Path], variant: str | N
     shots = choose_shots(beats, mode)
     last_used: list[str] = []
     for i, b in enumerate(beats):
+        if b.get("archetype") == "lecture_hall":
+            wav = beat_wavs[i] if i < len(beat_wavs) else None
+            expr = _expression(b)
+            actions, segments = plan_stage_performance(b, last_used, expr)
+            b["presenter"] = {
+                "shot": "stage",
+                "expression": segments[0]["expression"] if segments else expr,
+                "energy": round(_energy(b), 2),
+                "intensity": 1.0,
+                "actions": actions,
+                "segments": segments,
+                "lipsync": beat_lipsync(_words(b), wav),
+            }
+            continue
         shot = shots[i]
         if shot == "off":
             b["presenter"] = {"shot": "off"}

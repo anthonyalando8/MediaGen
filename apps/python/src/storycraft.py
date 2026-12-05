@@ -108,6 +108,43 @@ STRUCTURES: dict[str, dict] = {
             "the top item pays off the teaser; close on what the items add up to",
         ],
     },
+    # ── Exposé structures (prompts/formats/expose) ─────────────────────────
+    "chronological_expose": {
+        "label": "Chronological exposé",
+        "use": "a history with a hidden mechanism behind something familiar",
+        "movements": [
+            "cold open: the familiar claim as the world presents it, then the cut-in",
+            "the central claim the video will test, in one short line",
+            "evidence in date order: each step a date, a person, one concrete detail",
+            "escalation: how the steps connect into one mechanism",
+            "return: hold the opening claim up against the evidence",
+            "payoff: a recap or reversal that makes the viewer re-see the opening",
+        ],
+    },
+    "consumer_expose": {
+        "label": "Consumer exposé",
+        "use": "an everyday product, place or habit that was designed around the viewer",
+        "movements": [
+            "cold open: the everyday moment as it is sold to you",
+            "the claim: you think you choose; who actually designed this",
+            "each mechanism: who built it, when, and the one detail that proves it",
+            "escalation: the mechanisms working together",
+            "return: walk the viewer back through what they did, step by step",
+            "payoff: the question or reversal the recap earns",
+        ],
+    },
+    "institutional": {
+        "label": "Institutional investigation",
+        "use": "an institution, system, platform or technology and what it really does",
+        "movements": [
+            "cold open: the official purpose, in its own words",
+            "the claim: what the record shows instead",
+            "evidence: decisions, dates and numbers from the record",
+            "escalation: the incentive that explains the evidence",
+            "return: the official purpose re-read in that light",
+            "payoff: who benefits, who pays, what to watch for",
+        ],
+    },
 }
 
 # Which structures each format may use, in default preference order.
@@ -121,10 +158,17 @@ FORMAT_STRUCTURES: dict[str, list[str]] = {
     "listicle_top5": ["countdown"],
     "howto_steps": ["problem_resolution"],
     "ad_commercial": ["problem_resolution"],
+    "expose": ["chronological_expose", "consumer_expose", "institutional", "investigative", "present_to_past"],
 }
 DEFAULT_STRUCTURES = ["mystery", "present_to_past", "problem_resolution", "chronological"]
 
 _SIGNALS: list[tuple[re.Pattern, str]] = [
+    # Exposé structures first: only the expose format allows them, and there
+    # they should outrank the generic present_to_past on the same "history"
+    # signal. Other formats never see them (scores only cover allowed ids).
+    (re.compile(r"\b(store|shop|shopping|supermarket|mall|buy|buying|price|brand|menu|casino|fast food|restaurant|spend|spending|packag\w*)s?\b", re.I), "consumer_expose"),
+    (re.compile(r"\b(government|bank|police|school|algorithm|platform|insurance|credit|airline|hospital|agency|system)s?\b", re.I), "institutional"),
+    (re.compile(r"\b(history|invented|invention|origin|rise of)\b|\bhow .* (took over|won|changed)\b", re.I), "chronological_expose"),
     (re.compile(r"\b(1[0-9]{3}|20[0-2][0-9])s?\b|\bhistory\b|\bancient\b|\bwho (saved|built|invented|discovered)\b|\bthe (day|night|year)\b", re.I), "present_to_past"),
     (re.compile(r"\b(storm|flood|disaster|sinking|wreck|collapse|war|battle|rescue)\b", re.I), "chronological"),
     (re.compile(r"^(why|how)\b|\bwhy\b|\bhow (do|does|did|can)\b", re.I), "mystery"),
@@ -178,22 +222,26 @@ def _structure_menu(ranked: list[str]) -> str:
     return "\n".join(lines)
 
 
-def storycraft_block(topic: str, format_id: str, research_notes: str = "") -> str:
-    ranked = rank_structures(topic, format_id)
+def facts_block(research_notes: str = "") -> str:
+    """The factual-grounding rule shared by every format's prompt block."""
     if research_notes.strip():
-        facts = (
+        return (
             "SOURCE NOTES (from a reference lookup — use them as your factual basis):\n"
             f"{research_notes.strip()}\n\n"
             "- Specific names, dates, numbers and quotes must come from these notes or from the topic itself.\n"
             "- Use the notes to find the story: a surprising detail, a turning point, a consequence.\n"
             "- If the notes do not cover something, say it in general terms instead of inventing it."
         )
-    else:
-        facts = (
-            "- No source notes are available. Do NOT invent precise names, dates, numbers, ship names or quotes.\n"
-            "  Use only well-established facts; where unsure, stay general (\"that winter\", \"a crew of dozens\").\n"
-            "- If the premise is a legend or a story, tell it as a story — don't dress invented details up as record."
-        )
+    return (
+        "- No source notes are available. Do NOT invent precise names, dates, numbers, ship names or quotes.\n"
+        "  Use only well-established facts; where unsure, stay general (\"that winter\", \"a crew of dozens\").\n"
+        "- If the premise is a legend or a story, tell it as a story — don't dress invented details up as record."
+    )
+
+
+def storycraft_block(topic: str, format_id: str, research_notes: str = "") -> str:
+    ranked = rank_structures(topic, format_id)
+    facts = facts_block(research_notes)
     return f"""
 
 ══════════════════════════════════════════════════════════════════════

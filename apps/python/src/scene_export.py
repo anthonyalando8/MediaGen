@@ -36,6 +36,7 @@ from captions.timeline import attach_to_contracts
 from media_resolve import resolve_visual, download_as_data_url, download_video_as_data_url
 from formats import VisualProfile, MediaPlan
 from audio_mix import compute_ducking_envelope
+from expose import stage_layers, reconcile as reconcile_stage
 
 
 def _wav_data_url(path: pathlib.Path) -> str:
@@ -818,6 +819,8 @@ _ARCHETYPE_SYNTHESIZERS = {
     "anaphora_stack": lambda c, orientation: _synthesize_anaphora_stack_layers(c),
     "case_study": lambda c, orientation: _synthesize_case_study_layers(c),
     "meta_facts": lambda c, orientation: _synthesize_meta_facts_layers(c),
+    # ── Exposé lecture hall (expose.py): timed projection-screen slides ──
+    "lecture_hall": lambda c, orientation: stage_layers(c),
 }
 
 
@@ -919,7 +922,7 @@ def build_scene(
         used_tokens: list[frozenset] = []
 
         def _resolve_and_download(query: str, pace: str, mode_override: str | None = None, min_duration_ms: int | None = None,
-                                   camera: str = ""):
+                                   camera: str = "", orientation: str | None = None):
             """One resolve, with the oversized-video-clip → image fallback.
             Returns (result, data) or None. Mutates `used_visuals`/`used_tokens`.
             `mode_override` — a layer can demand "video" specifically
@@ -932,10 +935,11 @@ def build_scene(
             toward a close/wide framing when the movement implies one and
             the query doesn't already name a framing (see resolve_visual's
             `camera` doc)."""
+            orientation = orientation or media.orientation
             result = resolve_visual(
                 query, mood=media.mood, mode=mode_override or media.mode,
                 allow_illustration=media.allow_illustration, pace=pace,
-                orientation=media.orientation, exclude=used_visuals,
+                orientation=orientation, exclude=used_visuals,
                 min_duration_ms=min_duration_ms, avoid_tokens=used_tokens, camera=camera,
             )
             if not result:
@@ -945,7 +949,7 @@ def build_scene(
             if not data and is_video:
                 result = resolve_visual(query, mood=media.mood, mode="image",
                                          allow_illustration=media.allow_illustration,
-                                         orientation=media.orientation, exclude=used_visuals,
+                                         orientation=orientation, exclude=used_visuals,
                                          avoid_tokens=used_tokens, camera=camera)
                 if not result:
                     return None
@@ -1030,7 +1034,11 @@ def build_scene(
                 layer_out = layer.get("out")
                 layer_in = layer.get("in") or 0
                 layer_window_ms = (layer_out - layer_in) if isinstance(layer_out, (int, float)) else c.get("duration_ms")
-                resolved = _resolve_and_download(q, c.get("pace", ""), mode_override, min_duration_ms=layer_window_ms, camera=c.get("camera", ""))
+                # A layer may ask for its own orientation (the lecture hall's
+                # projection screen is wide even in a portrait video).
+                resolved = _resolve_and_download(q, c.get("pace", ""), mode_override, min_duration_ms=layer_window_ms,
+                                                 camera=c.get("camera", ""),
+                                                 orientation=(layer.get("source") or {}).get("orientation"))
                 if not resolved:
                     continue
                 result, data = resolved
@@ -1065,7 +1073,10 @@ def build_scene(
                         "relevance": result.get("relevance", 0.0), "query": result.get("query", q),
                         "alternatives": [], "_source_url": result["url"],
                     }
-            c["layers"] = _close_unresolved_cut_gaps(layers)
+            if c.get("archetype") == "lecture_hall":
+                reconcile_stage(c)     # slides carry their assets; failed photos repaired
+            else:
+                c["layers"] = _close_unresolved_cut_gaps(layers)
 
     # Music-ducking envelope (phase 6b — see audio_mix.py's module docstring
     # for exactly what this is and isn't wired up to yet). Computed whenever

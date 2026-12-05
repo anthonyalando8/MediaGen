@@ -108,4 +108,12 @@ export interface SceneBeat {
   /** Character presenter staging for this beat (only read when the scene has
    * a `cast`) — see ../presenter.ts and apps/python/src/presenter.py. */
   presenter?: import("../presenter").ScenePresenter;
+  /** Exposé sections (archetype "lecture_hall", apps/python/src/expose.py):
+   * the stage plan — camera framings, screen slides, one-word captions, all
+   * in beat-relative ms — drawn by ../lecture-hall.ts. */
+  stage?: import("../lecture-hall").StagePlan;
+  /** The section's spoken lines and their [start_s, end_s] in the beat VO. */
+  lines?: { say: string; show?: string; [k: string]: unknown }[];
+  line_times?: [number, number][];
+  role?: string;
 }

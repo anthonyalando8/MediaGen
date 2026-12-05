@@ -1,0 +1,40 @@
+id: expose
+label: "Exposé (lecture hall)"
+description: "An investigative story told in short, deliberate spoken lines: a cold open, a claim, evidence in order, an escalation and a payoff. Staged in one lecture hall: the presenter at a podium, the evidence on a projection screen, one-word captions. For histories, consumer and business stories, institutions and technologies."
+
+default_resolve_visuals: true
+
+# Authoring unit: each beat is a SECTION made of short `lines[]`, each line
+# with its own visual (apps/python/src/expose.py). The word gates below apply
+# to a whole section; `line_words` bounds each spoken line.
+narration: lines
+presentation: lecture_hall
+
+beats: { min: 6, max: 11 }
+words_per_beat: { min: 8, max: 75 }
+# Short spoken lines run ~4 words each: 40+ lines can be only ~150 words.
+# The line-count gate (expose.validate_lines) is the real length check.
+total_words: { min: 150, max: 380 }
+line_words: { min: 1, max: 12 }
+require_emphasis: false
+
+# One persistent environment: per-beat archetype diversification and the
+# camera/layout variety gates don't apply (the stage plan varies framing
+# per line instead — see expose.plan_stage).
+variety: {}
+
+voice:
+  style: calm_intense
+
+visuals:
+  hud: none
+  camera_energy: low
+  intensity_curve: flat
+  looseness: 0.0
+  interrupt_max: 0
+  peak_budget: 0
+
+media:
+  mode: image
+  orientation: portrait
+  allow_illustration: true

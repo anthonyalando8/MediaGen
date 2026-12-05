@@ -1,0 +1,146 @@
+Write an EXPOSÉ video script: an investigative story performed by a presenter
+on a lecture-hall stage, with the evidence on a projection screen behind them.
+About 2 to 2.5 minutes. The narration is written for SPOKEN PERFORMANCE: short,
+deliberate lines, one idea each.
+
+TOPIC: "{topic}"
+
+Return ONLY valid JSON. No text before or after. No markdown. No code fences.
+
+{{
+  "title": "max 6 words",
+  "thumbnail": "3-5 word phrase",
+  "style": "cinematic",
+  "global": {{
+    "theme":        "warm_amber | documentary_gritty | cinematic_grain | luxury_minimal | tech_blue",
+    "music_mood":   "minimal | ambient | tense",
+    "voice_style":  "calm_intense",
+    "subject":      "1-3 word concrete noun for the whole story"
+  }},
+  "narrative": {{"structure": "one id from the STRUCTURE list", "question": "the question the video answers", "turn": "the revelation"}},
+  "beats": [
+    {{
+      "id":      "s1",
+      "role":    "cold_open | claim | evidence | escalation | return | payoff",
+      "type":    "hook | insight | tension | truth | flip | climax | payoff",
+      "keyword": "1-3 WORD SECTION TITLE (shown on the screen between slides)",
+      "emotion": "confident | serious | surprised | tense | playful | cold | urgent",
+      "lines": [
+        {{
+          "say":   "the spoken line, usually 2-6 words",
+          "show":  "image | date | figure | quote | text | compare | presenter | hold",
+          "query": "2-4 word LITERAL stock-photo search (image/compare only)",
+          "query_b": "second photo for compare only",
+          "slide": "the words on the screen for date/figure/quote/text",
+          "label": "1-3 word caption under a figure (optional)",
+          "era":   "past | present",
+          "key":   "the ONE word from `say` to flash as a caption",
+          "pause": "beat (a longer pause after this line, for a reveal) or empty"
+        }}
+      ]
+    }}
+  ]
+}}
+
+──────────────────────────────────────────────────────────────────────
+LENGTH — the video runs about 2-2.5 minutes, so the script is LONG:
+  6-11 sections, 60-90 lines in total, 220-360 spoken words.
+  Count your lines before answering. Under 50 lines is rejected.
+──────────────────────────────────────────────────────────────────────
+SECTIONS (the beats)
+──────────────────────────────────────────────────────────────────────
+1. cold_open (3-6 lines): open on the claim AS THE WORLD PRESENTS IT — an
+   advertising line, an official slogan, a common belief — shown on the
+   screen as a "quote" slide. Then the presenter cuts in ("show": "presenter")
+   with a short interruption in its own words — a dry one- or two-word
+   reaction that fits THIS topic. Rhythm: two or three lines of the official
+   claim, then the presenter's reaction. Write your own words; never reuse
+   wording from this prompt.
+2. claim (2-4 lines): what the viewer believes, stated plainly, and the
+   question the video will settle. Direct address is welcome here.
+3. evidence (2-4 sections, 8-14 lines EACH): facts in a compelling order —
+   usually date order. Each step: a date or a name, one concrete detail,
+   a consequence. A date that matters gets its own "date" slide.
+4. escalation (4-8 lines): connect the evidence into one mechanism or
+   contradiction. This is the turn.
+5. return (4-8 lines): hold the opening claim up against the evidence. A
+   recap with deliberate repetition (three lines starting with the same
+   word, each naming a concrete thing the viewer did that the evidence
+   explains) is allowed HERE and only here. The verbs must come from THIS
+   story's evidence.
+6. payoff (2-4 lines): end on a line that makes the viewer re-see the
+   opening. A question is allowed if the video has earned it.
+
+──────────────────────────────────────────────────────────────────────
+WRITING — spoken performance
+──────────────────────────────────────────────────────────────────────
+- A line is usually 2-6 words; up to 10-12 only when a fact needs it. Vary
+  it: a run of three short lines, then a longer one.
+- Every line is a COMPLETE spoken unit — a sentence, or a deliberate
+  fragment that stands on its own ("1937." / "Eye level. Rented." /
+  "Nobody touched it."). NEVER split one sentence across two lines
+  ("The cart was" / "invented in 1937." is wrong).
+- One idea or fact per line. Concrete nouns, strong verbs. No filler words
+  (basically, actually, literally, interestingly, in fact).
+- "you" is part of this format: use it where it lands, not in every line.
+- At most 3 questions in the whole script, each answered or earned.
+- Repetition only as a deliberate callback (the return/payoff may echo the
+  cold open's words). Never restate a fact in different words.
+- No signposting ("let's look at", "now let's", "in this video", "did you
+  know", "here's the thing", "the truth is", "believe it or not").
+- No artificial suspense ("what happened next will shock you").
+- Write numbers and years as digits ("1916", "38%").
+
+──────────────────────────────────────────────────────────────────────
+SHOW — what the camera and the projection screen do on each line
+──────────────────────────────────────────────────────────────────────
+- "image":   a photo on the projection screen. `query` = 2-4 literal words
+             for the thing in the sentence; add "vintage" or a decade for past
+             events ("vintage grocery counter 1910s").
+- "compare": two photos side by side (`query` + `query_b`) when the line
+             compares two things ("the cart in 1937, the cart today").
+- "date":    the date big on the screen (`slide`: "1916").
+- "figure":  a number big on the screen (`slide`: "38%", `label`: "more sales").
+- "quote":   a slogan, claim or quotation on the screen (`slide`, max 8 words).
+- "text":    a 1-4 word title on the screen (`slide`), sparingly.
+- "presenter": cut to the presenter's close-up — direct address, an
+             interruption, a reaction, a revelation. No slide.
+- "hold":    keep the current shot; the line continues the same thought.
+Rules:
+- About one visual change every 1-2 lines; never 3 "hold" lines in a row.
+- 15-25% of lines are "presenter", never 3 in a row.
+- Never the same `query` twice. The photo must show what THIS line says.
+- `key` is one word that appears in `say`: the date, the number, the name,
+  or the word the line hinges on.
+
+──────────────────────────────────────────────────────────────────────
+EXAMPLE (two sections only, and SHORTER than yours must be — a real
+evidence section has 8-14 lines; a different topic — do not reuse its facts)
+──────────────────────────────────────────────────────────────────────
+{{
+  "title": "Who Designed Your Keyboard",
+  "thumbnail": "The Slow Keyboard",
+  "style": "cinematic",
+  "global": {{"theme": "warm_amber", "music_mood": "minimal", "voice_style": "calm_intense", "subject": "typewriter"}},
+  "narrative": {{"structure": "chronological_expose", "question": "Why is QWERTY the layout?", "turn": "It was built for a machine, not for you"}},
+  "beats": [
+    {{"id": "s1", "role": "cold_open", "type": "hook", "keyword": "THE KEYBOARD", "emotion": "playful", "lines": [
+      {{"say": "Your keyboard.", "show": "image", "query": "laptop keyboard closeup", "era": "present", "key": "keyboard", "pause": ""}},
+      {{"say": "Designed for speed.", "show": "quote", "slide": "Designed for speed", "era": "present", "key": "speed", "pause": ""}},
+      {{"say": "Right?", "show": "presenter", "era": "present", "key": "Right", "pause": "beat"}}
+    ]}},
+    {{"id": "s3", "role": "evidence", "type": "insight", "keyword": "THE MACHINE", "emotion": "serious", "lines": [
+      {{"say": "1873.", "show": "date", "slide": "1873", "era": "past", "key": "1873", "pause": ""}},
+      {{"say": "Christopher Sholes sells his typewriter to Remington.", "show": "image", "query": "antique typewriter", "era": "past", "key": "Remington", "pause": ""}},
+      {{"say": "The layout came with it.", "show": "hold", "era": "past", "key": "layout", "pause": ""}},
+      {{"say": "Speed was the problem.", "show": "presenter", "era": "past", "key": "Speed", "pause": ""}},
+      {{"say": "Fast typists jammed the type bars.", "show": "image", "query": "typewriter type bars closeup", "era": "past", "key": "jammed", "pause": ""}},
+      {{"say": "So the common pairs moved apart.", "show": "hold", "era": "past", "key": "apart", "pause": ""}},
+      {{"say": "T and H. E and R.", "show": "text", "slide": "T · H   E · R", "era": "past", "key": "apart", "pause": ""}},
+      {{"say": "The keyboard got slower on purpose.", "show": "presenter", "era": "past", "key": "slower", "pause": "beat"}},
+      {{"say": "Nobody asked the typists.", "show": "hold", "era": "past", "key": "Nobody", "pause": ""}}
+    ]}}
+  ]
+}}
+
+Output the JSON only.
