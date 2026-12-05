@@ -1,6 +1,7 @@
 // apps/editor/src/bootstrap/register-kinds.ts
 import { NodeKindRegistry } from "core";
 import { registerBuiltins } from "nodekinds";
+import { characterKind } from "characters";
 
 /**
  * Creates a fresh NodeKindRegistry with all Phase 1 kinds registered. Called
@@ -12,5 +13,6 @@ import { registerBuiltins } from "nodekinds";
 export function createRegistry(): NodeKindRegistry {
   const registry = new NodeKindRegistry();
   registerBuiltins(registry);
+  registry.register(characterKind);
   return registry;
 }

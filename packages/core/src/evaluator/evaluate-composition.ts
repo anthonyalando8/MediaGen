@@ -28,6 +28,7 @@ export function evaluateComposition(
       throw new Error(`resolveComp("${id}"): no resolveComp supplied — pass one via evaluateComposition's 5th argument`);
     }),
     resolveAsset,
+    audioTracks: comp.audioTracks ?? [],
   };
 
   const parentMatrices = buildParentMatrices(comp.root, frame);

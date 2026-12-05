@@ -604,9 +604,37 @@ export class SceneGraphAdapter {
     container.filters = filter ? [filter] : [];
   }
 
+  /** Cropped views of textures for "cover" inside a sub-frame box (see updateSprite). */
+  private coverCrops = new WeakMap<Texture, { key: string; tex: Texture }>();
+
+  /**
+   * "cover" into a box SMALLER than the comp (split-screen panels, PiP, the
+   * presenter shot's footage screen) must crop the texture to the box — the
+   * scaled sprite would otherwise spill outside its panel over neighbouring
+   * content. A full-frame cover keeps the uncropped texture (the comp edge
+   * already clips it, and Ken Burns zooms rely on the overflow).
+   */
+  private coverCrop(texture: Texture, boxW: number, boxH: number): Texture {
+    const texW = texture.width, texH = texture.height;
+    if (texW <= 2 || texH <= 2 || boxW <= 0 || boxH <= 0) return texture;
+    const s = Math.max(boxW / texW, boxH / texH);
+    const fw = Math.min(texW, boxW / s), fh = Math.min(texH, boxH / s);
+    if (fw >= texW - 0.5 && fh >= texH - 0.5) return texture;
+    const fx = texture.frame.x + (texW - fw) / 2, fy = texture.frame.y + (texH - fh) / 2;
+    const key = `${fx.toFixed(1)},${fy.toFixed(1)},${fw.toFixed(1)},${fh.toFixed(1)}`;
+    const hit = this.coverCrops.get(texture);
+    if (hit && hit.key === key) return hit.tex;
+    if (hit) hit.tex.destroy(false);
+    const tex = new Texture({ source: texture.source, frame: new Rectangle(fx, fy, fw, fh) });
+    this.coverCrops.set(texture, { key, tex });
+    return tex;
+  }
+
   private updateSprite(container: Container, node: Extract<RenderNode, { t: "image" | "video" }>): void {
     const sprite = container.children[0] as Sprite;
-    const texture = this.textures.get(node.tex, this.fps, this.playing);
+    const full = this.textures.get(node.tex, this.fps, this.playing);
+    const subBox = node.fit === "cover" && (node.box.width < this.compSize.width - 1 || node.box.height < this.compSize.height - 1);
+    const texture = subBox ? this.coverCrop(full, node.box.width, node.box.height) : full;
     if (sprite.texture !== texture) sprite.texture = texture;
 
     // Sizes/positions the INNER sprite to `node.box` (its local-space
@@ -829,7 +857,9 @@ export class SceneGraphAdapter {
       }
     }
     if (fill && geom.kind !== "line") {
-      graphics.fill(oklchToHex(fill));
+      // Honour ColorOKLCH.alpha (translucent shading/blush on vector art);
+      // absent alpha keeps the exact previous opaque fill.
+      graphics.fill(fill.alpha === undefined ? oklchToHex(fill) : { color: oklchToHex(fill), alpha: fill.alpha });
     }
     if (stroke) {
       graphics.stroke({ width: stroke.width, color: oklchToHex(stroke.color) });

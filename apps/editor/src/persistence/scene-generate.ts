@@ -116,6 +116,11 @@ interface GenerateOptions {
    * field needed). Used for the product-reveal/CTA poster beats instead of
    * a stock photo search; omit to keep today's all-stock-search behavior. */
   productImageDataUrl?: string;
+  /** Animated character presenter (variant id, e.g. "presenter_maya").
+   * Omitted = no character — generation is exactly as before. */
+  presenter?: string;
+  /** How much the presenter appears: "auto" | "host" (character-led) | "minimal". */
+  presenterMode?: "auto" | "host" | "minimal";
   onProgress?: (p: GenerateProgress) => void;
   signal?: AbortSignal;
   /** Poll interval ms (default 1200). */
@@ -167,6 +172,8 @@ export async function generateScene(opts: GenerateOptions): Promise<{ scene: any
     voiceId,
     orientation,
     productImageDataUrl,
+    presenter,
+    presenterMode,
     onProgress,
     signal,
     pollMs = 1200,
@@ -188,6 +195,7 @@ export async function generateScene(opts: GenerateOptions): Promise<{ scene: any
         ...(voiceId ? { voice_id: voiceId } : {}),
         ...(orientation ? { orientation } : {}),
         ...(productImageDataUrl ? { product_image_data_url: productImageDataUrl } : {}),
+        ...(presenter ? { presenter, presenter_mode: presenterMode ?? "auto" } : {}),
         // At most one of these two — sourcePdfBase64 takes priority
         // server-side if somehow both were set.
         ...(sourcePdfBase64 ? { source_pdf_base64: sourcePdfBase64 } : {}),

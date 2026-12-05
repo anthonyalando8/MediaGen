@@ -65,6 +65,14 @@ const MEDIA_MODES: { id: MediaMode; label: string }[] = [
   { id: "hybrid", label: "Hybrid" },
 ];
 
+const PRESENTERS: { id: string; label: string }[] = [
+  { id: "", label: "None" },
+  { id: "presenter", label: "Alex" },
+  { id: "presenter_maya", label: "Maya" },
+  { id: "presenter_sam", label: "Sam" },
+  { id: "presenter_jo", label: "Jo" },
+];
+
 const ORIENTATIONS: { id: Orientation; label: string }[] = [
   { id: "portrait", label: "Portrait" },
   { id: "landscape", label: "Landscape" },
@@ -143,6 +151,9 @@ function AISceneModalInner() {
   // Voice picker state. voiceId === "" means "Automatic" (today's genre/LLM-driven choice).
   const [voices, setVoices] = useState<VoiceOption[]>([]);
   const [voiceId, setVoiceId] = useState<string>("");
+  // Character presenter: "" = none (today's behaviour).
+  const [presenter, setPresenter] = useState<string>("");
+  const [presenterMode, setPresenterMode] = useState<"auto" | "host" | "minimal">("auto");
   const [previewingVoice, setPreviewingVoice] = useState(false);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -356,6 +367,8 @@ function AISceneModalInner() {
         mediaMode,
         voiceId: voiceId || undefined,
         orientation: orientation || undefined,
+        presenter: presenter || undefined,
+        presenterMode,
         productImageDataUrl: productImageDataUrl || undefined,
         signal: controller.signal,
         onProgress: setProgress,
@@ -376,7 +389,7 @@ function AISceneModalInner() {
     } finally {
       abortRef.current = null;
     }
-  }, [topic, busy, format, mediaMode, voiceId, orientation, productImageDataUrl, inputMode, hasContent, sourceText, sourceKind, sourcePdfBase64, autoFormat]);
+  }, [topic, busy, format, mediaMode, voiceId, orientation, presenter, presenterMode, productImageDataUrl, inputMode, hasContent, sourceText, sourceKind, sourcePdfBase64, autoFormat]);
 
   // ── Asset review: reroll / convert / reject ──────────────────────────────
   const handleReroll = useCallback(async (beatIndex: number, mode?: "image" | "video") => {
@@ -663,6 +676,35 @@ function AISceneModalInner() {
                 >
                   {previewingVoice ? <Loader2 size={14} className="spin" /> : <Play size={14} />}
                 </button>
+              </div>
+
+              {/* Character presenter — optional animated host. */}
+              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
+                Presenter <span style={{ opacity: 0.6, fontWeight: 400 }}>(optional)</span>
+              </label>
+              <div style={{ display: "flex", gap: 7, marginBottom: 16 }}>
+                <select
+                  value={presenter}
+                  onChange={(e) => setPresenter(e.target.value)}
+                  style={{ flex: 1, height: 34, padding: "0 10px", borderRadius: 8,
+                    border: "1px solid var(--border)", background: "var(--surface-0)",
+                    color: "var(--text-0)", fontSize: 12.5, fontFamily: "var(--font-ui)" }}
+                >
+                  {PRESENTERS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+                </select>
+                <select
+                  value={presenterMode}
+                  disabled={!presenter}
+                  onChange={(e) => setPresenterMode(e.target.value as "auto" | "host" | "minimal")}
+                  title="How much the presenter appears"
+                  style={{ width: 150, height: 34, padding: "0 10px", borderRadius: 8,
+                    border: "1px solid var(--border)", background: "var(--surface-0)", opacity: presenter ? 1 : 0.5,
+                    color: "var(--text-0)", fontSize: 12.5, fontFamily: "var(--font-ui)" }}
+                >
+                  <option value="auto">Balanced</option>
+                  <option value="host">Character-led</option>
+                  <option value="minimal">Intro &amp; outro</option>
+                </select>
               </div>
 
               {/* Product photo — optional. Used for the poster (reveal/CTA)

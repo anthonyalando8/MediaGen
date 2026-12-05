@@ -105,4 +105,7 @@ export interface SceneBeat {
   kicker?: string;        // small tracked eyebrow above the headline
   /** Explicit exception for a deliberately motionless rhetorical pause. */
   intentional_hold?: boolean;
+  /** Character presenter staging for this beat (only read when the scene has
+   * a `cast`) — see ../presenter.ts and apps/python/src/presenter.py. */
+  presenter?: import("../presenter").ScenePresenter;
 }

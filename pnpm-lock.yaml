@@ -54,6 +54,9 @@ importers:
 
   apps/editor:
     dependencies:
+      characters:
+        specifier: workspace:*
+        version: link:../../packages/characters
       contract:
         specifier: workspace:*
         version: link:../../packages/contract
@@ -152,9 +155,9 @@ importers:
       core:
         specifier: workspace:*
         version: link:../core
-      renderer-three:
-        specifier: workspace:*
-        version: link:../renderer-three
+      zod:
+        specifier: ^3.23.0
+        version: 3.25.76
     devDependencies:
       typescript:
         specifier: ^5.6.0

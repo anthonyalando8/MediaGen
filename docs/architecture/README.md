@@ -118,6 +118,9 @@ Implementations of the five Phase 1 node kinds: `shape`, `text`, `image`, `video
 - `text.ts` — calls `layout(props, frame)` → `GlyphRun[]`
 - `common.ts` — `layout()`: spans → GlyphRuns with x-offset tracking via canvas `measureText()` and per-span channel sampling via `sampleSpanChannels()`
 
+### `packages/characters`
+The animated presenter, registered as the `character` NodeKind. A vector forward-kinematics rig whose pose params are `props.*` keyframe channels; expressions, gestures and idles migrated from MediaGen's choreography engine; lip-sync resolved at render time from audio tracks (`EvalCtx.audioTracks`). See [character-engine.md](character-engine.md).
+
 ### `packages/effects`
 Effect and transition definitions. Each exports a `PassSpec` (GLSL shader + uniform schema).
 

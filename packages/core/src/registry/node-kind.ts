@@ -13,6 +13,7 @@ import type { ChannelValue } from "../types/keyframe";
 import type { ChannelType } from "../types/channel";
 import type { Node, NodeKindId } from "../types/node";
 import type { Composition } from "../types/composition";
+import type { AudioTrack } from "../types/audio-track";
 import type { RenderNode } from "contract";
 
 /** Describes one animatable property a NodeKind exposes to the timeline/UI. */
@@ -68,6 +69,14 @@ export interface EvalCtx {
    * it entirely.
    */
   resolveAsset?(assetId: Id): { width: number; height: number } | undefined;
+  /**
+   * The evaluated composition's audio tracks (read-only). Lets a kind whose
+   * visuals are driven by audio (the character kind's lip-sync) resolve WHERE
+   * its audio currently sits on the timeline at render time, so dragging or
+   * trimming a voiceover clip keeps the visuals in sync instead of leaving
+   * stale baked keyframes. Optional: absent in contexts without audio.
+   */
+  audioTracks?: readonly AudioTrack[];
 }
 
 /**

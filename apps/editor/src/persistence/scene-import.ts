@@ -52,6 +52,7 @@ import { LINE_H_BODY, fitTextToBox } from "./text/services/layout";
 import { EASE_OUT, eased } from "./text/services/reveal";
 import { textNode, lowerThirdNodes } from "./text/services/nodes";
 import { buildTextRegion } from "./text/build-text-region";
+import { presenterShotChildren, presenterCharacterNode, presenterPlacement, type SceneCast } from "./presenter";
 
 // Back-compat: fitWrappedLines moved to ./text/services/layout. Re-exported
 // here so existing importers (scene-import-text-fit.test.ts) keep resolving
@@ -111,6 +112,9 @@ export interface SceneDoc {
    * same shape, no conversion needed) — see the bgm track construction
    * below. */
   music_automation?: { at_ms: number; gain_db: number }[];
+  /** Optional character presenter (apps/python/src/presenter.py). Absent =
+   * no character anywhere; per-beat staging lives in `beat.presenter`. */
+  cast?: SceneCast;
 }
 
 /** A beat's visual after its asset kind has been resolved against `assets[]`. */
@@ -414,10 +418,18 @@ function wantsBgImage(bg: string | undefined): boolean {
 
 /** Generate a comp-sized SVG background (grid/lines/gradient) as a data: URL, tinted from the palette. */
 function bgSvgDataUrl(type: string, W: number, H: number, accent: string, bg: string): string {
-  const base = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
-  let inner = "";
   const t = type.toLowerCase();
-  if (t === "grid") {
+  // "studio" is an overlay (transparent base) — it sits over the presenter
+  // shot's blurred footage; the comp background shows through otherwise.
+  const base = t === "studio" ? "" : `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  let inner = "";
+  if (t === "studio") {
+    // Presenter-shot backdrop: soft accent glow behind the presenter + a
+    // darker floor band, so the character reads as standing in a set.
+    const land = W > H * 1.05;
+    const cx = land ? 0.79 : 0.5, cy = land ? 0.55 : 0.74;
+    inner = `<defs><radialGradient id="r" cx="${cx}" cy="${cy}" r="${land ? 0.5 : 0.62}"><stop offset="0" stop-color="${accent}" stop-opacity="0.55"/><stop offset="0.45" stop-color="${accent}" stop-opacity="0.22"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#r)"/><rect width="${W}" height="${H}" fill="url(#f)"/>`;
+  } else if (t === "grid") {
     inner = `<defs><pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="${accent}" stroke-opacity="0.12" stroke-width="2"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#p)"/>`;
   } else if (t === "lines") {
     inner = `<defs><pattern id="p" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="23" height="46" fill="${accent}" fill-opacity="0.06"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#p)"/>`;
@@ -1466,6 +1478,78 @@ function buildBeatGroupFromLayers(
   } as Node;
 }
 
+// ── Presenter shot (character-led beat) ─────────────────────────────────────
+
+/** The beat's footage for a presenter shot's screen panel: its resolved
+ * legacy visual, else the first resolved background/foreground layer. */
+function footageFor(beat: SceneBeat, visual: ResolvedVisual | undefined): { assetId: string; kind: "image" | "video" } | undefined {
+  if (visual) return { assetId: visual.assetId, kind: visual.kind };
+  const l = (beat.layers ?? []).find((x) => (x.role === "background" || x.role === "foreground") && x.asset_id && (x.kind === "image" || x.kind === "video"));
+  return l ? { assetId: l.asset_id!, kind: l.kind! } : undefined;
+}
+
+function buildPresenterBeatGroup(
+  beat: SceneBeat,
+  beatIndex: number,
+  startFrame: number,
+  durationFrames: number,
+  fps: number,
+  size: { width: number; height: number },
+  palette: { accent: ColorOKLCH; spike: ColorOKLCH; fg: ColorOKLCH },
+  brand: string,
+  variant: string,
+  footage: { assetId: string; kind: "image" | "video" } | undefined,
+  voAssetId: string | undefined,
+  enter: boolean,
+  ensureBgAsset: (type: string) => string,
+  lingerFrames: number,
+  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined,
+  grade: ThemeGrade | null
+): Node {
+  durationFrames = durationFrames + lingerFrames;
+  const W = size.width, H = size.height;
+  const intensity = typeof beat.intensity === "number" ? Math.max(0, Math.min(1, beat.intensity)) : 0.65;
+  const k = 0.6 + 0.8 * intensity;
+  const children = presenterShotChildren({
+    beat, beatIndex, presenter: beat.presenter!, variant, start: startFrame, duration: durationFrames, fps, size, palette, brand,
+    footage, backdropAssetId: ensureBgAsset("studio"), voAssetId, enter,
+    media: (o, box) => mediaNode(o, box),
+  });
+  const fadeF = Math.min(6, Math.max(2, Math.round(durationFrames * 0.08)));
+  const groupChannels: any[] = [];
+  if (!transitionIn && beatIndex > 0) {
+    groupChannels.push({
+      id: createId(), path: "opacity", type: "scalar" as const,
+      keys: [
+        { frame: toFrame(startFrame), value: 0, interp: "bezier" as const, ...EASE_OUT },
+        { frame: toFrame(startFrame + fadeF), value: 1, interp: "linear" as const },
+      ],
+    });
+  }
+  if ((beat.pattern_interrupt ?? "").toLowerCase() === "slam") {
+    groupChannels.push(...cameraChannels("static", beat.pattern_interrupt, startFrame, durationFrames, W, H, k));
+  }
+  const pi = resolvePatternInterrupt(beat.pattern_interrupt, startFrame, durationFrames, fps, k);
+  const groupEffects: any[] = pi ? [...pi.effects] : [];
+  if (pi?.extraChannels.length) groupChannels.push(...pi.extraChannels);
+  if (grade) children.push(gradeNode(grade, startFrame, durationFrames));
+  return {
+    id: createId(),
+    kind: "group",
+    name: `Beat ${beatIndex + 1} · presenter`,
+    transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: 0, anchor: { x: 0, y: 0 } },
+    opacity: 1,
+    blend: "normal",
+    time: { start: toFrame(startFrame), duration: toFrame(durationFrames) },
+    origin: "user",
+    props: {},
+    channels: groupChannels,
+    children,
+    ...(groupEffects.length ? { effects: groupEffects } : {}),
+    ...(transitionIn ? { transitionIn } : {}),
+  } as Node;
+}
+
 // ── Compile ─────────────────────────────────────────────────────────────────
 
 /** Compiles a validated `SceneDoc` into an editable `Project`. */
@@ -1583,9 +1667,26 @@ export function compileSceneToProject(scene: SceneDoc): Project {
     const viaLayers =
       !!(beat.layers && beat.layers.length > 0) &&
       (archetype !== "text_over_dimmed" || COMPILE_TEXT_OVER_DIMMED_VIA_LAYERS);
-    const node = viaLayers
-      ? buildBeatGroupFromLayers(beat, archetype, i, cursor, durFrames, fps, size, palette, brand, ensureBgAsset, linger, transitionIn, grade)
-      : buildBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, visual, bgAssetId, linger, transitionIn, grade);
+    // Character presenter (opt-in via scene.cast; see ./presenter.ts).
+    const castVariant = scene.cast?.presenter ? (scene.cast.presenter.variant ?? "presenter") : undefined;
+    const pres = castVariant ? beat.presenter : undefined;
+    const voId = beat.audio?.asset_id && assetKind.get(beat.audio.asset_id) === "audio" ? beat.audio.asset_id : undefined;
+    const node = pres?.shot === "presenter"
+      ? buildPresenterBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, castVariant!, footageFor(beat, visual), voId,
+          beats[i - 1]?.presenter?.shot !== "presenter", ensureBgAsset, linger, transitionIn, grade)
+      : viaLayers
+        ? buildBeatGroupFromLayers(beat, archetype, i, cursor, durFrames, fps, size, palette, brand, ensureBgAsset, linger, transitionIn, grade)
+        : buildBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, visual, bgAssetId, linger, transitionIn, grade);
+    if (pres?.shot === "corner" && node.children) {
+      // Inset presenter above the footage, below any adjustment (grade) layer.
+      const ch = presenterCharacterNode({
+        beat, beatIndex: i, presenter: { ...pres, intensity: pres.intensity ?? 0.75 }, variant: castVariant!,
+        start: cursor, duration: durFrames + linger, fps, place: presenterPlacement("corner", size, true),
+        voAssetId: voId, enter: beats[i - 1]?.presenter?.shot !== "presenter",
+      });
+      const gi = node.children.findIndex((c) => (c as { isAdjustment?: boolean }).isAdjustment);
+      node.children.splice(gi < 0 ? node.children.length : gi, 0, ch);
+    }
     root.push(node);
 
     // One voiceover AudioTrack per beat, placed at the beat's start (sequential;

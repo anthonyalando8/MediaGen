@@ -67,6 +67,7 @@ from tts import synthesize, beat_durations, synthesize_preview, ENGLISH_VOICES, 
 from captions.captions import generate_captions
 from captions.timeline import build_timeline, write_timeline
 from scene_export import build_scene
+import presenter as presenter_plan
 from media_resolve import resolve_visual, download_as_data_url, download_video_as_data_url
 from utils import make_run_dir
 import verify_watchability
@@ -221,7 +222,8 @@ def _run_qc(run_dir: pathlib.Path, format_id: str, visuals: VisualProfile, job_i
 
 def _run_pipeline(job_id: str, topic: str, format_id: str, resolve_visuals: bool, media_mode: str | None = None,
                    voice_id: str | None = None, orientation: str | None = None,
-                   product_image_data_url: str | None = None) -> None:
+                   product_image_data_url: str | None = None,
+                   presenter: str | None = None, presenter_mode: str = "auto") -> None:
     started = _time.time()
     LOG.info("job %s · START topic=%r format=%s resolve_visuals=%s media_mode=%s voice_id=%s orientation=%s product_photo=%s",
              job_id[:8], topic, format_id, resolve_visuals, media_mode, voice_id, orientation, bool(product_image_data_url))
@@ -279,6 +281,10 @@ def _run_pipeline(job_id: str, topic: str, format_id: str, resolve_visuals: bool
             product_image_data_url=product_image_data_url,
         )
         scene = json.loads(pathlib.Path(scene_path).read_text(encoding="utf-8"))
+        # Optional character presenter (opt-in; absent = scene unchanged).
+        if presenter and presenter != "none":
+            presenter_plan.apply_presenter(scene, beat_wavs, presenter, presenter_mode)
+            pathlib.Path(scene_path).write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
         qc = _run_qc(run_dir, format_id, fmt.visuals, job_id)
 
         elapsed = round(_time.time() - started, 1)
@@ -372,6 +378,13 @@ class GenerateRequest(BaseModel):
     # mime-sniffing needed here) for a real product photo. None (the
     # default) leaves every visual on stock search, unchanged.
     product_image_data_url: str | None = None
+    # Optional animated character presenter: a variant id from
+    # presenter.VARIANTS ("presenter", "presenter_maya", ...). None/"none"
+    # (the default) generates exactly as before — no character anywhere.
+    presenter: str | None = None
+    # "auto" (hook + outro + ~40% of suitable beats), "host" (character-led:
+    # every suitable beat) or "minimal" (hook + outro only).
+    presenter_mode: str = "auto"
 
 
 class RerollRequest(BaseModel):
@@ -456,8 +469,10 @@ def generate(req: GenerateRequest) -> dict:
     _set(job_id, state="queued", step=0, total_steps=_TOTAL, label="Queued", pct=0,
          format=format_id, created=_time.time())
     _evict_if_needed()
+    if req.presenter and req.presenter != "none" and req.presenter not in presenter_plan.VARIANTS:
+        raise HTTPException(status_code=400, detail=f"Unknown presenter '{req.presenter}'")
     _EXECUTOR.submit(_run_pipeline, job_id, topic, format_id, req.resolve_visuals, req.media_mode, req.voice_id,
-                      req.orientation, req.product_image_data_url)
+                      req.orientation, req.product_image_data_url, req.presenter, req.presenter_mode)
     return {"job_id": job_id}
 
 
