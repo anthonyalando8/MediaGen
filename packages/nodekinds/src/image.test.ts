@@ -32,10 +32,34 @@ describe("imageBox", () => {
     expect(box).toEqual({ x: 0, y: 0, width: 1080, height: 1920 });
   });
 
-  it("contain-fits to the asset's native aspect when dims ARE known (unchanged pre-existing behavior)", () => {
+  it("cover targets the FULL frame even when dims ARE known — updateSprite's own cover math (scene-graph.ts) does the crop-to-fill against this box", () => {
+    // Regression test for a real bug: this used to assert the box was
+    // contain-shrunk to {x:0,y:250,width:1000,height:500} the moment real
+    // dims were known — which made updateSprite's cover scale
+    // (Math.max(boxW/texW, boxH/texH)) degenerate to the same value
+    // contain's Math.min would produce (box aspect == texture aspect), so
+    // "cover" silently behaved like "contain" (letterboxed) instead of
+    // filling the frame and cropping overflow. See The Narrow Bridge audit,
+    // §15/§20, and scene-import.ts's own "intentionally omitted upstream"
+    // width/height workaround comment, which this fix removes the need for.
     const box = imageBox(makeNode({ fit: "cover" }), ctxWithDims(1000, 1000, { width: 2000, height: 1000 }));
+    expect(box).toEqual({ x: 0, y: 0, width: 1000, height: 1000 });
+  });
+
+  it("fill also targets the full frame when dims are known", () => {
+    const box = imageBox(makeNode({ fit: "fill" }), ctxWithDims(1000, 1000, { width: 2000, height: 1000 }));
+    expect(box).toEqual({ x: 0, y: 0, width: 1000, height: 1000 });
+  });
+
+  it("contain still shrinks to the asset's native aspect when dims ARE known (the one fit mode this box computation is actually for)", () => {
+    const box = imageBox(makeNode({ fit: "contain" }), ctxWithDims(1000, 1000, { width: 2000, height: 1000 }));
     // 2:1 asset into a 1000x1000 frame → scale = min(1000/2000, 1000/1000) = 0.5 → 1000x500, centered
     expect(box).toEqual({ x: 0, y: 250, width: 1000, height: 500 });
+  });
+
+  it("contain falls back to the full frame when dims are unknown, same as cover/fill", () => {
+    const box = imageBox(makeNode({ fit: "contain" }), ctxWithDims(1080, 1920));
+    expect(box).toEqual({ x: 0, y: 0, width: 1080, height: 1920 });
   });
 
   it("uses an explicit boxX/Y/W/H override (fractions of frame) when present, ignoring asset dims", () => {

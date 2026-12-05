@@ -337,9 +337,9 @@ describe("hitTestTree", () => {
 describe("computeFitTransform / compToScreen / screenToComp", () => {
   it("contains a portrait composition within a landscape viewport, centered horizontally", () => {
     const fit = computeFitTransform({ width: 1080, height: 1920 }, { width: 1600, height: 1000 });
-    // height-constrained: scale = 1000/1920
-    expect(fit.scale).toBeCloseTo(1000 / 1920);
-    expect(fit.y).toBeCloseTo(0);
+    // height-constrained inside the default 32px safe padding.
+    expect(fit.scale).toBeCloseTo((1000 - 64) / 1920);
+    expect(fit.y).toBeCloseTo(32);
     expect(fit.x).toBeGreaterThan(0);
   });
 

@@ -21,6 +21,11 @@
 
 import type { AudioTrack, Composition } from "core";
 
+/** dB -> linear gain multiplier (0dB = 1.0 = unity). */
+function dbToLinear(db: number): number {
+  return Math.pow(10, db / 20);
+}
+
 /** The subset of `OfflineAudioContext`'s surface this module needs — real browsers' `OfflineAudioContext` satisfies this structurally. */
 export interface OfflineAudioContextLike {
   readonly destination: AudioNode;
@@ -109,14 +114,34 @@ export async function renderCompositionAudio(options: AudioRenderOptions, deps: 
     const startAt = trackStartSec;
     const endAt = trackEndSec;
 
-    if (track.fadeIn > 0 && !effectiveMute) {
+    if (track.gainAutomation && track.gainAutomation.length > 0 && !effectiveMute) {
+      // Ducking envelope — replaces the flat fadeIn/fadeOut ramps below for
+      // this track (see AudioTrack's "KNOWN SIMPLIFICATION" doc). Export
+      // always renders the whole timeline in one pass from t=0, so `startAt`
+      // IS this track's own automation origin directly — no resume/offset
+      // math needed (contrast audio-engine.ts's live-playback counterpart,
+      // which can resume mid-track). `atMs` is track-relative; `gainDb` is
+      // an offset on top of `targetGain` (0dB = unity), ramped linearly
+      // between consecutive keyframes so a flat run reads as a held level.
+      const points = track.gainAutomation
+        .map((kf) => ({ t: startAt + kf.atMs / 1000, v: targetGain * dbToLinear(kf.gainDb) }))
+        .filter((p) => p.t <= endAt);
+      if (points.length > 0) {
+        gain.gain.setValueAtTime(points[0].v, Math.max(startAt, points[0].t));
+        for (let i = 1; i < points.length; i++) {
+          gain.gain.linearRampToValueAtTime(points[i].v, points[i].t);
+        }
+      } else {
+        gain.gain.setValueAtTime(targetGain, startAt);
+      }
+    } else if (track.fadeIn > 0 && !effectiveMute) {
       gain.gain.setValueAtTime(0, startAt);
       gain.gain.linearRampToValueAtTime(targetGain, startAt + track.fadeIn);
     } else {
       gain.gain.setValueAtTime(targetGain, startAt);
     }
 
-    if (track.fadeOut > 0 && !effectiveMute) {
+    if (!(track.gainAutomation && track.gainAutomation.length > 0) && track.fadeOut > 0 && !effectiveMute) {
       gain.gain.setValueAtTime(targetGain, endAt - track.fadeOut);
       gain.gain.linearRampToValueAtTime(0, endAt);
     }

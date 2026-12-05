@@ -61,7 +61,7 @@ from pydantic import BaseModel
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "src"))
 
 from llm import generate_script
-from formats import load_format, list_formats, DEFAULT_FORMAT, MediaPlan
+from formats import load_format, list_formats, DEFAULT_FORMAT, MediaPlan, VisualProfile
 import ingest
 from tts import synthesize, beat_durations, synthesize_preview, ENGLISH_VOICES, _ENGLISH_VOICE_IDS
 from captions.captions import generate_captions
@@ -69,6 +69,7 @@ from captions.timeline import build_timeline, write_timeline
 from scene_export import build_scene
 from media_resolve import resolve_visual, download_as_data_url, download_video_as_data_url
 from utils import make_run_dir
+import verify_watchability
 import json
 
 
@@ -179,6 +180,45 @@ def _apply_script_mood_override(media: MediaPlan, script: dict) -> MediaPlan:
     return dataclasses.replace(media, mood=[music_mood]) if music_mood else media
 
 
+def _run_qc(run_dir: pathlib.Path, format_id: str, visuals: VisualProfile, job_id: str = "") -> dict | None:
+    """Post-generation QC — observability only, never blocks or fails a job.
+    verify_watchability.py was a fully-built check suite (HUD cleanliness,
+    pattern-interrupt adjacency/budget, peak-effect stacking, duration
+    variance, caption alignment, ducking-clock correctness) with zero wiring
+    into the live pipeline; this is that wiring. Format-aware: reads the
+    SAME interrupt_max/peak_budget the format's own VisualProfile already
+    used to shape generation (e.g. documentary's interrupt_max=0,
+    howto_steps' =1), instead of the tool's flat defaults, so a format with
+    a tighter budget is actually checked against ITS budget. A QC bug must
+    never take down a real generation — any failure here is caught and
+    logged, not raised. Returns None only when there's genuinely nothing to
+    check (scene.json missing/no beats) or the QC pass itself errors.
+    """
+    try:
+        interrupt_max = visuals.interrupt_max if visuals.interrupt_max != -1 else verify_watchability.PI_MAX_PER_VIDEO
+        report = verify_watchability.run_checks(
+            run_dir, listicle=format_id in ("listicle_top5", "listicle"),
+            interrupt_max=interrupt_max, peak_budget=visuals.peak_budget,
+        )
+        qc = {
+            "passed": sum(1 for row in report.rows if row[0] == "PASS"),
+            "failed": report.failed,
+            "skipped": sum(1 for row in report.rows if row[0] == "SKIP"),
+            "issues": [{"check": name, "detail": detail} for status, name, detail in report.rows if status == "FAIL"],
+        }
+        if qc["failed"]:
+            LOG.warning("job %s · QC: %d check(s) failed: %s", job_id[:8], qc["failed"], [i["check"] for i in qc["issues"]])
+        else:
+            LOG.info("job %s · QC: %d/%d checks passed", job_id[:8], qc["passed"], qc["passed"] + qc["skipped"])
+        return qc
+    except verify_watchability.RunDirNotUsable as e:
+        LOG.info("job %s · QC skipped: %s", job_id[:8], e)
+        return None
+    except Exception as e:
+        LOG.warning("job %s · QC pass itself errored (non-fatal, generation still succeeded): %s", job_id[:8], e)
+        return None
+
+
 def _run_pipeline(job_id: str, topic: str, format_id: str, resolve_visuals: bool, media_mode: str | None = None,
                    voice_id: str | None = None, orientation: str | None = None,
                    product_image_data_url: str | None = None) -> None:
@@ -239,11 +279,12 @@ def _run_pipeline(job_id: str, topic: str, format_id: str, resolve_visuals: bool
             product_image_data_url=product_image_data_url,
         )
         scene = json.loads(pathlib.Path(scene_path).read_text(encoding="utf-8"))
+        qc = _run_qc(run_dir, format_id, fmt.visuals, job_id)
 
         elapsed = round(_time.time() - started, 1)
         _set(job_id, state="done", step=_TOTAL, total_steps=_TOTAL,
              label="Ready", pct=100, scene=scene,
-             title=script.get("title", topic), format=format_id, elapsed_s=elapsed,
+             title=script.get("title", topic), format=format_id, elapsed_s=elapsed, qc=qc,
              # For /api/scene/reroll: the effective media plan (mood/
              # allow_illustration) and a per-beat "already shown" set so a
              # reroll doesn't just hand back the same top candidate.

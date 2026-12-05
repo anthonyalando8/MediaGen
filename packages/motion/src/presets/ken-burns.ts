@@ -6,10 +6,21 @@ export function kenBurns(ctx: MotionCtx, options: Record<string, number | string
   const scale = (options.scale as number) ?? 1.15;
   const direction = (options.direction as string) ?? "in";
   const easing = (options.easing as string) ?? "ease-in-out";
+  // Position drift accompanying the zoom, in px, ADDED to the end keyframe
+  // (i.e. pass a negative value to drift up/left, matching this preset's
+  // original fixed -20/-10 default). Optional and NOT one of this preset's
+  // exposed MotionControls, so MotionPanel/manual use is unaffected — every
+  // existing manual application of "Ken Burns" keeps the exact same fixed
+  // pixel drift it always has. Scene-import.ts (the AI-generation compiler)
+  // sets these explicitly so the drift scales with frame size/intensity
+  // instead of the same fixed offset on a phone-sized preview and a 4K export.
+  const driftX = (options.driftX as number | undefined) ?? -20;
+  const driftY = (options.driftY as number | undefined) ?? -10;
 
   const { span, transform } = ctx;
   const start = span.start as number;
-  const end = start + (span.duration as number);
+  // TimeSpan end is exclusive; the terminal key must be visible.
+  const end = start + Math.max(1, (span.duration as number) - 1);
   const sx = transform.scale.x;
   const sy = transform.scale.y;
   const px = transform.position.x;
@@ -39,8 +50,8 @@ export function kenBurns(ctx: MotionCtx, options: Record<string, number | string
     {
       id: createId(), path: "transform.position", type: "vec3",
       keys: [
-        { frame: toFrame(start), value: { x: px,      y: py,      z: 0 }, interp: "bezier", outHandle: handle },
-        { frame: toFrame(end),   value: { x: px - 20, y: py - 10, z: 0 }, interp: "bezier", inHandle: inH },
+        { frame: toFrame(start), value: { x: px,           y: py,           z: 0 }, interp: "bezier", outHandle: handle },
+        { frame: toFrame(end),   value: { x: px + driftX,  y: py + driftY,  z: 0 }, interp: "bezier", inHandle: inH },
       ],
     },
   ];

@@ -1,0 +1,36 @@
+{
+  "fps": 30,
+  "total_duration_s": 29.8,
+  "beats": [
+    {
+      "id": "pressure",
+      "duration_ms": 4200,
+      "audio_start_s": 0
+    },
+    {
+      "id": "comparison",
+      "duration_ms": 5200,
+      "audio_start_s": 4.2
+    },
+    {
+      "id": "valve",
+      "duration_ms": 4800,
+      "audio_start_s": 9.4
+    },
+    {
+      "id": "sequence",
+      "duration_ms": 6100,
+      "audio_start_s": 14.2
+    },
+    {
+      "id": "result",
+      "duration_ms": 4400,
+      "audio_start_s": 20.3
+    },
+    {
+      "id": "summary",
+      "duration_ms": 5100,
+      "audio_start_s": 24.7
+    }
+  ]
+}

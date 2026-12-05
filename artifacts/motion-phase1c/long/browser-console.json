@@ -1,0 +1,18 @@
+﻿[
+    {
+        "level":  "warn",
+        "text":  "[SceneGraphAdapter] transitionGroup \"BOHk7qrHqo2a\": rendering its \"to\" side into toTexture while at least one Sprite still has an empty/zero-size texture — this frame\u0027s (and every subsequent frame\u0027s, until it loads) transition blend will show whatever that texture currently holds, likely a black or uninitialized flash. Assets referenced by this transition\u0027s \"to\" side: [{\"assetId\":\"step_3-asset\"}]"
+    },
+    {
+        "level":  "warn",
+        "text":  "[SceneGraphAdapter] transitionGroup \"EFZE1q395T1v\": rendering its \"to\" side into toTexture while at least one Sprite still has an empty/zero-size texture — this frame\u0027s (and every subsequent frame\u0027s, until it loads) transition blend will show whatever that texture currently holds, likely a black or uninitialized flash. Assets referenced by this transition\u0027s \"to\" side: [{\"assetId\":\"step_7-asset\"}]"
+    },
+    {
+        "level":  "warn",
+        "text":  "[SceneGraphAdapter] transitionGroup \"JOkyFvL99KzX\": rendering its \"to\" side into toTexture while at least one Sprite still has an empty/zero-size texture — this frame\u0027s (and every subsequent frame\u0027s, until it loads) transition blend will show whatever that texture currently holds, likely a black or uninitialized flash. Assets referenced by this transition\u0027s \"to\" side: [{\"assetId\":\"step_11-asset\"}]"
+    },
+    {
+        "level":  "warn",
+        "text":  "[SceneGraphAdapter] transitionGroup \"bq5xn2oHggeT\": rendering its \"to\" side into toTexture while at least one Sprite still has an empty/zero-size texture — this frame\u0027s (and every subsequent frame\u0027s, until it loads) transition blend will show whatever that texture currently holds, likely a black or uninitialized flash. Assets referenced by this transition\u0027s \"to\" side: [{\"assetId\":\"step_15-asset\"}]"
+    }
+]

@@ -13,9 +13,21 @@
 # points it at the HOST's Ollama daemon instead of expecting one inside this
 # container — this image does not run an Ollama daemon itself.
 FROM python:3.11-slim AS base
+# The Ollama install script's own curl calls (fetching its ~100s-of-MB Linux
+# binary) have no --max-time/--retry of their own — on a stalled/degraded
+# connection they can hang indefinitely with zero output, unlike the pip
+# install below (which already uses --timeout/--retries for the same class
+# of risk). `timeout 300` + a 3-attempt retry loop bounds each attempt to 5
+# minutes and fails the build loudly instead of hanging for hours.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg curl ca-certificates zstd \
-    && curl -fsSL https://ollama.com/install.sh | sh \
+    && ok=0 \
+    && for i in 1 2 3; do \
+         if timeout 300 sh -c 'curl -fsSL https://ollama.com/install.sh | sh'; then ok=1; break; fi; \
+         echo "[ollama install] attempt $i failed or timed out after 300s, retrying in 5s..." >&2; \
+         sleep 5; \
+       done \
+    && [ "$ok" = 1 ] || { echo "[ollama install] failed after 3 attempts" >&2; exit 1; } \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app/apps/python
 

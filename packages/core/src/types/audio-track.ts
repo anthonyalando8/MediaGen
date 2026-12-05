@@ -32,6 +32,30 @@
 // ----
 // `loop`        : whether the track loops within its [startFrame, endFrame] window
 //
+// GAIN AUTOMATION (ducking)
+// -------------------------
+// `gainAutomation` : optional time-varying gain overlay, e.g. music ducking
+//                    under narration (see apps/python/src/audio_mix.py's
+//                    compute_ducking_envelope, whose {at_ms, gain_db}
+//                    keyframes this shape mirrors directly — no unit
+//                    conversion needed when importing scene.json's
+//                    music_automation). `atMs` is TRACK-relative (0 = this
+//                    track's own startFrame, not the composition origin).
+//                    `gainDb` is a dB OFFSET applied on top of `volume`
+//                    (0dB = unity = "at the track's normal volume", matching
+//                    audio_mix.py's base_db=0 default) — NOT an absolute
+//                    replacement of it. Consecutive keyframes are linearly
+//                    ramped (both audio-engine.ts and export/audio-render.ts
+//                    schedule Web Audio linearRampToValueAtTime between
+//                    them), so a flat run of identical gainDb values reads
+//                    as a held level and a changing run reads as a ramp —
+//                    exactly the attack/hold/release shape
+//                    compute_ducking_envelope already authors. Absent =
+//                    today's flat-volume/fade behavior, byte-for-byte
+//                    unchanged. KNOWN SIMPLIFICATION: a track with BOTH
+//                    gainAutomation AND fadeIn/fadeOut set only honors the
+//                    automation — see audio-engine.ts/audio-render.ts.
+//
 // ID
 // --
 // `id`          : stable opaque identifier — used as the op-log path key
@@ -80,6 +104,12 @@ export interface AudioTrack {
   // ── Layout ───────────────────────────────────────────────────────────
   /** Vertical row in the timeline audio section. */
   lane:        number;
+
+  // ── Gain automation (ducking) ───────────────────────────────────────
+  /** Time-varying gain overlay (e.g. music ducking under narration). See
+   * this file's module doc for the exact semantics. Optional — absent
+   * reproduces today's flat volume/fade behavior unchanged. */
+  gainAutomation?: { atMs: number; gainDb: number }[];
 }
 
 /** Default values for a new audio track. */

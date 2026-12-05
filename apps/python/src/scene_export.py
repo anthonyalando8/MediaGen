@@ -867,21 +867,33 @@ def build_scene(
         # Also shared WITHIN a beat (split_screen's two layers), so its two
         # panels are guaranteed distinct even when they share a query.
         used_visuals: set[str] = set()
+        # Softer companion to used_visuals: provider tag/description token
+        # sets for every visual already selected in this scene, so a
+        # DIFFERENT photo of the same generic scene (not literally the same
+        # asset — used_visuals already catches that) is penalized rather
+        # than landing back-to-back with an earlier beat's visual. See
+        # media_resolve.py's resolve_visual `avoid_tokens` doc.
+        used_tokens: list[frozenset] = []
 
-        def _resolve_and_download(query: str, pace: str, mode_override: str | None = None, min_duration_ms: int | None = None):
+        def _resolve_and_download(query: str, pace: str, mode_override: str | None = None, min_duration_ms: int | None = None,
+                                   camera: str = ""):
             """One resolve, with the oversized-video-clip → image fallback.
-            Returns (result, data) or None. Mutates `used_visuals`.
+            Returns (result, data) or None. Mutates `used_visuals`/`used_tokens`.
             `mode_override` — a layer can demand "video" specifically
             (full_bleed_video) regardless of the format's own media.mode.
             `min_duration_ms` — the ms window this visual needs to cover
             (a layer's own cut length, or the whole beat when unsplit);
             biases video candidate selection toward clips that don't run out
-            before it (see media_resolve.py's resolve_visual doc)."""
+            before it (see media_resolve.py's resolve_visual doc).
+            `camera` — the beat's own camera movement; biases the query
+            toward a close/wide framing when the movement implies one and
+            the query doesn't already name a framing (see resolve_visual's
+            `camera` doc)."""
             result = resolve_visual(
                 query, mood=media.mood, mode=mode_override or media.mode,
                 allow_illustration=media.allow_illustration, pace=pace,
                 orientation=media.orientation, exclude=used_visuals,
-                min_duration_ms=min_duration_ms,
+                min_duration_ms=min_duration_ms, avoid_tokens=used_tokens, camera=camera,
             )
             if not result:
                 return None
@@ -890,7 +902,8 @@ def build_scene(
             if not data and is_video:
                 result = resolve_visual(query, mood=media.mood, mode="image",
                                          allow_illustration=media.allow_illustration,
-                                         orientation=media.orientation, exclude=used_visuals)
+                                         orientation=media.orientation, exclude=used_visuals,
+                                         avoid_tokens=used_tokens, camera=camera)
                 if not result:
                     return None
                 data = download_as_data_url(result["url"])
@@ -899,6 +912,8 @@ def build_scene(
             used_visuals.add(result["url"])
             if result.get("id"):
                 used_visuals.add(result["id"])
+            if result.get("content_tokens"):
+                used_tokens.append(result["content_tokens"])
             return result, data
 
         for i, c in enumerate(contracts):
@@ -913,7 +928,7 @@ def build_scene(
                 q = (c.get("visual_query") or "").strip()
                 if not q:
                     continue
-                resolved = _resolve_and_download(q, c.get("pace", ""), min_duration_ms=c.get("duration_ms"))
+                resolved = _resolve_and_download(q, c.get("pace", ""), min_duration_ms=c.get("duration_ms"), camera=c.get("camera", ""))
                 if not resolved:
                     continue
                 result, data = resolved
@@ -972,7 +987,7 @@ def build_scene(
                 layer_out = layer.get("out")
                 layer_in = layer.get("in") or 0
                 layer_window_ms = (layer_out - layer_in) if isinstance(layer_out, (int, float)) else c.get("duration_ms")
-                resolved = _resolve_and_download(q, c.get("pace", ""), mode_override, min_duration_ms=layer_window_ms)
+                resolved = _resolve_and_download(q, c.get("pace", ""), mode_override, min_duration_ms=layer_window_ms, camera=c.get("camera", ""))
                 if not resolved:
                     continue
                 result, data = resolved
@@ -1052,6 +1067,66 @@ def build_scene(
 
     scene_path = pathlib.Path(out_dir) / "scene.json"
     scene_path.write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Generation-side half of the Phase-1 capability trace. The editor adds
+    # node/channel/reachability evidence when it compiles this scene; this file
+    # preserves exactly what was requested and represented before that boundary.
+    manifest = {
+        "schema": "seabytes/generation-manifest/1",
+        "video_id": scene["video_id"],
+        "scene_schema": scene["schema"],
+        "fps": scene["fps"],
+        "beats": [],
+        "warnings": [],
+    }
+    asset_uses: dict[str, list[str]] = {}
+    camera_run: list[str] = []
+    layout_counts: dict[str, int] = {}
+    for i, beat in enumerate(contracts):
+        bid = beat.get("id") or f"beat_{i + 1}"
+        layers = beat.get("layers") or []
+        requested = [
+            {"role": layer.get("role", ""), "motion": (layer.get("animation") or {}).get("camera") or beat.get("camera") or "static"}
+            for layer in layers
+        ]
+        relevance = (beat.get("visual") or {}).get("relevance")
+        aid = (beat.get("visual") or {}).get("asset_id")
+        if aid:
+            asset_uses.setdefault(aid, []).append(bid)
+        camera = beat.get("camera") or "static"
+        camera_run.append(camera)
+        layout = beat.get("archetype") or beat.get("layout") or "text_over_dimmed"
+        layout_counts[layout] = layout_counts.get(layout, 0) + 1
+        entry = any((layer.get("reveal") or "") not in ("", "none") for layer in layers)
+        continuous = any(r["motion"] not in ("", "none", "static") for r in requested)
+        manifest["beats"].append({
+            "beat_id": bid, "archetype": beat.get("archetype", "text_over_dimmed"),
+            "duration_ms": beat.get("duration_ms", 4000), "layer_roles": [l.get("role") for l in layers],
+            "camera_intent": camera, "transition_intent": beat.get("transition", "cut"),
+            "pattern_interrupt": beat.get("pattern_interrupt") or "", "text_intent": beat.get("text_intent") or "",
+            "requested_motion_per_layer": requested, "asset_relevance": relevance,
+            "phases_represented": {"entry": entry, "internal_or_continuous": continuous, "exit_or_handoff": beat.get("transition", "cut") != "cut"},
+        })
+        dur = float(beat.get("duration_ms") or 0) / 1000.0
+        if dur > 6 and not continuous and not beat.get("intentional_hold"):
+            manifest["warnings"].append({"code": "LONG_STATIC_BEAT", "disposition": "warning", "beat_id": bid})
+        if dur > 10 and not beat.get("intentional_hold"):
+            manifest["warnings"].append({"code": "LONG_BEAT_NO_HOLD", "disposition": "warning", "beat_id": bid})
+        if isinstance(relevance, (int, float)) and relevance < 0.6:
+            manifest["warnings"].append({"code": "ASSET_RELEVANCE_REROLL" if relevance < 0.45 else "ASSET_RELEVANCE_LOW", "disposition": "warning", "beat_id": bid, "value": relevance})
+    for i in range(2, len(camera_run)):
+        if camera_run[i] == camera_run[i - 1] == camera_run[i - 2]:
+            manifest["warnings"].append({"code": "REPEATED_MOTION_FAMILY", "disposition": "warning", "beat_id": contracts[i].get("id") or f"beat_{i + 1}", "value": camera_run[i]})
+    if len(contracts) >= 8:
+        for layout, count in layout_counts.items():
+            if count / len(contracts) > 0.45:
+                manifest["warnings"].append({"code": "LAYOUT_DOMINANCE", "disposition": "warning", "value": {"layout": layout, "count": count}})
+    for aid, ids in asset_uses.items():
+        if len(ids) > 1:
+            manifest["warnings"].append({"code": "DUPLICATE_ASSET", "disposition": "warning", "asset_id": aid, "beat_ids": ids})
+    (pathlib.Path(out_dir) / "generation_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     n_img = sum(1 for a in assets if a["kind"] == "image")
     n_aud = sum(1 for a in assets if a["kind"] == "audio")

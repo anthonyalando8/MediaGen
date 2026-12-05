@@ -1,0 +1,215 @@
+{
+ "S01_cat_MS": {
+  "frames": 83,
+  "speech_frac": 0.77,
+  "mouth_motion_speech": 8.6,
+  "mouth_motion_silence": 2.93,
+  "ctrl_motion_mean": 2.09,
+  "mouth_motion_mean": 7.3,
+  "r_env_vs_mouthdiff@0": 0.24,
+  "best": [
+   2,
+   0.28
+  ],
+  "r_env_vs_mouthdark@0": 0.01,
+  "best_dark": [
+   -6,
+   0.01
+  ],
+  "r_env_vs_ctrldiff@0": 0.2
+ },
+ "S06_wolf_MCU": {
+  "frames": 83,
+  "speech_frac": 0.54,
+  "mouth_motion_speech": 12.55,
+  "mouth_motion_silence": 9.31,
+  "ctrl_motion_mean": 4.04,
+  "mouth_motion_mean": 11.07,
+  "r_env_vs_mouthdiff@0": -0.04,
+  "best": [
+   -4,
+   0.16
+  ],
+  "r_env_vs_mouthdark@0": -0.03,
+  "best_dark": [
+   0,
+   -0.03
+  ],
+  "r_env_vs_ctrldiff@0": -0.29
+ },
+ "S10_wolf_CU": {
+  "frames": 47,
+  "speech_frac": 0.79,
+  "mouth_motion_speech": 14.08,
+  "mouth_motion_silence": 6.46,
+  "ctrl_motion_mean": 3.81,
+  "mouth_motion_mean": 12.46,
+  "r_env_vs_mouthdiff@0": 0.19,
+  "best": [
+   -3,
+   0.33
+  ],
+  "r_env_vs_mouthdark@0": 0.36,
+  "best_dark": [
+   0,
+   0.36
+  ],
+  "r_env_vs_ctrldiff@0": 0.22
+ },
+ "S11_wolf_XCU": {
+  "frames": 49,
+  "speech_frac": 0.8,
+  "mouth_motion_speech": 13.36,
+  "mouth_motion_silence": 2.72,
+  "ctrl_motion_mean": 1.07,
+  "mouth_motion_mean": 11.19,
+  "r_env_vs_mouthdiff@0": 0.07,
+  "best": [
+   1,
+   0.23
+  ],
+  "r_env_vs_mouthdark@0": 0.62,
+  "best_dark": [
+   0,
+   0.62
+  ],
+  "r_env_vs_ctrldiff@0": 0.26
+ },
+ "S13_cat_vs_wolf": {
+  "frames": 95,
+  "speech_frac": 0.33,
+  "mouth_motion_speech": 12.58,
+  "mouth_motion_silence": 1.51,
+  "ctrl_motion_mean": 2.79,
+  "mouth_motion_mean": 5.12,
+  "r_env_vs_mouthdiff@0": -0.22,
+  "best": [
+   -1,
+   -0.17
+  ],
+  "r_env_vs_mouthdark@0": -0.4,
+  "best_dark": [
+   6,
+   -0.23
+  ],
+  "r_env_vs_ctrldiff@0": -0.18,
+  "other_char_mouth_motion_mean": 1.69,
+  "r_env_vs_other_mouth@0": -0.23
+ },
+ "S15_wolf_vs_cat": {
+  "frames": 48,
+  "speech_frac": 0.54,
+  "mouth_motion_speech": 0.02,
+  "mouth_motion_silence": 0.05,
+  "ctrl_motion_mean": 0.04,
+  "mouth_motion_mean": 0.04,
+  "r_env_vs_mouthdiff@0": -0.17,
+  "best": [
+   5,
+   0.46
+  ],
+  "r_env_vs_mouthdark@0": -0.15,
+  "best_dark": [
+   6,
+   0.05
+  ],
+  "r_env_vs_ctrldiff@0": -0.13,
+  "other_char_mouth_motion_mean": 5.13,
+  "r_env_vs_other_mouth@0": -0.02
+ },
+ "S20_wolf_CU": {
+  "frames": 59,
+  "speech_frac": 0.71,
+  "mouth_motion_speech": 16.09,
+  "mouth_motion_silence": 4.57,
+  "ctrl_motion_mean": 6.39,
+  "mouth_motion_mean": 12.77,
+  "r_env_vs_mouthdiff@0": 0.29,
+  "best": [
+   -2,
+   0.32
+  ],
+  "r_env_vs_mouthdark@0": 0.43,
+  "best_dark": [
+   0,
+   0.43
+  ],
+  "r_env_vs_ctrldiff@0": 0.19
+ },
+ "S25_wolf_CU": {
+  "frames": 31,
+  "speech_frac": 0.87,
+  "mouth_motion_speech": 11.85,
+  "mouth_motion_silence": 0.06,
+  "ctrl_motion_mean": 7.82,
+  "mouth_motion_mean": 10.33,
+  "r_env_vs_mouthdiff@0": 0.1,
+  "best": [
+   -4,
+   0.29
+  ],
+  "r_env_vs_mouthdark@0": -0.38,
+  "best_dark": [
+   -5,
+   0.54
+  ],
+  "r_env_vs_ctrldiff@0": 0.16
+ },
+ "S40_wolf_CU_low": {
+  "frames": 32,
+  "speech_frac": 0.56,
+  "mouth_motion_speech": 14.71,
+  "mouth_motion_silence": 7.36,
+  "ctrl_motion_mean": 3.08,
+  "mouth_motion_mean": 11.5,
+  "r_env_vs_mouthdiff@0": 0.1,
+  "best": [
+   -5,
+   0.24
+  ],
+  "r_env_vs_mouthdark@0": 0.13,
+  "best_dark": [
+   -6,
+   0.67
+  ],
+  "r_env_vs_ctrldiff@0": 0.14
+ },
+ "S50_wolf_CU": {
+  "frames": 52,
+  "speech_frac": 0.17,
+  "mouth_motion_speech": 9.9,
+  "mouth_motion_silence": 4.84,
+  "ctrl_motion_mean": 0.58,
+  "mouth_motion_mean": 5.72,
+  "r_env_vs_mouthdiff@0": 0.28,
+  "best": [
+   2,
+   0.57
+  ],
+  "r_env_vs_mouthdark@0": 0.64,
+  "best_dark": [
+   1,
+   0.71
+  ],
+  "r_env_vs_ctrldiff@0": 0.15
+ },
+ "S51_wolf_XCU": {
+  "frames": 92,
+  "speech_frac": 0.63,
+  "mouth_motion_speech": 8.35,
+  "mouth_motion_silence": 6.41,
+  "ctrl_motion_mean": 0.79,
+  "mouth_motion_mean": 7.63,
+  "r_env_vs_mouthdiff@0": 0.06,
+  "best": [
+   -6,
+   0.11
+  ],
+  "r_env_vs_mouthdark@0": 0.25,
+  "best_dark": [
+   3,
+   0.32
+  ],
+  "r_env_vs_ctrldiff@0": 0.17
+ }
+}

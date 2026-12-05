@@ -1,0 +1,34 @@
+﻿Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'artifacts/motion-phase1c/short/phase1c-short.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomavc1mp41
+    creation_time   : 2026-09-02T13:00:10.000000Z
+  Duration: 00:00:29.81, start: 0.000000, bitrate: 382 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 270x480 [SAR 1:1 DAR 9:16], 187 kb/s, 30 fps, 30 tbr, 30 tbn (default)
+    Metadata:
+      creation_time   : 2026-09-02T13:00:10.000000Z
+      handler_name    : MediabunnyVideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 192 kb/s (default)
+    Metadata:
+      creation_time   : 2026-09-02T13:00:10.000000Z
+      handler_name    : MediabunnySoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'NUL':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomavc1mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 270x480 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 wrapped_avframe
+      creation_time   : 2026-09-02T13:00:10.000000Z
+      handler_name    : MediabunnyVideoHandler
+      vendor_id       : [0][0][0][0]
+[out#0/null @ 000001e1d3e59780] video:363KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  894 fps=0.0 q=-0.0 Lsize=N/A time=00:00:29.80 bitrate=N/A speed= 107x elapsed=0:00:00.27    

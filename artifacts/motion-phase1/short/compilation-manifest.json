@@ -1,0 +1,1986 @@
+{
+  "schema": "seabytes/motion-manifest/1",
+  "videoId": "phase1-short",
+  "fps": 30,
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "summary": {
+    "beats": 6,
+    "nodes": 63,
+    "channels": 70,
+    "unreachableKeyframes": 0,
+    "constantAnimations": 0,
+    "unsupportedFields": 0,
+    "droppedCapabilities": 0,
+    "independentlyMovingRoles": [
+      "group",
+      "media",
+      "scrim",
+      "text",
+      "support"
+    ]
+  },
+  "beats": [
+    {
+      "beatId": "pressure",
+      "archetype": "title_card",
+      "durationFrames": 138,
+      "durationMs": 4200,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "push_in"
+        },
+        {
+          "role": "scrim",
+          "motion": "push_in"
+        },
+        {
+          "role": "text",
+          "motion": "push_in"
+        }
+      ],
+      "cameraIntent": "push_in",
+      "transitionIntent": "slam_cut",
+      "patternInterrupt": "slam",
+      "textIntent": "title",
+      "createdNodes": [
+        {
+          "id": "a-QYqTxuX54S",
+          "kind": "group",
+          "name": "Beat 1 · title_card",
+          "role": "group"
+        },
+        {
+          "id": "alRdY8t1Oxj0",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "5sK0Un_o_Cr-",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "VaNQx4yj6znw",
+          "kind": "text",
+          "name": "text · line 1",
+          "role": "text"
+        },
+        {
+          "id": "OGHsEcQ1TqaF",
+          "kind": "text",
+          "name": "text · line 2",
+          "role": "text"
+        },
+        {
+          "id": "3WRT-1CEpapa",
+          "kind": "text",
+          "name": "text · line 1",
+          "role": "text"
+        },
+        {
+          "id": "A00L0n6qSo43",
+          "kind": "text",
+          "name": "text · line 2",
+          "role": "text"
+        },
+        {
+          "id": "Y-7CGiL3-8_E",
+          "kind": "text",
+          "name": "text · line 3",
+          "role": "text"
+        },
+        {
+          "id": "SZKXl2zGJai0",
+          "kind": "text",
+          "name": "pressure · brand",
+          "role": "text"
+        },
+        {
+          "id": "3eiG3EdI7MM9",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "a-QYqTxuX54S",
+          "nodeName": "Beat 1 · title_card",
+          "nodeKind": "group",
+          "path": "transform.scale",
+          "keyframeRange": [
+            0,
+            9
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "group"
+        },
+        {
+          "nodeId": "alRdY8t1Oxj0",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            137
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "alRdY8t1Oxj0",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.scale",
+          "keyframeRange": [
+            0,
+            137
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "5sK0Un_o_Cr-",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            137
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        },
+        {
+          "nodeId": "VaNQx4yj6znw",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "VaNQx4yj6znw",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "OGHsEcQ1TqaF",
+          "nodeName": "text · line 2",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "OGHsEcQ1TqaF",
+          "nodeName": "text · line 2",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "3WRT-1CEpapa",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "3WRT-1CEpapa",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "A00L0n6qSo43",
+          "nodeName": "text · line 2",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "A00L0n6qSo43",
+          "nodeName": "text · line 2",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "Y-7CGiL3-8_E",
+          "nodeName": "text · line 3",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "Y-7CGiL3-8_E",
+          "nodeName": "text · line 3",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            0,
+            10
+          ],
+          "visibilityRange": [
+            0,
+            138
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "push_in",
+        "slam",
+        "slam_cut"
+      ],
+      "layoutFamily": "title_card",
+      "assetRelevance": 0.82,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "group",
+        "media",
+        "scrim",
+        "text"
+      ],
+      "staticIntervals": []
+    },
+    {
+      "beatId": "comparison",
+      "archetype": "comparison",
+      "durationFrames": 168,
+      "durationMs": 5200,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "tilt_up"
+        },
+        {
+          "role": "scrim",
+          "motion": "tilt_up"
+        },
+        {
+          "role": "text",
+          "motion": "tilt_up"
+        }
+      ],
+      "cameraIntent": "tilt_up",
+      "transitionIntent": "fade",
+      "patternInterrupt": "",
+      "textIntent": "comparison",
+      "createdNodes": [
+        {
+          "id": "ASYEMkdn64vJ",
+          "kind": "group",
+          "name": "Beat 2 · comparison",
+          "role": "group"
+        },
+        {
+          "id": "gRlNpFIShbXI",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "qBg4oBhF441b",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "_cvKTecIEC0A",
+          "kind": "text",
+          "name": "comparison · brand",
+          "role": "text"
+        },
+        {
+          "id": "xRAKLvNN0RL0",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "gRlNpFIShbXI",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            126,
+            134
+          ],
+          "visibilityRange": [
+            126,
+            294
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "gRlNpFIShbXI",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.position",
+          "keyframeRange": [
+            126,
+            293
+          ],
+          "visibilityRange": [
+            126,
+            294
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "qBg4oBhF441b",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            126,
+            293
+          ],
+          "visibilityRange": [
+            126,
+            294
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "tilt_up",
+        "fade"
+      ],
+      "layoutFamily": "comparison",
+      "assetRelevance": 0.76,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "media",
+        "scrim"
+      ],
+      "staticIntervals": []
+    },
+    {
+      "beatId": "valve",
+      "archetype": "text_over_dimmed",
+      "durationFrames": 144,
+      "durationMs": 4800,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "pull_out"
+        },
+        {
+          "role": "scrim",
+          "motion": "pull_out"
+        },
+        {
+          "role": "text",
+          "motion": "pull_out"
+        }
+      ],
+      "cameraIntent": "pull_out",
+      "transitionIntent": "blur_wipe",
+      "patternInterrupt": "",
+      "textIntent": "caption",
+      "createdNodes": [
+        {
+          "id": "5SDuEGMZLPQA",
+          "kind": "group",
+          "name": "Beat 3 · text_over_dimmed",
+          "role": "scrim"
+        },
+        {
+          "id": "ya--NJz7zdt-",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "vwgvm_LzDqoW",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "lB_GFJd-IDYj",
+          "kind": "text",
+          "name": "valve · keyword",
+          "role": "text"
+        },
+        {
+          "id": "QsUTTOX8XgEG",
+          "kind": "text",
+          "name": "valve · Pressure",
+          "role": "text"
+        },
+        {
+          "id": "0EKWT3Kgg_ws",
+          "kind": "text",
+          "name": "valve · rises,",
+          "role": "text"
+        },
+        {
+          "id": "2-0PX6mu9xX0",
+          "kind": "text",
+          "name": "valve · the",
+          "role": "text"
+        },
+        {
+          "id": "5HKVjXexu7Rh",
+          "kind": "text",
+          "name": "valve · valve",
+          "role": "text"
+        },
+        {
+          "id": "qfRorlH6el4I",
+          "kind": "text",
+          "name": "valve · opens,",
+          "role": "text"
+        },
+        {
+          "id": "fCwLpy9dRR2G",
+          "kind": "text",
+          "name": "valve · and",
+          "role": "text"
+        },
+        {
+          "id": "e0B5onoqaa6c",
+          "kind": "text",
+          "name": "valve · water",
+          "role": "text"
+        },
+        {
+          "id": "9eSYfC69pIYE",
+          "kind": "text",
+          "name": "valve · moves",
+          "role": "text"
+        },
+        {
+          "id": "IV9VTCKX_rqe",
+          "kind": "text",
+          "name": "valve · toward",
+          "role": "text"
+        },
+        {
+          "id": "oFHN_rWh6hcI",
+          "kind": "text",
+          "name": "valve · the",
+          "role": "text"
+        },
+        {
+          "id": "kXRk_QAbxMFL",
+          "kind": "text",
+          "name": "valve · lower-pressure",
+          "role": "text"
+        },
+        {
+          "id": "8EqsKE7KtwPn",
+          "kind": "text",
+          "name": "valve · side.",
+          "role": "text"
+        },
+        {
+          "id": "kJs6JU-P9rlo",
+          "kind": "text",
+          "name": "valve · brand",
+          "role": "text"
+        },
+        {
+          "id": "BOCHOCgR8p3u",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "ya--NJz7zdt-",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            290
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "ya--NJz7zdt-",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.scale",
+          "keyframeRange": [
+            282,
+            425
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "vwgvm_LzDqoW",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            425
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        },
+        {
+          "nodeId": "lB_GFJd-IDYj",
+          "nodeName": "valve · keyword",
+          "nodeKind": "text",
+          "path": "transform.scale",
+          "keyframeRange": [
+            282,
+            292
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "lB_GFJd-IDYj",
+          "nodeName": "valve · keyword",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            282,
+            292
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "QsUTTOX8XgEG",
+          "nodeName": "valve · Pressure",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            288,
+            303
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "QsUTTOX8XgEG",
+          "nodeName": "valve · Pressure",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            290
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "0EKWT3Kgg_ws",
+          "nodeName": "valve · rises,",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            303,
+            315
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "0EKWT3Kgg_ws",
+          "nodeName": "valve · rises,",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            305
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "2-0PX6mu9xX0",
+          "nodeName": "valve · the",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            327,
+            333
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "2-0PX6mu9xX0",
+          "nodeName": "valve · the",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            329
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "5HKVjXexu7Rh",
+          "nodeName": "valve · valve",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            333,
+            345
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "5HKVjXexu7Rh",
+          "nodeName": "valve · valve",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            335
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "qfRorlH6el4I",
+          "nodeName": "valve · opens,",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            345,
+            360
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "qfRorlH6el4I",
+          "nodeName": "valve · opens,",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            347
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "fCwLpy9dRR2G",
+          "nodeName": "valve · and",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            372,
+            378
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "fCwLpy9dRR2G",
+          "nodeName": "valve · and",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            374
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "e0B5onoqaa6c",
+          "nodeName": "valve · water",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            378,
+            390
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "e0B5onoqaa6c",
+          "nodeName": "valve · water",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            380
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "9eSYfC69pIYE",
+          "nodeName": "valve · moves",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            390,
+            402
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "9eSYfC69pIYE",
+          "nodeName": "valve · moves",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            282,
+            392
+          ],
+          "visibilityRange": [
+            282,
+            426
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "pull_out",
+        "blur_wipe"
+      ],
+      "layoutFamily": "text_over_dimmed",
+      "assetRelevance": 0.71,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "media",
+        "scrim",
+        "text"
+      ],
+      "staticIntervals": []
+    },
+    {
+      "beatId": "sequence",
+      "archetype": "list_card",
+      "durationFrames": 195,
+      "durationMs": 6100,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "static"
+        },
+        {
+          "role": "scrim",
+          "motion": "static"
+        },
+        {
+          "role": "text",
+          "motion": "static"
+        }
+      ],
+      "cameraIntent": "static",
+      "transitionIntent": "cut",
+      "patternInterrupt": "",
+      "textIntent": "list",
+      "createdNodes": [
+        {
+          "id": "sVW0YxrNnKc0",
+          "kind": "group",
+          "name": "Beat 4 · list_card",
+          "role": "group"
+        },
+        {
+          "id": "KDZJ2izsc2iJ",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "M6BrctHFDJVS",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "aFGTm6XF4jdm",
+          "kind": "text",
+          "name": "text · line 1",
+          "role": "text"
+        },
+        {
+          "id": "ZO7G24vxfGgm",
+          "kind": "text",
+          "name": "sequence · brand",
+          "role": "text"
+        },
+        {
+          "id": "5nzfc3yA59AP",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "sVW0YxrNnKc0",
+          "nodeName": "Beat 4 · list_card",
+          "nodeKind": "group",
+          "path": "opacity",
+          "keyframeRange": [
+            426,
+            432
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "group"
+        },
+        {
+          "nodeId": "KDZJ2izsc2iJ",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            426,
+            620
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "KDZJ2izsc2iJ",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.scale",
+          "keyframeRange": [
+            426,
+            620
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "M6BrctHFDJVS",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            426,
+            620
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        },
+        {
+          "nodeId": "aFGTm6XF4jdm",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            426,
+            436
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "aFGTm6XF4jdm",
+          "nodeName": "text · line 1",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            426,
+            436
+          ],
+          "visibilityRange": [
+            426,
+            621
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "static",
+        "cut"
+      ],
+      "layoutFamily": "list_card",
+      "assetRelevance": 0.68,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "group",
+        "media",
+        "scrim",
+        "text"
+      ],
+      "staticIntervals": []
+    },
+    {
+      "beatId": "result",
+      "archetype": "full_bleed_video",
+      "durationFrames": 132,
+      "durationMs": 4400,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "handheld"
+        },
+        {
+          "role": "scrim",
+          "motion": "handheld"
+        },
+        {
+          "role": "text",
+          "motion": "handheld"
+        }
+      ],
+      "cameraIntent": "handheld",
+      "transitionIntent": "dip_black",
+      "patternInterrupt": "",
+      "textIntent": "caption",
+      "createdNodes": [
+        {
+          "id": "vqDww7G847x2",
+          "kind": "group",
+          "name": "Beat 5 · full_bleed_video",
+          "role": "group"
+        },
+        {
+          "id": "uT9LtfY_u9gv",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "XhYipMALnuI4",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "aeUpMiaJ0asZ",
+          "kind": "text",
+          "name": "result · Pressure",
+          "role": "text"
+        },
+        {
+          "id": "Tz8NzEL2kG7v",
+          "kind": "text",
+          "name": "result · rises,",
+          "role": "text"
+        },
+        {
+          "id": "acr4cpmxXXSL",
+          "kind": "text",
+          "name": "result · the",
+          "role": "text"
+        },
+        {
+          "id": "_WeOBYK8FkKW",
+          "kind": "text",
+          "name": "result · valve",
+          "role": "text"
+        },
+        {
+          "id": "T93QViB8Vpc3",
+          "kind": "text",
+          "name": "result · opens,",
+          "role": "text"
+        },
+        {
+          "id": "K1QJkI1wORFj",
+          "kind": "text",
+          "name": "result · and",
+          "role": "text"
+        },
+        {
+          "id": "mLAUjOivSbBb",
+          "kind": "text",
+          "name": "result · water",
+          "role": "text"
+        },
+        {
+          "id": "o6O85-aLHNeF",
+          "kind": "text",
+          "name": "result · moves",
+          "role": "text"
+        },
+        {
+          "id": "-sz238vKfTgV",
+          "kind": "text",
+          "name": "result · toward",
+          "role": "text"
+        },
+        {
+          "id": "dQu3Y-xphezL",
+          "kind": "text",
+          "name": "result · the",
+          "role": "text"
+        },
+        {
+          "id": "z9zeg4ZHMVmU",
+          "kind": "text",
+          "name": "result · lower-pressure",
+          "role": "text"
+        },
+        {
+          "id": "XqvbiHgj5409",
+          "kind": "text",
+          "name": "result · side.",
+          "role": "text"
+        },
+        {
+          "id": "Iw6AOw6PDeyX",
+          "kind": "text",
+          "name": "result · brand",
+          "role": "text"
+        },
+        {
+          "id": "195AJjp-GdA0",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "uT9LtfY_u9gv",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            617
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "uT9LtfY_u9gv",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.position",
+          "keyframeRange": [
+            609,
+            740
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "XhYipMALnuI4",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            740
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        },
+        {
+          "nodeId": "aeUpMiaJ0asZ",
+          "nodeName": "result · Pressure",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            615,
+            630
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "aeUpMiaJ0asZ",
+          "nodeName": "result · Pressure",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            617
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "Tz8NzEL2kG7v",
+          "nodeName": "result · rises,",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            630,
+            642
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "Tz8NzEL2kG7v",
+          "nodeName": "result · rises,",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            632
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "acr4cpmxXXSL",
+          "nodeName": "result · the",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            654,
+            660
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "acr4cpmxXXSL",
+          "nodeName": "result · the",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            656
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "_WeOBYK8FkKW",
+          "nodeName": "result · valve",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            660,
+            672
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "_WeOBYK8FkKW",
+          "nodeName": "result · valve",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            662
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "T93QViB8Vpc3",
+          "nodeName": "result · opens,",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            672,
+            687
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "T93QViB8Vpc3",
+          "nodeName": "result · opens,",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            674
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "K1QJkI1wORFj",
+          "nodeName": "result · and",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            699,
+            705
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "K1QJkI1wORFj",
+          "nodeName": "result · and",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            701
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "mLAUjOivSbBb",
+          "nodeName": "result · water",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            705,
+            717
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "mLAUjOivSbBb",
+          "nodeName": "result · water",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            707
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "o6O85-aLHNeF",
+          "nodeName": "result · moves",
+          "nodeKind": "text",
+          "path": "props.fill",
+          "keyframeRange": [
+            717,
+            729
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "o6O85-aLHNeF",
+          "nodeName": "result · moves",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            609,
+            719
+          ],
+          "visibilityRange": [
+            609,
+            741
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "handheld",
+        "dip_black"
+      ],
+      "layoutFamily": "full_bleed_video",
+      "assetRelevance": 0.88,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "media",
+        "scrim",
+        "text"
+      ],
+      "staticIntervals": []
+    },
+    {
+      "beatId": "summary",
+      "archetype": "lower_third",
+      "durationFrames": 153,
+      "durationMs": 5100,
+      "layerRoles": [
+        "background",
+        "scrim",
+        "text"
+      ],
+      "requestedMotionPerLayer": [
+        {
+          "role": "background",
+          "motion": "push_in"
+        },
+        {
+          "role": "scrim",
+          "motion": "push_in"
+        },
+        {
+          "role": "text",
+          "motion": "push_in"
+        }
+      ],
+      "cameraIntent": "push_in",
+      "transitionIntent": "cut",
+      "patternInterrupt": "",
+      "textIntent": "lower_third",
+      "createdNodes": [
+        {
+          "id": "Vq0K8mmURqyQ",
+          "kind": "group",
+          "name": "Beat 6 · lower_third",
+          "role": "group"
+        },
+        {
+          "id": "BteBYba-GSrE",
+          "kind": "image",
+          "name": "B-roll (image)",
+          "role": "media"
+        },
+        {
+          "id": "bJqGItoDgNau",
+          "kind": "shape",
+          "name": "Scrim",
+          "role": "scrim"
+        },
+        {
+          "id": "zxyC8fmXVcFA",
+          "kind": "shape",
+          "name": "Lower third bar",
+          "role": "support"
+        },
+        {
+          "id": "FodKsW4E9fRb",
+          "kind": "text",
+          "name": "Lower third label",
+          "role": "text"
+        },
+        {
+          "id": "_JJZHFvt1--y",
+          "kind": "text",
+          "name": "summary · brand",
+          "role": "text"
+        },
+        {
+          "id": "aMqN4UGm9bi3",
+          "kind": "shape",
+          "name": "Grade",
+          "role": "support"
+        }
+      ],
+      "channels": [
+        {
+          "nodeId": "Vq0K8mmURqyQ",
+          "nodeName": "Beat 6 · lower_third",
+          "nodeKind": "group",
+          "path": "opacity",
+          "keyframeRange": [
+            741,
+            747
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "group"
+        },
+        {
+          "nodeId": "BteBYba-GSrE",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "opacity",
+          "keyframeRange": [
+            741,
+            893
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "BteBYba-GSrE",
+          "nodeName": "B-roll (image)",
+          "nodeKind": "image",
+          "path": "transform.scale",
+          "keyframeRange": [
+            741,
+            893
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "media"
+        },
+        {
+          "nodeId": "bJqGItoDgNau",
+          "nodeName": "Scrim",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            741,
+            893
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "scrim"
+        },
+        {
+          "nodeId": "zxyC8fmXVcFA",
+          "nodeName": "Lower third bar",
+          "nodeKind": "shape",
+          "path": "opacity",
+          "keyframeRange": [
+            741,
+            749
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "support"
+        },
+        {
+          "nodeId": "FodKsW4E9fRb",
+          "nodeName": "Lower third label",
+          "nodeKind": "text",
+          "path": "opacity",
+          "keyframeRange": [
+            741,
+            749
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        },
+        {
+          "nodeId": "FodKsW4E9fRb",
+          "nodeName": "Lower third label",
+          "nodeKind": "text",
+          "path": "transform.position",
+          "keyframeRange": [
+            741,
+            749
+          ],
+          "visibilityRange": [
+            741,
+            894
+          ],
+          "unreachableKeyframes": [],
+          "constant": false,
+          "pixelRelevant": true,
+          "role": "text"
+        }
+      ],
+      "unsupportedFields": [],
+      "droppedCapabilities": [],
+      "motionFamilies": [
+        "push_in",
+        "cut"
+      ],
+      "layoutFamily": "lower_third",
+      "assetRelevance": 0.74,
+      "phases": {
+        "entry": true,
+        "settle": true,
+        "internal": true,
+        "exitOrHandoff": true
+      },
+      "independentlyMovingRoles": [
+        "group",
+        "media",
+        "scrim",
+        "support",
+        "text"
+      ],
+      "staticIntervals": []
+    }
+  ],
+  "duplicateAssets": [],
+  "diagnostics": []
+}

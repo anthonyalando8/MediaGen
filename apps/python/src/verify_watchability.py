@@ -339,6 +339,42 @@ def check_listicle(beats: list[dict], script: dict | None, r: Report) -> None:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+class RunDirNotUsable(Exception):
+    """scene.json missing/unreadable, or has no beats — nothing to check."""
+
+
+def run_checks(run_dir: pathlib.Path, listicle: bool = False,
+                interrupt_max: int = PI_MAX_PER_VIDEO, peak_budget: int = PEAK_BUDGET) -> Report:
+    """The actual check pipeline, importable — `main()` (CLI) and
+    server.py's post-generation QC pass (see `_run_pipeline`) both call this,
+    so the two never drift apart. Raises `RunDirNotUsable` instead of the
+    CLI's print-to-stderr-and-return-2 so a caller that isn't a terminal
+    (server.py) can decide how to surface that itself.
+    """
+    scene = _load(run_dir, "scene.json")
+    if scene is None:
+        raise RunDirNotUsable(f"scene.json not found in {run_dir}")
+    timeline = _load(run_dir, "timeline.json")
+    script = _load(run_dir, "script.json")
+
+    beats = _beats_of(scene)
+    if not beats:
+        raise RunDirNotUsable("no beats found in scene.json")
+
+    r = Report()
+    check_hud(beats, r)
+    check_interrupts(beats, r, interrupt_max)
+    check_peak_budget(beats, r, peak_budget)
+    check_durations(beats, r)
+    check_declared_type(beats, script, r)
+    check_intensity_zero(beats, script, r)
+    check_caption_alignment(timeline, r)
+    check_ducking_clock(scene, timeline, r)
+    if listicle:
+        check_listicle(beats, script, r)
+    return r
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir", help="directory holding scene.json / timeline.json / script.json")
@@ -352,32 +388,13 @@ def main() -> int:
         print(f"not a directory: {d}", file=sys.stderr)
         return 2
 
-    scene = _load(d, "scene.json")
-    if scene is None:
-        print(f"scene.json not found in {d}", file=sys.stderr)
-        return 2
-    timeline = _load(d, "timeline.json")
-    script = _load(d, "script.json")
-
-    beats = _beats_of(scene)
-    if not beats:
-        print("no beats found in scene.json", file=sys.stderr)
+    try:
+        r = run_checks(d, listicle=args.listicle, interrupt_max=args.interrupt_max, peak_budget=args.peak_budget)
+    except RunDirNotUsable as e:
+        print(str(e), file=sys.stderr)
         return 2
 
-    r = Report()
-    print(f"\n  {d}  —  {len(beats)} beats")
-
-    check_hud(beats, r)
-    check_interrupts(beats, r, args.interrupt_max)
-    check_peak_budget(beats, r, args.peak_budget)
-    check_durations(beats, r)
-    check_declared_type(beats, script, r)
-    check_intensity_zero(beats, script, r)
-    check_caption_alignment(timeline, r)
-    check_ducking_clock(scene, timeline, r)
-    if args.listicle:
-        check_listicle(beats, script, r)
-
+    print(f"\n  {d}  —  {len(_beats_of(_load(d, 'scene.json')))} beats")
     r.print()
     return 1 if r.failed else 0
 

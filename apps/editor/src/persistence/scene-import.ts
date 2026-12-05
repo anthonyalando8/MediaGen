@@ -38,6 +38,7 @@
 import { createId, toFrame } from "core";
 import type { AssetRef, AudioTrack, ColorOKLCH, Composition, Frame, Node, Project } from "core";
 import { CURRENT_SCHEMA_VERSION } from "schema";
+import { kenBurnsPreset } from "motion";
 
 // ── Shared text pipeline (extracted P0/P1 — see ./text and the Text
 //    Architecture review). scene-import now owns COMPOSITION + MOTION + the
@@ -68,7 +69,7 @@ export { fitWrappedLines } from "./text/services/layout";
  * from `layers[]` (one scrim, no second dim-band; no Ken Burns), so the look
  * is close but not pixel-identical — this is the intended consolidation, not a
  * silent swap. */
-export const COMPILE_TEXT_OVER_DIMMED_VIA_LAYERS = false;
+export const COMPILE_TEXT_OVER_DIMMED_VIA_LAYERS = true;
 
 // ── scene.json shape (only the fields this compiler reads) ──────────────────
 
@@ -102,13 +103,13 @@ export interface SceneDoc {
   assets?: SceneAsset[];                 // NEW (v2): resolved media library
   beats?: SceneBeat[];
   /** Background music (see assets/bgm/README.md — entirely opt-in
-   * server-side, absent unless a bgm file matched). Flat volume only for
-   * now — no ducking-during-playback yet, see music_automation below. */
+   * server-side, absent unless a bgm file matched). */
   bgm?: { asset_id: string; volume?: number };
-  /** Reserved — gain-over-time keyframes for ducking `bgm` under narration
-   * (audio_mix.py). Not read here yet: AudioTrack has no time-varying gain
-   * concept to sample this into. See docs/architecture/
-   * phase5-6-longform-ingest-audio.md's audio-automation section. */
+  /** Gain-over-time keyframes for ducking `bgm` under narration
+   * (audio_mix.py's compute_ducking_envelope). Compiled directly into the
+   * bgm AudioTrack's `gainAutomation` (core's AudioTrack — {atMs, gainDb},
+   * same shape, no conversion needed) — see the bgm track construction
+   * below. */
   music_automation?: { at_ms: number; gain_db: number }[];
 }
 
@@ -160,13 +161,91 @@ function mapTransition(name: string | undefined, bg: ColorOKLCH, entry?: { x: nu
 
 // ── Camera moves + effects (slice 3) ─────────────────────────────────────────
 
+/** Linear-interpolates a channel's own value at an arbitrary absolute frame
+ * — ignores bezier easing, which is an acceptable approximation for the
+ * short (~150-600ms) pattern-interrupt bursts below; the difference from
+ * true bezier interpolation is imperceptible over a window that small. */
+function lerpValue(a: any, b: any, t: number): any {
+  if (typeof a === "number") return a + (b - a) * t;
+  const out: any = {};
+  for (const key of Object.keys(a)) out[key] = a[key] + ((b[key] ?? a[key]) - a[key]) * t;
+  return out;
+}
+
+function valueAtFrame(keys: any[], frame: number): any {
+  if (keys.length === 0) return undefined;
+  if (frame <= keys[0].frame) return keys[0].value;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (frame >= a.frame && frame <= b.frame) {
+      const t = b.frame === a.frame ? 0 : (frame - a.frame) / (b.frame - a.frame);
+      return lerpValue(a.value, b.value, t);
+    }
+  }
+  return keys[keys.length - 1].value;
+}
+
+/** Layers a brief multiplicative scale punch onto an EXISTING vec2
+ * transform.scale channel's own natural progression, instead of returning a
+ * second channel for the same path (a node is only expected to carry one
+ * channel per path — see MotionPanel's own "replace channels on the same
+ * path" convention; two independent transform.scale channels on one node is
+ * unspecified/fights itself). Used by cameraChannels' "slam" handling. */
+function withScalePunch(ch: any, start: number, peakF: number, burstF: number, punch: number): any {
+  const at = (f: number) => valueAtFrame(ch.keys, f) as { x: number; y: number };
+  const base0 = at(start), base1 = at(start + peakF), base2 = at(start + burstF);
+  const punchKeys = [
+    { frame: toFrame(start), value: base0, interp: "linear" as const },
+    { frame: toFrame(start + peakF), value: { x: base1.x * punch, y: base1.y * punch }, interp: "linear" as const },
+    { frame: toFrame(start + burstF), value: base2, interp: "linear" as const },
+  ];
+  return { ...ch, keys: [...ch.keys, ...punchKeys].sort((a: any, b: any) => a.frame - b.frame) };
+}
+
+/** Holds a motion channel flat across [freezeStart, freezeEnd] — the
+ * "freeze" pattern interrupt's actual mechanism: there's no separate
+ * "paused" playback state in this evaluator, so a flat plateau spliced into
+ * the keyframe curve reads the same way as motion genuinely pausing. */
+function withFreezeHold(ch: any, freezeStart: number, freezeEnd: number): any {
+  const v = valueAtFrame(ch.keys, freezeStart);
+  const holdKeys = [
+    { frame: toFrame(freezeStart), value: v, interp: "linear" as const },
+    { frame: toFrame(freezeEnd), value: v, interp: "linear" as const },
+  ];
+  return { ...ch, keys: [...ch.keys, ...holdKeys].sort((a: any, b: any) => a.frame - b.frame) };
+}
+
+/** Small deterministic string hash (FNV-1a, 32-bit) — used to pick a
+ * beat's Ken Burns direction/drift-sign from its OWN content (id, falling
+ * back to keyword/body) instead of `beatIndex % 2`. Deterministic (the same
+ * beat always drifts the same way, so re-generating/re-importing the same
+ * scene.json is reproducible) but not a mechanical left-right-left-right
+ * alternation — two adjacent beats with unrelated content are just as
+ * likely to drift the same way as opposite ways, which reads as directed
+ * rather than metronomic. */
+function hashString(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
 /**
  * Camera move → group transform channels. Applied to the beat GROUP so the
  * whole beat (text + b-roll) moves together. Uses the same proven keyframed
  * `channels` mechanism as the word-sync/Ken Burns work — no effect uniforms.
+ *
+ * `pi` (the beat's `pattern_interrupt`) is threaded in only for "slam": a
+ * slam punch is a transform.scale burst too, so it's layered onto whatever
+ * scale channel this function already returns (push_in/pull_out/snap_zoom)
+ * rather than returned as a second, competing transform.scale channel — see
+ * `withScalePunch`.
  */
-function cameraChannels(camera: string | undefined, start: number, dur: number, W: number, H: number, k: number): any[] {
-  const end = start + dur;
+function cameraChannels(camera: string | undefined, pi: string | null | undefined, start: number, dur: number, W: number, H: number, k: number): any[] {
+  // Node visibility ends at start+duration EXCLUSIVELY.
+  const end = start + Math.max(1, dur - 1);
   const scaleCh = (v0: number, v1: number, fast = false) => ({
     id: createId(),
     path: "transform.scale",
@@ -191,39 +270,129 @@ function cameraChannels(camera: string | undefined, start: number, dur: number, 
       { frame: toFrame(end), value: { x: 0, y: y1, z: 0 }, interp: "linear" as const },
     ],
   });
-  switch ((camera ?? "").toLowerCase()) {
-    case "push_in":
-      return [scaleCh(1.0, 1.0 + 0.05 * k)];
-    case "pull_out":
-      return [scaleCh(1.0 + 0.06 * k, 1.0)];
-    case "snap_zoom":
-      return [scaleCh(1.0 + 0.12 * k, 1.0, true)];
-    case "tilt_up":
-      return [posY(Math.round(H * 0.03 * k), 0)];
-    case "handheld":
-    case "micro_shake": {
-      const amp = Math.max(2, Math.round(W * 0.006 * k));
-      const fr = [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1];
-      const pat = [[0, 0], [1, -1], [-1, 1], [1, 1], [-1, -1], [1, 0], [0, 1], [0, 0]];
-      return [
-        {
-          id: createId(),
-          path: "transform.position",
-          type: "vec3" as const,
-          // bezier per segment — a purely linear jitter pattern reads as a
-          // mechanical zigzag; easing each hop softens it into something
-          // closer to organic handheld motion.
-          keys: fr.map((f, i) => ({
-            frame: toFrame(start + Math.round(dur * f)),
-            value: { x: pat[i][0] * amp, y: pat[i][1] * amp, z: 0 },
-            interp: i < fr.length - 1 ? ("bezier" as const) : ("linear" as const),
-          })),
-        },
-      ];
+  const moves: any[] = (() => {
+    switch ((camera ?? "").toLowerCase()) {
+      case "push_in":
+        return [scaleCh(1.0, 1.0 + 0.05 * k)];
+      case "pull_out":
+        return [scaleCh(1.0 + 0.06 * k, 1.0)];
+      case "snap_zoom":
+        return [scaleCh(1.0 + 0.12 * k, 1.0, true)];
+      case "tilt_up":
+        return [posY(Math.round(H * 0.03 * k), 0)];
+      case "handheld":
+      case "micro_shake": {
+        const amp = Math.max(2, Math.round(W * 0.006 * k));
+        const fr = [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1];
+        const pat = [[0, 0], [1, -1], [-1, 1], [1, 1], [-1, -1], [1, 0], [0, 1], [0, 0]];
+        return [
+          {
+            id: createId(),
+            path: "transform.position",
+            type: "vec3" as const,
+            // bezier per segment — a purely linear jitter pattern reads as a
+            // mechanical zigzag; easing each hop softens it into something
+            // closer to organic handheld motion.
+            keys: fr.map((f, i) => ({
+              frame: toFrame(start + Math.min(dur - 1, Math.round(dur * f))),
+              value: { x: pat[i][0] * amp, y: pat[i][1] * amp, z: 0 },
+              interp: i < fr.length - 1 ? ("bezier" as const) : ("linear" as const),
+            })),
+          },
+        ];
+      }
+      default:
+        return [];
     }
-    default:
-      return [];
+  })();
+
+  if ((pi ?? "").toLowerCase() === "slam") {
+    const burstF = Math.max(3, Math.min(Math.round(dur * 0.15), 9));
+    const peakF = Math.max(1, Math.round(burstF * 0.35));
+    const punch = 1 + (0.08 + 0.06 * k);
+    const scaleIdx = moves.findIndex((c) => c.path === "transform.scale");
+    if (scaleIdx !== -1) {
+      moves[scaleIdx] = withScalePunch(moves[scaleIdx], start, peakF, burstF, punch);
+    } else {
+      moves.push({
+        id: createId(), path: "transform.scale", type: "vec2" as const,
+        keys: [
+          { frame: toFrame(start), value: { x: 1, y: 1 }, interp: "linear" as const },
+          { frame: toFrame(start + peakF), value: { x: punch, y: punch }, interp: "linear" as const },
+          { frame: toFrame(start + burstF), value: { x: 1, y: 1 }, interp: "linear" as const },
+        ],
+      });
+    }
   }
+
+  return moves;
+}
+
+type GeneratedMotionRole = "media" | "primary" | "text" | "support" | "scrim" | "group";
+
+/** Deterministic role inference for the current scene/3.0 contract. Exact
+ * keyframes stay compiler-owned; the LLM never writes renderer details. */
+function motionRole(layer: SceneLayer): GeneratedMotionRole {
+  if (layer.role === "background") return "media";
+  if (layer.role === "foreground") return layer.slot === "pip" ? "support" : "primary";
+  if (layer.role === "text" || layer.role === "lower_third") return "text";
+  if (layer.role === "scrim") return "scrim";
+  return "support";
+}
+
+function lifecycleOpacity(start: number, dur: number, delay: number, exit: boolean): any {
+  const entry = Math.max(3, Math.min(8, Math.round(dur * 0.08)));
+  const exitF = Math.max(3, Math.min(7, Math.round(dur * 0.07)));
+  const keys: any[] = [
+    { frame: toFrame(start), value: 0, interp: "bezier" as const, ...EASE_OUT },
+    { frame: toFrame(Math.min(start + dur - 1, start + delay + entry)), value: 1, interp: "linear" as const },
+  ];
+  if (exit && dur > entry + exitF + delay + 2) {
+    keys.push(
+      { frame: toFrame(start + dur - exitF), value: 1, interp: "bezier" as const },
+      { frame: toFrame(start + dur - 1), value: 0, interp: "linear" as const },
+    );
+  }
+  return { id: createId(), path: "opacity", type: "scalar" as const, keys };
+}
+
+/** Motion lifecycle for generated media/support layers. Camera intent is
+ * applied here, not to the beat group, so captions remain readable and parent
+ * and child transforms cannot double-apply the same move. */
+function layerMotionChannels(
+  layer: SceneLayer,
+  beat: SceneBeat,
+  layerIndex: number,
+  start: number,
+  dur: number,
+  fps: number,
+  W: number,
+  H: number,
+  k: number,
+  transitionHandoff: boolean,
+): any[] {
+  const role = motionRole(layer);
+  if (role === "scrim" || role === "text") return [];
+  const requested = layer.animation?.camera ?? layer.animation?.motion ?? beat.camera;
+  const camera = (requested ?? "").toLowerCase();
+  const intentionalHold = layer.animation?.intentional_hold || beat.intentional_hold;
+  const delay = role === "support" ? Math.min(6, 2 + layerIndex * 2) : 0;
+  const channels = [lifecycleOpacity(start, dur, delay, !transitionHandoff)];
+  if (intentionalHold) return channels;
+
+  const move = cameraChannels(camera, null, start, dur, W, H, k);
+  if (move.length) channels.push(...move);
+  else if (dur > 6 * fps) {
+    // Calm/static long-form still gets one subtle, visible media-only breath.
+    channels.push({
+      id: createId(), path: "transform.scale", type: "vec2" as const,
+      keys: [
+        { frame: toFrame(start), value: { x: 1, y: 1 }, interp: "bezier" as const, ...EASE_OUT },
+        { frame: toFrame(start + dur - 1), value: { x: 1.035, y: 1.035 }, interp: "linear" as const },
+      ],
+    });
+  }
+  return channels;
 }
 
 /** Background treatment → a static effect on the b-roll media node (plain uniforms, no time animation needed). */
@@ -260,13 +429,42 @@ function bgSvgDataUrl(type: string, W: number, H: number, accent: string, bg: st
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
+interface PatternInterruptResult {
+  /** GLSL effect refs to push onto the beat group's effects[] — chroma/invert/flash/iris. */
+  effects: any[];
+  /** Channels safe to push directly onto the group's channels[] as-is —
+   * currently only "tilt"'s rotation burst, since nothing else the group
+   * emits ever animates transform.rotation, so there's no path collision. */
+  extraChannels: any[];
+  /** "freeze" only — an absolute-frame window during which any transform.*
+   * channel already animating this beat (the group's own camera move, and,
+   * in buildBeatGroup's per-visual path, the b-roll's own Ken Burns) should
+   * hold flat instead of progressing. */
+  freeze: { start: number; end: number } | null;
+}
+
 /**
- * Pattern-interrupt → a BRIEF effect burst on the beat group: the effect's main
- * uniform ramps 0→peak→0 over ~0.3s at beat start (a punch, not a constant
- * treatment). Uses the `fx.<ref.id>.<prop>` channel convention the evaluator's
- * sampleEffectProps reads. Peak magnitude scales with `k` (intensity).
+ * Resolves a beat's `pattern_interrupt` into concrete render effects. Covers
+ * every value the prompts authorize (prompts/formats/*\/prompt.txt:
+ * "", slam, chroma, iris, tilt, flash, freeze, invert). Previously only
+ * chroma/invert/flash were implemented here — slam/iris/tilt/freeze fell
+ * through to a silent no-op despite being LLM-legal, and "slam" specifically
+ * is both the prompts' own worked hook-beat example AND visuals.py's
+ * default/hook auto-pick value (`_PI_BY_SCENE`), so it's very likely the
+ * single most common pattern-interrupt value the pipeline actually produces.
+ *
+ * chroma/invert/flash render as a brief GLSL uniform ramp (0→peak→0, the
+ * original mechanism, using the `fx.<ref.id>.<prop>` channel convention the
+ * evaluator's sampleEffectProps reads). iris is the same shape against the
+ * registered `vignette` effect. slam/tilt are camera-level disruptions (a
+ * scale punch, a rotation jitter) rather than shader effects, so they come
+ * back as channels instead of effect refs — slam specifically is resolved
+ * by `cameraChannels` itself (see its own doc), not here, since it needs to
+ * layer onto an existing transform.scale channel rather than compete with
+ * one. freeze has no effect/channel of its own: it returns a hold window the
+ * caller applies to whatever motion is already animating this beat.
  */
-function patternBurst(pi: string | null | undefined, start: number, dur: number, fps: number, k: number): any | null {
+function resolvePatternInterrupt(pi: string | null | undefined, start: number, dur: number, fps: number, k: number): PatternInterruptResult | null {
   const name = (pi ?? "").toLowerCase();
   if (!name) return null;
   const burstF = Math.max(3, Math.min(Math.round(fps * 0.3), Math.floor(dur * 0.4)));
@@ -282,34 +480,162 @@ function patternBurst(pi: string | null | undefined, start: number, dur: number,
       { frame: toFrame(start + burstF), value: 0, interp: "linear" as const },
     ],
   });
+  const none: PatternInterruptResult = { effects: [], extraChannels: [], freeze: null };
   switch (name) {
     case "chroma":
-      return { id, effect: "chromatic-aberration", enabled: true, props: { amount: 0 }, channels: [ramp("amount", 4 + 8 * k)] };
-    case "glitch":
+      return { ...none, effects: [{ id, effect: "chromatic-aberration", enabled: true, props: { amount: 0 }, channels: [ramp("amount", 4 + 8 * k)] }] };
+    case "glitch": // not in any prompt's vocabulary, but harmless to keep as an alias of "invert"'s treatment
     case "invert":
       return {
-        id,
-        effect: "glitch",
-        enabled: true,
-        props: { intensity: 0, speed: 3, time: 0 },
-        channels: [
-          ramp("intensity", 8 + 14 * k),
-          {
-            id: createId(),
-            path: `fx.${id}.time`,
-            type: "scalar" as const,
-            keys: [
-              { frame: toFrame(start), value: 0, interp: "linear" as const },
-              { frame: toFrame(start + burstF), value: 20, interp: "linear" as const },
-            ],
-          },
-        ],
+        ...none,
+        effects: [{
+          id,
+          effect: "glitch",
+          enabled: true,
+          props: { intensity: 0, speed: 3, time: 0 },
+          channels: [
+            ramp("intensity", 8 + 14 * k),
+            {
+              id: createId(),
+              path: `fx.${id}.time`,
+              type: "scalar" as const,
+              keys: [
+                { frame: toFrame(start), value: 0, interp: "linear" as const },
+                { frame: toFrame(start + burstF), value: 20, interp: "linear" as const },
+              ],
+            },
+          ],
+        }],
       };
     case "flash":
-      return { id, effect: "glow", enabled: true, props: { threshold: 0.4, intensity: 0, radius: 6 }, channels: [ramp("intensity", 1.0 + 0.8 * k)] };
+      return { ...none, effects: [{ id, effect: "glow", enabled: true, props: { threshold: 0.4, intensity: 0, radius: 6 }, channels: [ramp("intensity", 1.0 + 0.8 * k)] }] };
+    case "iris":
+      // Vignette "tightens": amount ramps up and radius pulls in, then both
+      // release. packages/effects/src/effects/vignette.ts's amount/radius
+      // are both 0..1 (defaults 0.5/0.75) — 0 amount = no vignette at rest.
+      return {
+        ...none,
+        effects: [{
+          id, effect: "vignette", enabled: true, props: { radius: 0.75, softness: 0.45, amount: 0 },
+          channels: [
+            ramp("amount", Math.min(1, 0.35 + 0.35 * k)),
+            {
+              id: createId(), path: `fx.${id}.radius`, type: "scalar" as const,
+              keys: [
+                { frame: toFrame(start), value: 0.75, interp: "linear" as const },
+                { frame: toFrame(start + peakF), value: 0.42, interp: "linear" as const },
+                { frame: toFrame(start + burstF), value: 0.75, interp: "linear" as const },
+              ],
+            },
+          ],
+        }],
+      };
+    case "tilt": {
+      // 1.5deg rotation jitter — brief dutch-angle snap, back to level. Safe
+      // as a standalone channel: nothing else this compiler emits animates
+      // transform.rotation (a STATIC composition:"tilt" frame rotation, if
+      // present on the same beat, only sets the group's base rotation value
+      // — see buildBeatGroup — not a channel, so no path collision there
+      // either). Node.transform.rotation is in DEGREES, not radians
+      // (packages/core/src/evaluator/compose-transform.ts converts
+      // internally) — this value is a plain degree count, unconverted.
+      const deg = 1.5 * (0.6 + 0.6 * k);
+      return {
+        ...none,
+        extraChannels: [{
+          id: createId(), path: "transform.rotation", type: "scalar" as const,
+          keys: [
+            { frame: toFrame(start), value: 0, interp: "linear" as const },
+            { frame: toFrame(start + peakF), value: deg, interp: "linear" as const },
+            { frame: toFrame(start + burstF), value: 0, interp: "linear" as const },
+          ],
+        }],
+      };
+    }
+    case "slam":
+      // Handled by cameraChannels() — it needs to layer onto (or stand in
+      // for) whatever transform.scale channel a push_in/pull_out/snap_zoom
+      // camera already produces for this beat. Nothing further to do here.
+      return none;
+    case "freeze": {
+      const holdF = Math.max(6, Math.min(Math.round(fps * 0.6), Math.floor(dur * 0.5)));
+      const holdStart = start + Math.round(dur * 0.15);
+      const holdEnd = Math.min(holdStart + holdF, start + dur);
+      return { ...none, freeze: { start: holdStart, end: holdEnd } };
+    }
     default:
       return null;
   }
+}
+
+interface ThemeGrade { effect: string; props: Record<string, unknown>; }
+
+/**
+ * Maps the scene's global `theme` (one value for the whole video, LLM-
+ * chosen in `global.theme`) to ONE restrained color-grade effect, applied
+ * once per beat via an adjustment layer (see `gradeNode`) rather than
+ * stacked per-beat effects — a colorist grades a whole piece consistently,
+ * they don't pile filters onto individual shots. Deliberately conservative:
+ * "clean_modern" gets no grade at all. Closes a real gap the audit
+ * identified (40 of 44 registered effects — everything except
+ * glow/film-grain/chromatic-aberration/glitch — were unreachable from
+ * generation), but "more effects reachable" isn't the goal by itself; every
+ * mapping below stays subtle enough to read as a consistent look across the
+ * whole video, not a per-shot filter.
+ */
+function themeGrade(theme: string | undefined): ThemeGrade | null {
+  switch ((theme ?? "").toLowerCase()) {
+    case "dark_kinetic":
+      return { effect: "teal-orange", props: { strength: 0.25, shadowShift: 0.4, highlightShift: 0.4, splitPoint: 0.4 } };
+    case "luxury_minimal":
+      return { effect: "vignette", props: { radius: 0.8, softness: 0.5, amount: 0.22 } };
+    case "tech_hud":
+      return { effect: "halation", props: { threshold: 0.7, radius: 10, intensity: 0.35, color: { l: 0.72, c: 0.15, h: 220 } } };
+    case "cinematic_grain":
+      return { effect: "film-grain", props: { amount: 0.06, seed: 11 } };
+    case "documentary_gritty":
+      return { effect: "bleach-bypass", props: { strength: 0.35, contrast: 1.12, shadows: -0.03 } };
+    case "warm_amber":
+      return { effect: "teal-orange", props: { strength: 0.3, shadowShift: 0.15, highlightShift: 0.5, splitPoint: 0.5 } };
+    case "editorial_white":
+      return { effect: "bleach-bypass", props: { strength: 0.15, contrast: 1.05, shadows: 0 } };
+    case "tech_blue":
+      return { effect: "day-for-night", props: { exposure: 1.0, coolness: 0.35, desaturate: 0.15, shadowLift: 0 } };
+    case "cyber_noir":
+      return { effect: "day-for-night", props: { exposure: 1.1, coolness: 0.55, desaturate: 0.3, shadowLift: 0.02 } };
+    case "clean_modern":
+    default:
+      return null; // "clean" means restraint — no grade earns its place here
+  }
+}
+
+/**
+ * An invisible "shape" adjustment layer — same node shape the manual
+ * editor's Menubar "Add Adjustment Layer" action creates
+ * (appendNodeOp(..., "shape", { isAdjustment: true })) — wrapping every
+ * sibling below it in this beat's own children[] with the theme's grade
+ * effect (packages/core/evaluator/adjustments.ts's AE-style model). MUST be
+ * the LAST element pushed into `children` — an adjustment node only affects
+ * siblings earlier in the same array. Scoped to THIS beat's own children,
+ * never to `comp.root` — a top-level (whole-composition) adjustment layer
+ * would flip evaluateComposition's global adjustment-vs-transition choice
+ * and silently disable every beat-to-beat transition in the video.
+ */
+function gradeNode(grade: ThemeGrade, start: number, duration: number): Node {
+  return {
+    id: createId(),
+    kind: "shape",
+    name: "Grade",
+    isAdjustment: true,
+    transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: 0, anchor: { x: 0, y: 0 } },
+    opacity: 1,
+    blend: "normal",
+    time: { start: toFrame(start), duration: toFrame(duration) },
+    origin: "user",
+    props: { shape: "rect", width: 1, height: 1, radius: 0, fill: { l: 0, c: 0, h: 0 } },
+    channels: [],
+    effects: [{ id: createId(), effect: grade.effect, enabled: true, props: grade.props }],
+  } as unknown as Node;
 }
 
 export class SceneFileError extends Error {
@@ -454,7 +780,8 @@ function buildBeatGroup(
   visual: ResolvedVisual | undefined,
   bgAssetId: string | undefined,
   lingerFrames: number,
-  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined
+  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined,
+  grade: ThemeGrade | null
 ): Node {
   // Extend the visual tail so this beat's timespan OVERLAPS the next one — the
   // evaluator only renders a transition across an actual overlap window. Audio
@@ -467,6 +794,16 @@ function buildBeatGroup(
   const margin = Math.round(W * 0.08);
   const colWidth = W - margin * 2;
   const children: Node[] = [];
+  // Off-grid layout override — see prompts/formats/*/prompt.txt's
+  // COMPOSITION section ("" | crop-low | tilt | corner | sparse). Previously
+  // written into every scene.json beat and never read anywhere in this
+  // compiler. "tilt" is a STATIC frame rotation set on the returned group
+  // node below; crop-low/corner/sparse adjust the keyword's position/width
+  // where it's built further down.
+  const composition = (beat.composition ?? "").toLowerCase();
+  // Resolved once and reused for both the b-roll's Ken Burns (needs "freeze"
+  // to hold it) and the group-level channels/effects further down.
+  const pi = resolvePatternInterrupt(beat.pattern_interrupt, startFrame, durationFrames, fps, k);
 
   // Synthesized full-bleed background (grid/lines/gradient) when there's no photo.
   if (!visual && bgAssetId) {
@@ -477,36 +814,53 @@ function buildBeatGroup(
 
   // B-roll visual behind the text (z-order 0 = bottom of the group).
   if (visual) {
-    // Ken Burns: slow zoom + drift, direction alternating per beat for variety.
-    const even = beatIndex % 2 === 0;
-    const z = 0.1 * k; // zoom travel, intensity-scaled
-    const s0 = even ? 1.06 : 1.06 + z;
-    const s1 = even ? 1.06 + z : 1.06;
-    const dx = (even ? 1 : -1) * Math.round(W * 0.02);
-    const dy = (even ? 1 : -1) * Math.round(size.height * 0.012);
-    const end = startFrame + durationFrames;
-    const kenBurns = [
-      {
-        id: createId(),
-        path: "transform.scale",
-        type: "vec2" as const,
-        // bezier — a constant-velocity Ken Burns drift reads as mechanical;
-        // easing in/out of the pan+zoom feels intentional rather than robotic.
-        keys: [
-          { frame: toFrame(startFrame), value: { x: s0, y: s0 }, interp: "bezier" as const },
-          { frame: toFrame(end), value: { x: s1, y: s1 }, interp: "linear" as const },
-        ],
-      },
-      {
-        id: createId(),
-        path: "transform.position",
-        type: "vec3" as const,
-        keys: [
-          { frame: toFrame(startFrame), value: { x: 0, y: 0, z: 0 }, interp: "bezier" as const },
-          { frame: toFrame(end), value: { x: dx, y: dy, z: 0 }, interp: "linear" as const },
-        ],
-      },
-    ];
+    // Direction/parity from the beat's OWN content, not beatIndex%2 — see
+    // hashString's doc. Reused for both the zoom direction and the drift
+    // sign, same as the coupling the original hand-rolled version had.
+    const seed = beat.id || beat.keyword || beat.body || String(beatIndex);
+    const even = hashString(seed) % 2 === 0;
+
+    // Motion tier — NOT every beat gets the same full Ken Burns treatment
+    // (previously unconditional on every single b-roll visual, the single
+    // most repetitive element the audit identified). A "static"-cammed beat
+    // at low intensity (a calm/insight/breath beat, per every format's own
+    // intensity-curve guidance) holds genuinely still — zero motion
+    // channels. "static" at ordinary intensity gets a faint breathing zoom
+    // instead of a jarring dead-still cut next to moving beats. Everything
+    // else gets the normal, intensity-scaled Ken Burns.
+    const cameraName = (beat.camera ?? "").toLowerCase();
+    const tier: "static" | "subtle" | "normal" =
+      cameraName === "static" ? (intensity <= 0.5 ? "static" : "subtle") : "normal";
+
+    let kenBurns: any[] = [];
+    if (tier !== "static") {
+      // Reuses packages/motion's own kenBurns preset (previously bypassed
+      // entirely by a hand-rolled duplicate) instead of re-implementing the
+      // same curve shape a second time. `mag` scales both the zoom range
+      // and the drift magnitude down for the "subtle" tier.
+      const mag = tier === "subtle" ? 0.5 : 1;
+      const zoomScale = 1 + (0.06 + 0.1 * k) * mag; // ends at exactly 1.0 (no permanent over-crop) at the curve's flat end
+      const driftX = (even ? 1 : -1) * Math.round(W * 0.02 * mag);
+      const driftY = (even ? 1 : -1) * Math.round(size.height * 0.012 * mag);
+      kenBurns = kenBurnsPreset.build({
+        scale: zoomScale,
+        direction: even ? "in" : "out",
+        easing: "ease-in-out",
+        driftX,
+        driftY,
+      })({
+        nodeId: createId(),
+        span: { start: toFrame(startFrame), duration: toFrame(durationFrames) },
+        fps,
+        size: { width: W, height: size.height },
+        transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: 0, anchor: { x: 0, y: 0 } },
+      });
+      // "freeze" pattern interrupt — hold the Ken Burns drift flat across
+      // the interrupt's window instead of leaving it running underneath it.
+      if (pi?.freeze) {
+        kenBurns = kenBurns.map((c) => withFreezeHold(c, pi.freeze!.start, pi.freeze!.end));
+      }
+    }
     children.push(
       mediaNode({
         assetId: visual.assetId,
@@ -551,8 +905,12 @@ function buildBeatGroup(
     } as unknown as Node);
   }
 
+  // "corner" composition forces bottom-right regardless of the beat's own
+  // layout — "text in bottom-right, max negative space" per the prompt spec.
   const align: "left" | "center" | "right" =
-    beat.layout === "center" || beat.layout === "full" ? "center" : beat.layout === "right" ? "right" : "left";
+    composition === "corner"
+      ? "right"
+      : beat.layout === "center" || beat.layout === "full" ? "center" : beat.layout === "right" ? "right" : "left";
   const alignX = (lineWidth: number): number =>
     align === "center" ? (W - lineWidth) / 2 : align === "right" ? W - margin - lineWidth : margin;
 
@@ -589,14 +947,24 @@ function buildBeatGroup(
   if (beat.keyword) {
     let fs = rolePx("keyword", W, size.height);
     const keywordFill = beat.accent_override === "spike" ? palette.spike : palette.fg;
+    // "sparse" composition: "keyword takes 35% width, rest empty" — shrink
+    // to a much narrower target than the full column even if the natural
+    // text would fit wider.
+    const keywordMaxW = composition === "sparse" ? colWidth * 0.35 : colWidth;
     // Shrink to fit the column width if the keyword would overflow.
     let w = measureText(beat.keyword, fs, 800);
-    if (w > colWidth) {
-      fs = Math.max(floorPxFor("display", W, size.height), Math.floor((fs * colWidth) / w));
+    if (w > keywordMaxW) {
+      fs = Math.max(floorPxFor("display", W, size.height), Math.floor((fs * keywordMaxW) / w));
       w = measureText(beat.keyword, fs, 800);
     }
-    const kx = alignX(Math.min(w, colWidth));
-    const ky = Math.round(size.height * 0.2);
+    const kx = alignX(Math.min(w, keywordMaxW));
+    // "crop-low"/"corner" compositions push the keyword down toward the
+    // bottom of the frame ("text sits at bottom 30% of frame" / "max
+    // negative space") — kept above the 0.58H caption band start so it
+    // doesn't collide with a beat's word-synced body captions.
+    const ky = composition === "crop-low" || composition === "corner"
+      ? Math.round(size.height * 0.46)
+      : Math.round(size.height * 0.2);
     const entF = Math.min(10, Math.max(4, Math.round(durationFrames * 0.12)));
     const rise = Math.round(size.height * 0.03);
     children.push(
@@ -780,19 +1148,41 @@ function buildBeatGroup(
       ],
     });
   }
-  // Camera move on the whole beat (text + b-roll move together).
-  groupChannels.push(...cameraChannels(beat.camera, startFrame, durationFrames, W, size.height, k));
+  // Legacy documents without layers[] have no role metadata to target. Keep
+  // their historical group camera/pattern behavior as an isolated compatibility
+  // fallback; all modern scene/3.0 layer documents use independent media motion.
+  groupChannels.push(...cameraChannels(beat.camera, beat.pattern_interrupt, startFrame, durationFrames, W, size.height, k));
 
-  // Pattern-interrupt effect burst on the beat group.
-  const groupEffects: any[] = [];
-  const pe = patternBurst(beat.pattern_interrupt, startFrame, durationFrames, fps, k);
-  if (pe) groupEffects.push(pe);
+  // Pattern-interrupt: GLSL effect bursts (chroma/invert/flash/iris) go on
+  // groupEffects; "tilt"'s rotation burst is safe to append directly; slam
+  // was already folded into the camera channel above; "freeze" holds every
+  // transform.* channel already on the group flat across its window (the
+  // b-roll's own Ken Burns, if any, was already held earlier — see above).
+  const groupEffects: any[] = pi ? [...pi.effects] : [];
+  if (pi?.extraChannels.length) groupChannels.push(...pi.extraChannels);
+  if (pi?.freeze) {
+    for (let i = 0; i < groupChannels.length; i++) {
+      if (typeof groupChannels[i].path === "string" && groupChannels[i].path.startsWith("transform.")) {
+        groupChannels[i] = withFreezeHold(groupChannels[i], pi.freeze.start, pi.freeze.end);
+      }
+    }
+  }
+
+  // Theme grade — one restrained color-grade effect for the whole video
+  // (scene.theme), applied per-beat via an adjustment layer wrapping
+  // everything else in this beat. MUST be pushed last (adjustment nodes
+  // only affect earlier siblings in the same children[] array).
+  if (grade) children.push(gradeNode(grade, startFrame, durationFrames));
 
   return {
     id: createId(),
     kind: "group",
     name: `Beat ${beatIndex + 1}${beat.keyword ? ` · ${beat.keyword}` : ""}`,
-    transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: 0, anchor: { x: 0, y: 0 } },
+    // "tilt" composition — a STATIC -2deg dutch-angle frame rotation (not a
+    // channel/burst — that's pattern_interrupt's own, different, "tilt"
+    // value, a brief jitter handled above). transform.rotation is degrees,
+    // not radians (compose-transform.ts converts internally) — plain -2 here.
+    transform: { position: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1 }, rotation: composition === "tilt" ? -2 : 0, anchor: { x: 0, y: 0 } },
     opacity: 1,
     blend: "normal",
     time: { start: toFrame(startFrame), duration: toFrame(durationFrames) },
@@ -820,8 +1210,8 @@ function scrimNode(layer: SceneLayer, start: number, dur: number, W: number, H: 
   const keys = eased([
     { frame: start, value: 0 },
     { frame: start + fadeF, value: target },
-    { frame: Math.max(start + fadeF + 1, start + dur - fadeF), value: target },
-    { frame: start + dur, value: 0 },
+    { frame: Math.max(start + fadeF + 1, start + dur - fadeF - 1), value: target },
+    { frame: start + Math.max(1, dur - 1), value: 0 },
   ]).map((k) => ({ frame: toFrame(k.frame), value: k.value, interp: k.interp }));
   return {
     id: createId(),
@@ -886,7 +1276,8 @@ function buildBeatGroupFromLayers(
   brand: string,
   ensureBgAsset: (type: string) => string,
   lingerFrames: number,
-  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined
+  transitionIn: { preset: string; durationF: Frame; props: Record<string, unknown> } | undefined,
+  grade: ThemeGrade | null
 ): Node {
   durationFrames = durationFrames + lingerFrames;
   const W = size.width, H = size.height;
@@ -897,7 +1288,7 @@ function buildBeatGroupFromLayers(
   const layers = beat.layers ?? [];
   const axis = splitAxis(layers);   // undefined unless this beat actually has left/right/top/bottom panels
 
-  for (const layer of layers) {
+  for (const [layerIndex, layer] of layers.entries()) {
     const layerStart = startFrame + Math.round(((layer.in ?? 0) / 1000) * fps);
     const layerEnd = layer.out != null ? startFrame + Math.round((layer.out / 1000) * fps) : startFrame + durationFrames;
     const layerDur = Math.max(1, layerEnd - layerStart);
@@ -908,7 +1299,11 @@ function buildBeatGroupFromLayers(
       if (layer.asset_id && (layer.kind === "image" || layer.kind === "video")) {
         children.push(
           mediaNode(
-            { assetId: layer.asset_id, kind: layer.kind, fit: layer.fit ?? "cover", opacity: layer.opacity ?? 1, start: layerStart, duration: layerDur },
+            {
+              assetId: layer.asset_id, kind: layer.kind, fit: layer.fit ?? "cover", opacity: layer.opacity ?? 1,
+              start: layerStart, duration: layerDur,
+              channels: layerMotionChannels(layer, beat, layerIndex, layerStart, layerDur, fps, W, H, k, !!transitionIn),
+            },
             slotRect(layer.slot)
           )
         );
@@ -916,7 +1311,11 @@ function buildBeatGroupFromLayers(
         // No source to resolve at all (e.g. quote_card's typographic
         // background) — a generated gradient wash, same asset every such
         // beat reuses (see compileSceneToProject's `ensureBgAsset`).
-        children.push(mediaNode({ assetId: ensureBgAsset("gradient"), kind: "image", fit: "cover", opacity: 1, start: layerStart, duration: layerDur }));
+        children.push(mediaNode({
+          assetId: ensureBgAsset("gradient"), kind: "image", fit: "cover", opacity: 1,
+          start: layerStart, duration: layerDur,
+          channels: layerMotionChannels(layer, beat, layerIndex, layerStart, layerDur, fps, W, H, k, !!transitionIn),
+        }));
       }
       // else: had a query but scene_export.py couldn't resolve/embed it — no
       // node rather than a broken asset reference.
@@ -1023,11 +1422,32 @@ function buildBeatGroupFromLayers(
       ],
     });
   }
-  groupChannels.push(...cameraChannels(beat.camera, startFrame, durationFrames, W, H, k));
+  // Camera motion is owned by media/primary/support children above. The group
+  // only carries entry opacity, pattern-interrupt transforms, and transition
+  // handoff, preventing text/background lockstep and transform doubling.
+  if ((beat.pattern_interrupt ?? "").toLowerCase() === "slam") {
+    groupChannels.push(...cameraChannels("static", beat.pattern_interrupt, startFrame, durationFrames, W, H, k));
+  }
 
-  const groupEffects: any[] = [];
-  const pe = patternBurst(beat.pattern_interrupt, startFrame, durationFrames, fps, k);
-  if (pe) groupEffects.push(pe);
+  // Same pattern-interrupt resolution as buildBeatGroup — see its own
+  // comment. The layer compiler has no per-visual Ken Burns of its own to
+  // freeze (see the "no per-shot motion on layer-based archetypes" note in
+  // §19/§23 of the audit), so "freeze" only holds the group's own camera
+  // channels here.
+  const pi = resolvePatternInterrupt(beat.pattern_interrupt, startFrame, durationFrames, fps, k);
+  const groupEffects: any[] = pi ? [...pi.effects] : [];
+  if (pi?.extraChannels.length) groupChannels.push(...pi.extraChannels);
+  if (pi?.freeze) {
+    for (let i = 0; i < groupChannels.length; i++) {
+      if (typeof groupChannels[i].path === "string" && groupChannels[i].path.startsWith("transform.")) {
+        groupChannels[i] = withFreezeHold(groupChannels[i], pi.freeze.start, pi.freeze.end);
+      }
+    }
+  }
+
+  // Theme grade — same adjustment-layer mechanism as buildBeatGroup; see
+  // its own comment. Must be pushed last.
+  if (grade) children.push(gradeNode(grade, startFrame, durationFrames));
 
   return {
     id: createId(),
@@ -1061,6 +1481,7 @@ export function compileSceneToProject(scene: SceneDoc): Project {
   const background = hexToOklch(pal.bg ?? "#080808");
   const brand = scene.brand ?? "";
   const beats = scene.beats ?? [];
+  const grade = themeGrade(scene.theme);
 
   // Resolved media library (dedup by id) + a kind lookup for beat visuals/audio.
   const sceneAssets = scene.assets ?? [];
@@ -1163,8 +1584,8 @@ export function compileSceneToProject(scene: SceneDoc): Project {
       !!(beat.layers && beat.layers.length > 0) &&
       (archetype !== "text_over_dimmed" || COMPILE_TEXT_OVER_DIMMED_VIA_LAYERS);
     const node = viaLayers
-      ? buildBeatGroupFromLayers(beat, archetype, i, cursor, durFrames, fps, size, palette, brand, ensureBgAsset, linger, transitionIn)
-      : buildBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, visual, bgAssetId, linger, transitionIn);
+      ? buildBeatGroupFromLayers(beat, archetype, i, cursor, durFrames, fps, size, palette, brand, ensureBgAsset, linger, transitionIn, grade)
+      : buildBeatGroup(beat, i, cursor, durFrames, fps, size, palette, brand, visual, bgAssetId, linger, transitionIn, grade);
     root.push(node);
 
     // One voiceover AudioTrack per beat, placed at the beat's start (sequential;
@@ -1194,11 +1615,9 @@ export function compileSceneToProject(scene: SceneDoc): Project {
   const totalFrames = Math.max(1, cursor);
 
   // Background music (see assets/bgm/README.md — entirely opt-in
-  // server-side; `scene.bgm` is absent unless a file matched). Flat volume,
-  // looped across the whole composition — `loop: true` because a several-
-  // minute-long generated video will usually outlast a shorter music bed.
-  // No ducking-during-playback yet — see SceneDoc.music_automation's doc
-  // comment for exactly why not.
+  // server-side; `scene.bgm` is absent unless a file matched). Looped across
+  // the whole composition — `loop: true` because a several-minute-long
+  // generated video will usually outlast a shorter music bed.
   if (scene.bgm?.asset_id && assetKind.get(scene.bgm.asset_id) === "audio") {
     audioTracks.push({
       id: createId(),
@@ -1215,6 +1634,13 @@ export function compileSceneToProject(scene: SceneDoc): Project {
       muted: false,
       solo: false,
       lane: 1,
+      // Ducking under narration — audio_mix.py's compute_ducking_envelope,
+      // finally consumed end-to-end (audio-engine.ts for live preview,
+      // packages/export/audio-render.ts for export). `at_ms`/`gain_db` map
+      // directly onto AudioTrack's `atMs`/`gainDb`, no conversion.
+      ...(scene.music_automation && scene.music_automation.length > 0
+        ? { gainAutomation: scene.music_automation.map((k) => ({ atMs: k.at_ms, gainDb: k.gain_db })) }
+        : {}),
     });
   }
 

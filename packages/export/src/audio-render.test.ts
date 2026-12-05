@@ -242,3 +242,116 @@ describe("renderCompositionAudio", () => {
     expect(result).toBe(renderedBuffer);
   });
 });
+
+describe("renderCompositionAudio — gainAutomation (music ducking)", () => {
+  it("schedules the first keyframe with setValueAtTime and ramps subsequent ones, converting dB to linear gain on top of volume", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({
+      audioTracks: [track({
+        volume: 0.5,
+        endFrame: 300, // 10s at fps 30 — long enough for every keyframe below
+        gainAutomation: [
+          { atMs: 0, gainDb: 0 },     // unity: 0.5 * 10^0 = 0.5
+          { atMs: 1000, gainDb: -14 }, // ducked: 0.5 * 10^(-14/20)
+          { atMs: 2000, gainDb: 0 },  // released: back to 0.5
+        ],
+      })],
+    });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    const calls = gains[0].__recorded.calls;
+    expect(calls[0].method).toBe("setValueAtTime");
+    expect(calls[0].value).toBeCloseTo(0.5);
+    expect(calls[0].time).toBeCloseTo(0);
+
+    expect(calls[1].method).toBe("linearRampToValueAtTime");
+    expect(calls[1].value).toBeCloseTo(0.5 * Math.pow(10, -14 / 20));
+    expect(calls[1].time).toBeCloseTo(1);
+
+    expect(calls[2].method).toBe("linearRampToValueAtTime");
+    expect(calls[2].value).toBeCloseTo(0.5);
+    expect(calls[2].time).toBeCloseTo(2);
+  });
+
+  it("offsets automation keyframes by the track's own startFrame (track-relative atMs, not composition-absolute)", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({
+      audioTracks: [track({
+        startFrame: 60, // 2s in, per fps=30
+        endFrame: 300,
+        gainAutomation: [{ atMs: 500, gainDb: 0 }],
+      })],
+    });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    const calls = gains[0].__recorded.calls;
+    expect(calls[0].time).toBeCloseTo(2.5); // 2s (startFrame) + 0.5s (atMs)
+  });
+
+  it("drops keyframes that fall after the track's own end", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({
+      audioTracks: [track({
+        endFrame: 60, // 2s window at fps=30
+        gainAutomation: [
+          { atMs: 0, gainDb: 0 },
+          { atMs: 1000, gainDb: -14 },
+          { atMs: 5000, gainDb: 0 }, // well past the 2s track window
+        ],
+      })],
+    });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    const calls = gains[0].__recorded.calls;
+    expect(calls).toHaveLength(2); // the 5000ms keyframe never gets scheduled
+  });
+
+  it("mute still silences a track that has gainAutomation", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({
+      audioTracks: [track({
+        muted: true,
+        endFrame: 300,
+        gainAutomation: [{ atMs: 0, gainDb: 0 }, { atMs: 1000, gainDb: -14 }],
+      })],
+    });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    const calls = gains[0].__recorded.calls;
+    expect(calls.every((call) => call.value === 0)).toBe(true);
+  });
+
+  it("gainAutomation takes over from fadeIn/fadeOut entirely when both are set (documented simplification)", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({
+      audioTracks: [track({
+        volume: 1, fadeIn: 1, fadeOut: 1, endFrame: 300,
+        gainAutomation: [{ atMs: 0, gainDb: 0 }],
+      })],
+    });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    // Only the automation's own single keyframe — no separate fade-in ramp
+    // (which would add a "0 -> volume" setValueAtTime/ramp pair) and no
+    // fade-out ramp at the end.
+    const calls = gains[0].__recorded.calls;
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ method: "setValueAtTime", value: 1 });
+  });
+
+  it("a track with no gainAutomation is completely unaffected (back-compat)", async () => {
+    const { ctx, gains } = fakeContext();
+    const c = comp({ audioTracks: [track({ volume: 0.7, fadeIn: 1, fadeOut: 1, endFrame: 300 })] });
+
+    await renderCompositionAudio({ comp: c, resolveUrl: () => "url" }, depsFor(ctx));
+
+    const calls = gains[0].__recorded.calls;
+    // fadeIn (2 calls) + fadeOut (2 calls) = 4, the pre-existing behavior.
+    expect(calls).toHaveLength(4);
+  });
+});

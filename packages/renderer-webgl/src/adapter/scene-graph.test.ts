@@ -41,7 +41,7 @@ function tree(nodes: RenderNode[]): RenderTree {
 }
 
 describe("SceneGraphAdapter", () => {
-  it("creates Sprite/Container/Graphics for image/text/shape and skips group", () => {
+  it("creates recursive Container/Sprite/Text/Graphics displays for group/image/text/shape", () => {
     const adapter = new SceneGraphAdapter(makeTextureManager());
 
     const groupNode: RenderNode = { id: "g", matrix: [...IDENTITY], opacity: 1, blend: "normal", t: "group", children: [] };
@@ -79,10 +79,13 @@ describe("SceneGraphAdapter", () => {
 
     adapter.reconcile(tree([groupNode, imageNode, textNode, shapeNode]));
 
-    // group contributes nothing visually.
-    expect(adapter.root.children).toHaveLength(3);
+    // A plain group is a recursive passthrough container (empty in this
+    // fixture); transition evaluation relies on populated groups rendering.
+    expect(adapter.root.children).toHaveLength(4);
 
-    const [img, txt, shp] = adapter.root.children;
+    const [grp, img, txt, shp] = adapter.root.children;
+    expect(grp).toBeInstanceOf(Container);
+    expect((grp as Container).children).toHaveLength(0);
     // image is now a Container wrapping one child Sprite (createDisplay's
     // doc) — NOT a bare Sprite — so the outer Container can carry
     // `node.matrix` (asserted below) independently of the inner Sprite's
@@ -110,14 +113,17 @@ describe("SceneGraphAdapter", () => {
 
     // text: one PIXI.Text per GlyphRun.
     expect(txt.children).toHaveLength(2);
-    const [run1, run2] = txt.children as Text[];
+    const [slot1, slot2] = txt.children as Container[];
+    const run1 = slot1.children.find((c) => c instanceof Text) as Text;
+    const run2 = slot2.children.find((c) => c instanceof Text) as Text;
     expect(run1.text).toBe("Hello");
     expect(run1.position.x).toBe(0);
     expect(run1.position.y).toBe(0);
     expect(run1.style.fontFamily).toBe("Inter");
     expect(run1.style.fontSize).toBe(64);
     expect(run2.text).toBe("World");
-    expect(run2.position.y).toBe(76.8);
+    expect(slot2.position.y).toBe(76.8);
+    expect(run2.position.y).toBe(0);
 
     // shape: rect geometry was drawn (fill + stroke = 2 instructions).
     // getLocalBounds() pads by half the stroke width on each side (2px stroke -> +1).
@@ -250,7 +256,8 @@ describe("SceneGraphAdapter", () => {
     // scale = 1 (identity) -> resolution stays at the dpr floor (1 in this headless test env).
     adapter.reconcile(tree([textNode([...IDENTITY])]));
     const container = adapter.root.children[0] as Container;
-    const text = container.children[0] as Text;
+    const slot = container.children[0] as Container;
+    const text = slot.children.find((c) => c instanceof Text) as Text;
     expect(text.resolution).toBeCloseTo(1);
 
     // scale = 6 -> resolution follows the scale (still under the cap).
@@ -580,6 +587,20 @@ describe("SceneGraphAdapter — transitionGroup (Phase 2 §5/§13 acceptance tes
     return { id, matrix: [...IDENTITY], opacity: 1, blend: "normal", t: "transitionGroup", from, to, ref, uniforms: {}, progress };
   }
 
+  it("recurses into a contract group used to wrap a multi-node transition side", () => {
+    const adapter = new SceneGraphAdapter(makeTextureManager());
+    const wrapped: RenderNode = {
+      id: "wrapped", matrix: [...IDENTITY], opacity: 1, blend: "normal", t: "group",
+      children: [shapeNode("a"), shapeNode("b")],
+    };
+    adapter.reconcile(tree([wrapped]));
+    const display = adapter.root.children[0] as Container;
+    expect(display).toBeInstanceOf(Container);
+    expect(display.children).toHaveLength(2);
+    expect(display.children[0]).toBeInstanceOf(Graphics);
+    expect(display.children[1]).toBeInstanceOf(Graphics);
+  });
+
   it("creates a Container for the FROM side, keyed-diffs both FROM and TO subtrees, and never throws even with no Renderer available (headless test env — degrades to no filter that frame)", () => {
     const adapter = new SceneGraphAdapter(makeTextureManager()); // no getRenderer passed -> always undefined
     const group = transitionGroupNode("t1", shapeNode("a"), shapeNode("b"));
@@ -612,6 +633,23 @@ describe("SceneGraphAdapter — transitionGroup (Phase 2 §5/§13 acceptance tes
     // separate Containers (TO never appears directly in the visible tree):
     const display = adapter.root.children[0] as Container;
     expect(call.container).not.toBe(display);
+  });
+
+  it("renders cross-dissolve directly as two alpha-weighted subtrees, avoiding the real-browser empty RenderTexture frame", () => {
+    const renderSpy = vi.fn();
+    const fakeRenderer = { render: renderSpy } as unknown as import("pixi.js").Renderer;
+    const adapter = new SceneGraphAdapter(makeTextureManager(), () => fakeRenderer);
+    const from = { ...shapeNode("from"), opacity: 0.8 };
+    const to = { ...shapeNode("to"), opacity: 0.6 };
+
+    adapter.reconcile(tree([transitionGroupNode("t1", from, to, "cross-dissolve", 0.25)]));
+
+    const display = adapter.root.children[0] as Container;
+    expect(display.children).toHaveLength(2);
+    expect(display.children[0].alpha).toBeCloseTo(0.8 * 0.75);
+    expect(display.children[1].alpha).toBeCloseTo(0.6 * 0.25);
+    expect(display.filters).toEqual([]);
+    expect(renderSpy).not.toHaveBeenCalled();
   });
 
   it("resizes the TO-side RenderTexture to match the comp's actual size (tree.size), not a placeholder", () => {

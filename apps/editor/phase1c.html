@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SeaBytes Phase 1C Browser Verification</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #05070b; color: #fff; font: 14px system-ui; }
+      body { display: grid; place-items: start center; }
+      #stage { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; }
+      canvas { display: block; width: 540px; height: 960px; }
+      #status { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="status">booting</div>
+    <script type="module" src="/src/phase1c.ts"></script>
+  </body>
+</html>

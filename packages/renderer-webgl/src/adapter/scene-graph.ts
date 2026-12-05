@@ -166,7 +166,6 @@ export class SceneGraphAdapter {
     const seen = new Set<string>();
 
     nodes.forEach((node, index) => {
-      if (node.t === "group") return; // P1: no visual content — see class doc.
       seen.add(node.id);
 
       let display = displays.get(node.id);
@@ -264,6 +263,8 @@ export class SceneGraphAdapter {
       }
       case "text":
         return new Container(); // holds one PIXI.Text per GlyphRun
+      case "group":
+        return new Container(); // recursive contract passthrough group
       case "shape":
         return new Graphics();
       case "effectGroup":
@@ -282,13 +283,15 @@ export class SceneGraphAdapter {
         // instead of drawn directly.
         return new Container();
       default:
-        // "group" is filtered out by reconcileChildren() before this is called.
         throw new Error(`unhandled RenderNode type: ${(node as RenderNode).t}`);
     }
   }
 
   private updateContent(display: Display, node: RenderNode, level: LevelState): void {
     switch (node.t) {
+      case "group":
+        this.reconcileGroup(display as Container, node, level);
+        break;
       case "image":
       case "video":
         this.updateSprite(display as Container, node);
@@ -306,6 +309,17 @@ export class SceneGraphAdapter {
         this.reconcileTransitionGroup(display, node, level);
         break;
     }
+  }
+
+  /** Reconciles a plain contract `group` as a recursive passthrough subtree. */
+  private reconcileGroup(container: Container, node: Extract<RenderNode, { t: "group" }>, parentLevel: LevelState): void {
+    let group = parentLevel.groups.get(node.id);
+    if (!group) {
+      group = createLevelState();
+      parentLevel.groups.set(node.id, group);
+    }
+    this.reconcileChildren(container, node.children, group);
+    container.filters = [];
   }
 
   /**
@@ -484,6 +498,27 @@ export class SceneGraphAdapter {
     // placeholder on this transitionGroup's first real frame).
     if (state.toTexture.width !== this.compSize.width || state.toTexture.height !== this.compSize.height) {
       state.toTexture.resize(this.compSize.width, this.compSize.height);
+    }
+
+    // Real-browser Phase 1C verification found that Pixi's two-texture filter
+    // path can produce an entirely empty frame for cross-dissolve even though
+    // both evaluated subtrees are populated (the same black frame appeared in
+    // preview and the encoded MP4). A dissolve needs no shader or offscreen
+    // texture: draw both complete subtrees in order and weight their root
+    // display alpha by progress. Keeping this primitive on the normal scene
+    // graph path also avoids RenderTexture initialization/coordinate-space
+    // hazards while preserving each side's own effects and transforms.
+    if (node.ref === "cross-dissolve") {
+      this.reconcileChildren(state.toContainer, [], state.toLevel);
+      this.reconcileChildren(container, [node.from, node.to], state.fromLevel);
+      const progress = Math.max(0, Math.min(1, node.progress));
+      const fromDisplay = state.fromLevel.displays.get(node.from.id);
+      const toDisplay = state.fromLevel.displays.get(node.to.id);
+      if (fromDisplay) fromDisplay.alpha = node.from.opacity * (1 - progress);
+      if (toDisplay) toDisplay.alpha = node.to.opacity * progress;
+      container.filterArea = null as unknown as Rectangle;
+      container.filters = [];
+      return;
     }
 
     this.reconcileChildren(state.toContainer, [node.to], state.toLevel);

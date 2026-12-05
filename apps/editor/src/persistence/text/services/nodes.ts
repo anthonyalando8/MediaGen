@@ -143,7 +143,7 @@ export function emitCenteredBlock(fit: FitResult, top: number, box: FitBox, star
 
 /** A centered, wrapped block fitted into `box`, each line rising+fading in.
  * (Verbatim `layerTextNodes`.) Used by hero-title / pull-quote. */
-export function centeredTextNodes(text: string, start: number, dur: number, box: FitBox, fill: ColorOKLCH, startPx: number, floor: number, weight = 700, beatId = ""): Node[] {
+export function centeredTextNodes(text: string, start: number, dur: number, box: FitBox, fill: ColorOKLCH, startPx: number, floor: number, weight = 700, beatId = "", name = "text"): Node[] {
   const fit = fitTextToBox(text, box.w, box.h, weight, startPx, floor, LINE_H_BODY);
   if (!fit.fits && beatId) console.warn(`[text] overflow on ${beatId}: "${text.slice(0, 32)}…" (floor ${fit.fs}px)`);
   const top = box.y + Math.max(0, Math.round((box.h - fit.totalH) / 2));
@@ -153,7 +153,7 @@ export function centeredTextNodes(text: string, start: number, dur: number, box:
     const x = Math.round(box.x + (box.w - ln.width) / 2);
     const y = top + li * fit.lineH;
     return textNode({
-      name: `text · line ${li + 1}`, text: ln.text,
+      name: `${name} · line ${li + 1}`, text: ln.text,
       x, y, fontSize: fit.fs, weight, align: "left", fill,
       start, duration: dur,
       posKeys: [{ frame: start, value: { x, y: y + rise, z: 0 } }, { frame: start + entF, value: { x, y, z: 0 } }],

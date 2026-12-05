@@ -1,0 +1,4675 @@
+{
+  "id": "9jKacWoll5uR",
+  "schema": "1.0.0",
+  "name": "Scene phase1-short",
+  "comps": {
+    "Kq5MdmD64K6B": {
+      "id": "Kq5MdmD64K6B",
+      "name": "Main",
+      "size": {
+        "width": 1080,
+        "height": 1920
+      },
+      "fps": 30,
+      "duration": 894,
+      "background": {
+        "l": 0.13440923051771406,
+        "c": 5.009969084130531e-9,
+        "h": 89.87556318594604
+      },
+      "root": [
+        {
+          "id": "a-QYqTxuX54S",
+          "kind": "group",
+          "name": "Beat 1 · title_card",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 0,
+            "duration": 138
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [
+            {
+              "id": "QEJywx2m8oiz",
+              "path": "transform.scale",
+              "type": "vec2",
+              "keys": [
+                {
+                  "frame": 0,
+                  "value": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "interp": "linear"
+                },
+                {
+                  "frame": 3,
+                  "value": {
+                    "x": 1.1376,
+                    "y": 1.1376
+                  },
+                  "interp": "linear"
+                },
+                {
+                  "frame": 9,
+                  "value": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "interp": "linear"
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "id": "alRdY8t1Oxj0",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "mozI56-2Asf-",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 8,
+                      "value": 1,
+                      "interp": "linear"
+                    },
+                    {
+                      "frame": 131,
+                      "value": 1,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 137,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "e12n8aVE3ys0",
+                  "path": "transform.scale",
+                  "type": "vec2",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 137,
+                      "value": {
+                        "x": 1.048,
+                        "y": 1.048
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "pressure-asset"
+              }
+            },
+            {
+              "id": "5sK0Un_o_Cr-",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "OeGzvflm9jSP",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 6,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 131,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 137,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "VaNQx4yj6znw",
+              "kind": "text",
+              "name": "text · line 1",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 787,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "WHY PRESSURE MOVES",
+                "fontFamily": "Inter",
+                "fontSize": 76,
+                "weight": 700,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": -0.76,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "ce-H7LCznKEw",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "BSWIQcJ_RNG_",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 86,
+                        "y": 793,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": {
+                        "x": 86,
+                        "y": 787,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "OGHsEcQ1TqaF",
+              "kind": "text",
+              "name": "text · line 2",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 884.28,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "WATER",
+                "fontFamily": "Inter",
+                "fontSize": 76,
+                "weight": 700,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": -0.76,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "1HqTjC0hfEhQ",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "tNA6tJo6Vcs2",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 86,
+                        "y": 890.28,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": {
+                        "x": 86,
+                        "y": 884.28,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "3WRT-1CEpapa",
+              "kind": "text",
+              "name": "text · line 1",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1020,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "Pressure rises, the valve opens, and",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 400,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "g5dDMiaUIp3O",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "meHDJIjnx2p_",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 86,
+                        "y": 1023,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": {
+                        "x": 86,
+                        "y": 1020,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "A00L0n6qSo43",
+              "kind": "text",
+              "name": "text · line 2",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1058.4,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "water moves toward the",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 400,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "gR9qjionWjuR",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "cWXXzO9WV9v9",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 86,
+                        "y": 1061.4,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": {
+                        "x": 86,
+                        "y": 1058.4,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Y-7CGiL3-8_E",
+              "kind": "text",
+              "name": "text · line 3",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1096.8,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "lower-pressure side.",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 400,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "lRrree4Ncwgg",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "qAljihU0qR7w",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 0,
+                      "value": {
+                        "x": 86,
+                        "y": 1099.8,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 10,
+                      "value": {
+                        "x": 86,
+                        "y": 1096.8,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "SZKXl2zGJai0",
+              "kind": "text",
+              "name": "pressure · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "3eiG3EdI7MM9",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 0,
+                "duration": 138
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "yaDMFQeXowUq",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ASYEMkdn64vJ",
+          "kind": "group",
+          "name": "Beat 2 · comparison",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 126,
+            "duration": 168
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [],
+          "children": [
+            {
+              "id": "gRlNpFIShbXI",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 126,
+                "duration": 168
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "QswvQ16-u0Ov",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 126,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 134,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "lCwFuj39Lv59",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 126,
+                      "value": {
+                        "x": 0,
+                        "y": 61,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 293,
+                      "value": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "comparison-asset"
+              }
+            },
+            {
+              "id": "qBg4oBhF441b",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 126,
+                "duration": 168
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "7BnyKAz9u-yi",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 126,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 132,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 287,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 293,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "_cvKTecIEC0A",
+              "kind": "text",
+              "name": "comparison · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 126,
+                "duration": 168
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "xRAKLvNN0RL0",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 126,
+                "duration": 168
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "ywIsMNtOror6",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ],
+          "transitionIn": {
+            "preset": "cross-dissolve",
+            "durationF": 12,
+            "props": {}
+          }
+        },
+        {
+          "id": "5SDuEGMZLPQA",
+          "kind": "group",
+          "name": "Beat 3 · text_over_dimmed",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 282,
+            "duration": 144
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [],
+          "children": [
+            {
+              "id": "ya--NJz7zdt-",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "LdW6NfuBt4ac",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 290,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "PS6GRQhUViaU",
+                  "path": "transform.scale",
+                  "type": "vec2",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": {
+                        "x": 1.06912,
+                        "y": 1.06912
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 425,
+                      "value": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "valve-asset"
+              }
+            },
+            {
+              "id": "vwgvm_LzDqoW",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "0s0UaIXGebIG",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 288,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 419,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 425,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lB_GFJd-IDYj",
+              "kind": "text",
+              "name": "valve · keyword",
+              "transform": {
+                "position": {
+                  "x": 684.88,
+                  "y": 384,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "STEP 3",
+                "fontFamily": "Inter",
+                "fontSize": 92,
+                "weight": 800,
+                "align": "right",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "oTVkhWtFJQbP",
+                  "path": "transform.scale",
+                  "type": "vec2",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": {
+                        "x": 0.94,
+                        "y": 0.94
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 292,
+                      "value": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "XdElYb3qbMWE",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": {
+                        "x": 684.88,
+                        "y": 442,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 292,
+                      "value": {
+                        "x": 684.88,
+                        "y": 384,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QsUTTOX8XgEG",
+              "kind": "text",
+              "name": "valve · Pressure",
+              "transform": {
+                "position": {
+                  "x": 209.9999999999999,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "Pressure",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "O7j6XnWKYjya",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 288,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 290,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 303,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "gZaNmYT--V74",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 287,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 290,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0EKWT3Kgg_ws",
+              "kind": "text",
+              "name": "valve · rises,",
+              "transform": {
+                "position": {
+                  "x": 492.2399999999999,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "rises,",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "tnFEwYtf9J_x",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 303,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 305,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 315,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "6iopMfRtvpam",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 302,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 305,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-0PX6mu9xX0",
+              "kind": "text",
+              "name": "valve · the",
+              "transform": {
+                "position": {
+                  "x": 711.76,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "the",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "jjS3zyBTzOZ2",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 327,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 329,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 333,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "jmTvrWKyUvpE",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 326,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 329,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "5HKVjXexu7Rh",
+              "kind": "text",
+              "name": "valve · valve",
+              "transform": {
+                "position": {
+                  "x": 837.2,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "valve",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "A868k2I-PADZ",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 333,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 335,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 345,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "DW7iUT9JFApv",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 332,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 335,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qfRorlH6el4I",
+              "kind": "text",
+              "name": "valve · opens,",
+              "transform": {
+                "position": {
+                  "x": 304.0799999999999,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "opens,",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "VCwb-r9L99xI",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 345,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 347,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 360,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "AwN7J7nSlcbP",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 344,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 347,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fCwLpy9dRR2G",
+              "kind": "text",
+              "name": "valve · and",
+              "transform": {
+                "position": {
+                  "x": 523.5999999999999,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "and",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "cvLta12xU3Cc",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 372,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 374,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 378,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "kbR0ce0ZsvJe",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 371,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 374,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e0B5onoqaa6c",
+              "kind": "text",
+              "name": "valve · water",
+              "transform": {
+                "position": {
+                  "x": 649.04,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "water",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "ijWf74cSs1jo",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 378,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 380,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 390,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "W0EGL7PAyFL3",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 377,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 380,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "9eSYfC69pIYE",
+              "kind": "text",
+              "name": "valve · moves",
+              "transform": {
+                "position": {
+                  "x": 837.2,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "moves",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "hc3QZDeHbGWe",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 390,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 392,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 402,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "UTl86yK6X8sf",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 282,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 389,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 392,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "IV9VTCKX_rqe",
+              "kind": "text",
+              "name": "valve · toward",
+              "transform": {
+                "position": {
+                  "x": 209.9999999999999,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "toward",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "oFHN_rWh6hcI",
+              "kind": "text",
+              "name": "valve · the",
+              "transform": {
+                "position": {
+                  "x": 429.5199999999999,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "the",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "kXRk_QAbxMFL",
+              "kind": "text",
+              "name": "valve · lower-pressure",
+              "transform": {
+                "position": {
+                  "x": 554.9599999999999,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "lower-pressure",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "8EqsKE7KtwPn",
+              "kind": "text",
+              "name": "valve · side.",
+              "transform": {
+                "position": {
+                  "x": 837.2,
+                  "y": 1329.04,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "side.",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "kJs6JU-P9rlo",
+              "kind": "text",
+              "name": "valve · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "BOCHOCgR8p3u",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 282,
+                "duration": 144
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "V3O0oVmY2aNb",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ],
+          "transitionIn": {
+            "preset": "wipe-linear",
+            "durationF": 12,
+            "props": {
+              "angle": 0,
+              "feather": 0.09
+            }
+          }
+        },
+        {
+          "id": "sVW0YxrNnKc0",
+          "kind": "group",
+          "name": "Beat 4 · list_card",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 426,
+            "duration": 195
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [
+            {
+              "id": "0_7pZzf5fXYG",
+              "path": "opacity",
+              "type": "scalar",
+              "keys": [
+                {
+                  "frame": 426,
+                  "value": 0,
+                  "interp": "bezier",
+                  "outHandle": [
+                    0,
+                    0
+                  ],
+                  "inHandle": [
+                    0.58,
+                    1
+                  ]
+                },
+                {
+                  "frame": 432,
+                  "value": 1,
+                  "interp": "linear"
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "id": "KDZJ2izsc2iJ",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 426,
+                "duration": 195
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "59i723sMCMNR",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 426,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 434,
+                      "value": 1,
+                      "interp": "linear"
+                    },
+                    {
+                      "frame": 614,
+                      "value": 1,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 620,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "JVdT_WCgSMHA",
+                  "path": "transform.scale",
+                  "type": "vec2",
+                  "keys": [
+                    {
+                      "frame": 426,
+                      "value": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 620,
+                      "value": {
+                        "x": 1.035,
+                        "y": 1.035
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "sequence-asset"
+              }
+            },
+            {
+              "id": "M6BrctHFDJVS",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 426,
+                "duration": 195
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "D1gDeB_9Sl4l",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 426,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 432,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 614,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 620,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "aFGTm6XF4jdm",
+              "kind": "text",
+              "name": "text · line 1",
+              "transform": {
+                "position": {
+                  "x": 378,
+                  "y": 899,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 426,
+                "duration": 195
+              },
+              "origin": "user",
+              "props": {
+                "text": "STEP 4",
+                "fontFamily": "Inter",
+                "fontSize": 96,
+                "weight": 800,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "_RDPSEYijwIs",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 426,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 436,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "76jzrqRxQqv2",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 426,
+                      "value": {
+                        "x": 378,
+                        "y": 935,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 436,
+                      "value": {
+                        "x": 378,
+                        "y": 899,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ZO7G24vxfGgm",
+              "kind": "text",
+              "name": "sequence · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 426,
+                "duration": 195
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "5nzfc3yA59AP",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 426,
+                "duration": 195
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "dQMm1mPmVaDp",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vqDww7G847x2",
+          "kind": "group",
+          "name": "Beat 5 · full_bleed_video",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 609,
+            "duration": 132
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [],
+          "children": [
+            {
+              "id": "uT9LtfY_u9gv",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "-qeIDflFXWuN",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 617,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "v1oTswuIZR2x",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 627,
+                      "value": {
+                        "x": 6,
+                        "y": -6,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 647,
+                      "value": {
+                        "x": -6,
+                        "y": 6,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 666,
+                      "value": {
+                        "x": 6,
+                        "y": 6,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 684,
+                      "value": {
+                        "x": -6,
+                        "y": -6,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 703,
+                      "value": {
+                        "x": 6,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 723,
+                      "value": {
+                        "x": 0,
+                        "y": 6,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 740,
+                      "value": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "result-asset"
+              }
+            },
+            {
+              "id": "XhYipMALnuI4",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "ABtfyf5m83ib",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 615,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 734,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 740,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "aeUpMiaJ0asZ",
+              "kind": "text",
+              "name": "result · Pressure",
+              "transform": {
+                "position": {
+                  "x": 147.99999999999994,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "Pressure",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "hNQ69Kt80lxx",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 615,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 617,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 630,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "JE4qXJ-0YfPW",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 614,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 617,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Tz8NzEL2kG7v",
+              "kind": "text",
+              "name": "result · rises,",
+              "transform": {
+                "position": {
+                  "x": 430.23999999999995,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "rises,",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "pqLAigPld23s",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 630,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 632,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 642,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "LUg56I_TlFXO",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 629,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 632,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acr4cpmxXXSL",
+              "kind": "text",
+              "name": "result · the",
+              "transform": {
+                "position": {
+                  "x": 649.76,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "the",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "yRrf1rChKKIC",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 654,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 656,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 660,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "fLSQzl8pW_wS",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 653,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 656,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "_WeOBYK8FkKW",
+              "kind": "text",
+              "name": "result · valve",
+              "transform": {
+                "position": {
+                  "x": 775.2,
+                  "y": 1114,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "valve",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "ApxVAikzHnrP",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 660,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 662,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 672,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "MlngboEzmStq",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 659,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 662,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "T93QViB8Vpc3",
+              "kind": "text",
+              "name": "result · opens,",
+              "transform": {
+                "position": {
+                  "x": 195.03999999999996,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "opens,",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "hKOCcPsCYPTa",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 672,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 674,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 687,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "Fi1pcDrIKgbU",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 671,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 674,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "K1QJkI1wORFj",
+              "kind": "text",
+              "name": "result · and",
+              "transform": {
+                "position": {
+                  "x": 414.56,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "and",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "u64tkZs6Q-JW",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 699,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 701,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 705,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "PbwoRSw2Q7uY",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 698,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 701,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mLAUjOivSbBb",
+              "kind": "text",
+              "name": "result · water",
+              "transform": {
+                "position": {
+                  "x": 540,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "water",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "x_rK7pvcxVbL",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 705,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 707,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 717,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "7f16hGnWlyj8",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 704,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 707,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "o6O85-aLHNeF",
+              "kind": "text",
+              "name": "result · moves",
+              "transform": {
+                "position": {
+                  "x": 728.1600000000001,
+                  "y": 1185.68,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "moves",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "fpkGla8Jec-U",
+                  "path": "props.fill",
+                  "type": "color",
+                  "keys": [
+                    {
+                      "frame": 717,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 719,
+                      "value": {
+                        "l": 0.7576015264278385,
+                        "c": 0.15245067897033202,
+                        "h": 74.86459080155674
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 729,
+                      "value": {
+                        "l": 0.9618524547046726,
+                        "c": 0.004540620719499451,
+                        "h": 78.29791767124723
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "g_XGejTGZ7_l",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 609,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 716,
+                      "value": 0.45,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 719,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "-sz238vKfTgV",
+              "kind": "text",
+              "name": "result · toward",
+              "transform": {
+                "position": {
+                  "x": 147.99999999999994,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "toward",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "dQu3Y-xphezL",
+              "kind": "text",
+              "name": "result · the",
+              "transform": {
+                "position": {
+                  "x": 367.52,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "the",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "z9zeg4ZHMVmU",
+              "kind": "text",
+              "name": "result · lower-pressure",
+              "transform": {
+                "position": {
+                  "x": 492.96000000000004,
+                  "y": 1257.3600000000001,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "lower-pressure",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "XqvbiHgj5409",
+              "kind": "text",
+              "name": "result · side.",
+              "transform": {
+                "position": {
+                  "x": 461.6,
+                  "y": 1329.04,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "side.",
+                "fontFamily": "Inter",
+                "fontSize": 56,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "Iw6AOw6PDeyX",
+              "kind": "text",
+              "name": "result · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "195AJjp-GdA0",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 609,
+                "duration": 132
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "lObPZDoK1D-J",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ],
+          "transitionIn": {
+            "preset": "dip",
+            "durationF": 12,
+            "props": {
+              "color": {
+                "l": 0.13440923051771406,
+                "c": 5.009969084130531e-9,
+                "h": 89.87556318594604
+              }
+            }
+          }
+        },
+        {
+          "id": "Vq0K8mmURqyQ",
+          "kind": "group",
+          "name": "Beat 6 · lower_third",
+          "transform": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rotation": 0,
+            "anchor": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "time": {
+            "start": 741,
+            "duration": 153
+          },
+          "origin": "user",
+          "props": {},
+          "channels": [
+            {
+              "id": "f906ui40a8ge",
+              "path": "opacity",
+              "type": "scalar",
+              "keys": [
+                {
+                  "frame": 741,
+                  "value": 0,
+                  "interp": "bezier",
+                  "outHandle": [
+                    0,
+                    0
+                  ],
+                  "inHandle": [
+                    0.58,
+                    1
+                  ]
+                },
+                {
+                  "frame": 747,
+                  "value": 1,
+                  "interp": "linear"
+                }
+              ]
+            }
+          ],
+          "children": [
+            {
+              "id": "BteBYba-GSrE",
+              "kind": "image",
+              "name": "B-roll (image)",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "fit": "cover"
+              },
+              "channels": [
+                {
+                  "id": "U8QekwYpYZ0p",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": 0,
+                      "interp": "bezier",
+                      "outHandle": [
+                        0,
+                        0
+                      ],
+                      "inHandle": [
+                        0.58,
+                        1
+                      ]
+                    },
+                    {
+                      "frame": 749,
+                      "value": 1,
+                      "interp": "linear"
+                    },
+                    {
+                      "frame": 887,
+                      "value": 1,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 893,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "Wh9N6tPtDtE5",
+                  "path": "transform.scale",
+                  "type": "vec2",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 893,
+                      "value": {
+                        "x": 1.0528,
+                        "y": 1.0528
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ],
+              "source": {
+                "assetId": "summary-asset"
+              }
+            },
+            {
+              "id": "bJqGItoDgNau",
+              "kind": "shape",
+              "name": "Scrim",
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1080,
+                "height": 1920,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "E_Do5ooRlh18",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 747,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 887,
+                      "value": 0.5,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 893,
+                      "value": 0,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "zxyC8fmXVcFA",
+              "kind": "shape",
+              "name": "Lower third bar",
+              "transform": {
+                "position": {
+                  "x": 60,
+                  "y": 1536,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 0,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 199.84,
+                "height": 97,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [
+                {
+                  "id": "NNv-YwwgpX-h",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 749,
+                      "value": 0.55,
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "FodKsW4E9fRb",
+              "kind": "text",
+              "name": "Lower third label",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1563,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "text": "STEP 6",
+                "fontFamily": "Inter",
+                "fontSize": 44,
+                "weight": 700,
+                "align": "left",
+                "fill": {
+                  "l": 0.9618524547046726,
+                  "c": 0.004540620719499451,
+                  "h": 78.29791767124723
+                },
+                "tracking": 0,
+                "lineHeight": 1.15
+              },
+              "channels": [
+                {
+                  "id": "ROoDaRAulEEI",
+                  "path": "opacity",
+                  "type": "scalar",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": 0,
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 749,
+                      "value": 1,
+                      "interp": "linear"
+                    }
+                  ]
+                },
+                {
+                  "id": "Z-5s8elj7LQh",
+                  "path": "transform.position",
+                  "type": "vec3",
+                  "keys": [
+                    {
+                      "frame": 741,
+                      "value": {
+                        "x": 54,
+                        "y": 1563,
+                        "z": 0
+                      },
+                      "interp": "bezier"
+                    },
+                    {
+                      "frame": 749,
+                      "value": {
+                        "x": 86,
+                        "y": 1563,
+                        "z": 0
+                      },
+                      "interp": "linear"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "_JJZHFvt1--y",
+              "kind": "text",
+              "name": "summary · brand",
+              "transform": {
+                "position": {
+                  "x": 86,
+                  "y": 1805,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "text": "SeaBytes",
+                "fontFamily": "Inter",
+                "fontSize": 30,
+                "weight": 600,
+                "align": "left",
+                "fill": {
+                  "l": 0.8596541982460386,
+                  "c": 0.02343138488570002,
+                  "h": 84.59317704613572
+                },
+                "tracking": 3,
+                "lineHeight": 1.15
+              },
+              "channels": []
+            },
+            {
+              "id": "aMqN4UGm9bi3",
+              "kind": "shape",
+              "name": "Grade",
+              "isAdjustment": true,
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1
+                },
+                "rotation": 0,
+                "anchor": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "time": {
+                "start": 741,
+                "duration": 153
+              },
+              "origin": "user",
+              "props": {
+                "shape": "rect",
+                "width": 1,
+                "height": 1,
+                "radius": 0,
+                "fill": {
+                  "l": 0,
+                  "c": 0,
+                  "h": 0
+                }
+              },
+              "channels": [],
+              "effects": [
+                {
+                  "id": "deLCnkvfuORZ",
+                  "effect": "day-for-night",
+                  "enabled": true,
+                  "props": {
+                    "exposure": 1,
+                    "coolness": 0.35,
+                    "desaturate": 0.15,
+                    "shadowLift": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "audioTracks": []
+    }
+  },
+  "rootCompId": "Kq5MdmD64K6B",
+  "assets": [
+    {
+      "id": "pressure-asset",
+      "hash": "pressure-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    },
+    {
+      "id": "comparison-asset",
+      "hash": "comparison-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    },
+    {
+      "id": "valve-asset",
+      "hash": "valve-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    },
+    {
+      "id": "sequence-asset",
+      "hash": "sequence-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    },
+    {
+      "id": "result-asset",
+      "hash": "result-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    },
+    {
+      "id": "summary-asset",
+      "hash": "summary-asset",
+      "kind": "image",
+      "master": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "proxy": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920,
+      "provenance": "stock"
+    }
+  ],
+  "opLog": []
+}

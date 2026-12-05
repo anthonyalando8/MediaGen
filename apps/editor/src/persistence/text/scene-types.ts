@@ -45,6 +45,9 @@ export interface SceneLayer {
   kind?: "image" | "video";
   in: number;
   out: number | null;
+  /** Existing scene/3.0 motion hint emitted by scene_export. It remains a
+   * deliberately small contract: the compiler owns exact keyframes. */
+  animation?: { camera?: string; motion?: string; intentional_hold?: boolean };
 
   // ── P3 additive: structured text ─────────────────────────────────────
   items?: SceneTextItem[];   // numbered-list, chat-bubbles, comparison
@@ -80,6 +83,12 @@ export interface SceneBeat {
   camera?: string;
   background?: string;
   pattern_interrupt?: string | null;
+  /** Off-grid layout override: "" | crop-low | tilt | corner | sparse — see
+   * prompts/formats/*\/prompt.txt's COMPOSITION section. At most one
+   * non-empty value per script by prompt convention. Consumed in
+   * scene-import.ts's buildBeatGroup (the default text_over_dimmed
+   * archetype); not yet read by the scene/3.0 layer compiler. */
+  composition?: string | null;
   intensity?: number;
   archetype?: string;
   layers?: SceneLayer[];
@@ -94,4 +103,6 @@ export interface SceneBeat {
   // beat omits them and is unaffected.
   accent_span?: string;   // substring of `keyword` to tint with palette.accent
   kicker?: string;        // small tracked eyebrow above the headline
+  /** Explicit exception for a deliberately motionless rhetorical pause. */
+  intentional_hold?: boolean;
 }

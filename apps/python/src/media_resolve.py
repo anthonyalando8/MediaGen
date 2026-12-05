@@ -98,8 +98,12 @@ def _tokens(s: str) -> set:
     return set(re.findall(r"[a-z0-9]+", (s or "").lower()))
 
 
+_NEAR_DUP_JACCARD = 0.5   # provider tag-set overlap at/above this reads as "the same generic scene"
+_NEAR_DUP_PENALTY = 0.3
+
+
 def _score_candidate(query_tokens: set, text: str, tags: str, width, height, allow_illustration: bool, target_ar: float = 9 / 16,
-                      duration_ms: int | None = None, min_duration_ms: int | None = None):
+                      duration_ms: int | None = None, min_duration_ms: int | None = None, avoid_tokens: list | None = None):
     """Term-overlap score in [0, ~1.25]. Returns None to exclude the candidate
     outright (illustration hint present and allow_illustration is False)."""
     cand_tokens = _tokens(text) | _tokens(tags)
@@ -126,11 +130,29 @@ def _score_candidate(query_tokens: set, text: str, tags: str, width, height, all
         else:
             shortfall = (min_duration_ms - duration_ms) / min_duration_ms
             score -= min(0.25, shortfall * 0.25)
+    if avoid_tokens and cand_tokens:
+        # Near-duplicate guard. The exact-id/URL `exclude` set (scene_export.py's
+        # per-scene `used_visuals`) only catches the SAME photo reused twice.
+        # Two DIFFERENT stock photos of the same generic scene — "office
+        # desk" on one beat, "workspace desk" on the next — slip straight
+        # through that and read as repetitive to a viewer even though
+        # nothing is technically duplicated. Penalize (not exclude outright
+        # — a strongly relevant match that's a little similar to an earlier
+        # beat's photo still beats no visual at all) a candidate whose
+        # provider tags/description substantially overlap an already-used
+        # visual's, by Jaccard similarity of their token sets.
+        for prior in avoid_tokens:
+            if not prior:
+                continue
+            union = cand_tokens | prior
+            if union and len(cand_tokens & prior) / len(union) >= _NEAR_DUP_JACCARD:
+                score -= _NEAR_DUP_PENALTY
+                break
     return score
 
 
 def _best_candidate(candidates: list, q_tokens: set, allow_illustration: bool, target_ar: float = 9 / 16, exclude: set | None = None,
-                     min_duration_ms: int | None = None):
+                     min_duration_ms: int | None = None, avoid_tokens: list | None = None):
     best, best_score = None, -1.0
     for c in candidates:
         # Skip anything already used — by provider asset id (stable across
@@ -139,7 +161,7 @@ def _best_candidate(candidates: list, q_tokens: set, allow_illustration: bool, t
         if exclude and (c.get("id") in exclude or c.get("url") in exclude):
             continue
         score = _score_candidate(q_tokens, c.get("text", ""), c.get("tags", ""), c.get("width"), c.get("height"), allow_illustration, target_ar,
-                                  duration_ms=c.get("duration_ms"), min_duration_ms=min_duration_ms)
+                                  duration_ms=c.get("duration_ms"), min_duration_ms=min_duration_ms, avoid_tokens=avoid_tokens)
         if score is None:
             continue
         if score > best_score:
@@ -218,7 +240,7 @@ _IMAGE_PROVIDERS = (_pexels_image_candidates, _unsplash_image_candidates, _pixab
 
 
 def _best_image_candidate(query: str, mood: list, allow_illustration: bool, orientation: str = "portrait",
-                           target_ar: float = 9 / 16, exclude: set | None = None) -> dict | None:
+                           target_ar: float = 9 / 16, exclude: set | None = None, avoid_tokens: list | None = None) -> dict | None:
     full_q = " ".join([query, *mood]).strip()
     q_tokens = _tokens(full_q)
 
@@ -233,12 +255,14 @@ def _best_image_candidate(query: str, mood: list, allow_illustration: bool, orie
             for fn in _IMAGE_PROVIDERS:
                 candidates.extend(fn(subject, orientation))
 
-    best, best_score = _best_candidate(candidates, q_tokens, allow_illustration, target_ar, exclude)
+    best, best_score = _best_candidate(candidates, q_tokens, allow_illustration, target_ar, exclude, avoid_tokens=avoid_tokens)
     if best is None:
         return None
     print(f"[media] {best['source']} ✓ (score={best_score:.2f}) \"{full_q}\"")
+    content_tokens = _tokens(best.get("text", "")) | _tokens(best.get("tags", ""))
     return {"kind": "image", "url": best["url"], "id": best.get("id"),
-            "relevance": round(min(1.0, max(0.0, best_score)), 2), "query": full_q}
+            "relevance": round(min(1.0, max(0.0, best_score)), 2), "query": full_q,
+            "content_tokens": content_tokens}
 
 
 # ── Per-provider candidate fetch (video) ────────────────────────────────────
@@ -298,7 +322,8 @@ _MAX_VIDEO_DURATION_MS = 30_000
 
 
 def _best_video_candidate(query: str, mood: list, allow_illustration: bool, orientation: str = "portrait",
-                           target_ar: float = 9 / 16, exclude: set | None = None, min_duration_ms: int | None = None) -> dict | None:
+                           target_ar: float = 9 / 16, exclude: set | None = None, min_duration_ms: int | None = None,
+                           avoid_tokens: list | None = None) -> dict | None:
     full_q = " ".join([query, *mood]).strip()
     q_tokens = _tokens(full_q)
 
@@ -307,18 +332,107 @@ def _best_video_candidate(query: str, mood: list, allow_illustration: bool, orie
         candidates.extend(fn(full_q, orientation))
     candidates = [c for c in candidates if c.get("duration_ms", 0) <= _MAX_VIDEO_DURATION_MS]
 
-    best, best_score = _best_candidate(candidates, q_tokens, allow_illustration, target_ar, exclude, min_duration_ms=min_duration_ms)
+    best, best_score = _best_candidate(candidates, q_tokens, allow_illustration, target_ar, exclude, min_duration_ms=min_duration_ms,
+                                        avoid_tokens=avoid_tokens)
     if best is None:
         return None
     print(f"[media] {best['source']} video ✓ (score={best_score:.2f}) \"{full_q}\"")
+    content_tokens = _tokens(best.get("text", "")) | _tokens(best.get("tags", ""))
     return {"kind": "video", "url": best["url"], "id": best.get("id"),
             "relevance": round(min(1.0, max(0.0, best_score)), 2),
-            "query": full_q, "duration_ms": best.get("duration_ms", 0)}
+            "query": full_q, "duration_ms": best.get("duration_ms", 0),
+            "content_tokens": content_tokens}
 
 
 # ── Public resolve ───────────────────────────────────────────────────────────
 
 _MOTION_PACES = {"fast", "explosive"}
+
+# Content-aware image/video bias — a deterministic keyword signal (no extra
+# LLM call; per the implementation directive's cost-control section, code
+# should make this decision where it reliably can) supplementing the
+# existing `pace`-based hybrid-mode choice below. The audit found the
+# original decision was entirely mediated through the beat's rhetorical
+# `pace` label ("fast"/"explosive" -> video), with nothing reading what the
+# beat is actually ABOUT — a `pace: fast` beat whose visual_query is a birth
+# certificate close-up doesn't need motion footage, and a slower-paced beat
+# whose query is "crowd protest march" genuinely benefits from real motion
+# even without an "explosive" pace tag. Deliberately small, representative
+# word lists (not exhaustive NLP) matching the directive's own examples —
+# this only needs to catch the common, obvious cases; anything ambiguous
+# falls through to the existing pace-based behavior unchanged.
+_ACTION_HINTS = {
+    "running", "run", "runner", "driving", "drive", "car", "traffic", "walking", "walk",
+    "crowd", "crowds", "protest", "protesting", "march", "marching",
+    "dancing", "dance", "explosion", "explosions", "wave", "waves", "ocean",
+    "machine", "machinery", "factory", "spinning", "racing", "race", "jumping", "jump",
+    "swimming", "swim", "flying", "fly", "falling", "rain", "storm",
+    "pouring", "pour", "splashing", "splash", "typing", "cooking", "cook",
+    "working", "flowing", "flow", "rushing", "rush", "construction", "building",
+    "sports", "workout", "exercising", "exercise", "cycling", "biking", "skating",
+    "surfing", "climbing", "fire", "flames", "wind", "commute", "commuting",
+}
+_STATIC_HINTS = {
+    "portrait", "document", "documents", "paperwork", "map", "maps", "diagram",
+    "diagrams", "chart", "charts", "statue", "painting", "photograph",
+    "monument", "gravestone", "plaque", "sign", "book", "books", "letter",
+    "certificate", "screenshot", "interface", "quote", "quotation", "headline",
+    "newspaper", "archive", "passport", "receipt", "invoice",
+    "blueprint", "sketch", "illustration", "portrait", "gallery", "frame",
+    "desk", "shelf", "bookshelf", "artifact", "relic",
+}
+
+
+# Camera-movement -> shot-framing bias. The audit found visual_query
+# generation has zero shot-size/framing awareness — a beat directed as a
+# tight, aggressive `snap_zoom` and one directed `static` fetch from the
+# identical photo pool if their query text matches, because nothing about
+# framing ever reaches the stock search (prompts/formats' `camera` field
+# describes MOVEMENT, not size, and resolve_visual never saw it at all).
+# Rather than adding a new shot_size field to every prompt.txt (a schema
+# change needing re-validation across all 9 formats), this derives a
+# framing bias from the `camera` field the LLM already reliably produces
+# (llm.py's _normalise_schema guarantees it's always populated). Only the
+# moves with a clear, defensible framing implication get one — static/
+# handheld/micro_shake don't imply any particular shot size and are left
+# alone rather than guessed at.
+_CAMERA_FRAMING_BIAS = {
+    "snap_zoom": "close up",
+    "push_in": "close up",
+    "pull_out": "wide shot",
+    "tilt_up": "wide shot",
+}
+_FRAMING_WORDS_PRESENT = {
+    "close", "closeup", "close-up", "macro", "wide", "aerial", "overhead",
+    "birdseye", "distance", "far", "zoom", "panoramic", "establishing",
+}
+
+
+def _framing_hint(camera: str, query_tokens: set) -> str | None:
+    """A concrete framing modifier to append to the search query, or None
+    if this camera move has no clear framing bias OR the query already
+    names a framing term itself (the LLM sometimes does — e.g. "keyboard
+    macro close up" — appending a second, possibly redundant/conflicting
+    one would just add noise, not signal)."""
+    hint = _CAMERA_FRAMING_BIAS.get((camera or "").lower())
+    if not hint or (query_tokens & _FRAMING_WORDS_PRESENT):
+        return None
+    return hint
+
+
+def _content_video_bias(query: str) -> int:
+    """+1 = the query's own content suggests real motion helps (action/
+    environmental-motion subject); -1 = it suggests a static subject
+    (documents/portraits/artifacts); 0 = no strong signal either way. A
+    STATIC hit takes priority over an ACTION hit when a query happens to
+    contain both (rare) — a false "should be a photo" is far less costly
+    than forcing video onto an inherently static subject."""
+    tokens = _tokens(query)
+    if tokens & _STATIC_HINTS:
+        return -1
+    if tokens & _ACTION_HINTS:
+        return 1
+    return 0
 
 
 def resolve_visual(
@@ -330,6 +444,8 @@ def resolve_visual(
     exclude: set | None = None,
     orientation: str = "portrait",
     min_duration_ms: int | None = None,
+    avoid_tokens: list | None = None,
+    camera: str = "",
 ) -> dict | None:
     """
     Resolve `query` to a visual — scored across every provider that has a
@@ -340,8 +456,11 @@ def resolve_visual(
       "video"   — video providers first; falls back to image if no video
                   candidate scores (a query with no good clip shouldn't
                   leave the beat with no visual at all).
-      "hybrid"  — video for beats whose `pace` is fast/explosive, image
-                  otherwise (reuses the beat's existing `pace` field).
+      "hybrid"  — video for beats whose `pace` is fast/explosive OR whose
+                  `query` content itself suggests real motion helps (see
+                  `_content_video_bias`) and isn't overridden by a static-
+                  subject signal (documents/portraits/artifacts stay image
+                  even at a fast pace); image otherwise.
       "auto"    — image only. This is the default for any format that
                   doesn't set `media.mode`, so it reproduces the exact
                   pre-v2 output shape (image, never video) unless a format
@@ -358,23 +477,48 @@ def resolve_visual(
                     it, so the visual doesn't freeze on its last frame while
                     narration keeps playing. A soft preference, not a hard
                     filter — a too-short clip still beats no visual at all.
+    `avoid_tokens` — provider tag/description token-sets (each candidate's
+                    result carries its own under "content_tokens") from
+                    visuals already used earlier in this scene. A candidate
+                    whose own tags substantially overlap one of these is
+                    penalized — a softer, content-aware companion to
+                    `exclude`'s exact id/URL dedup, catching two DIFFERENT
+                    photos of the same generic scene rather than only the
+                    same photo reused twice. A soft preference, not a hard
+                    filter.
+    `camera` — the beat's camera MOVEMENT (push_in/pull_out/snap_zoom/
+                    tilt_up/static/handheld/micro_shake — see any
+                    prompts/formats/*/prompt.txt). Movement, not shot size —
+                    but push_in/snap_zoom's inherent "tightening" and
+                    pull_out/tilt_up's inherent "widening" imply enough of a
+                    framing bias to append a concrete "close up"/"wide shot"
+                    modifier to the query when it doesn't already name one
+                    (see `_framing_hint`). Optional/back-compat: "" (default)
+                    applies no bias, reproducing today's query verbatim.
 
-    Returns {"kind", "url", "id", "relevance", "query", "duration_ms"?} or None.
+    Returns {"kind", "url", "id", "relevance", "query", "content_tokens", "duration_ms"?} or None.
     """
     if not query:
         return None
     mood = mood or []
     target_ar = _TARGET_AR.get(orientation, _TARGET_AR["portrait"])
+    framing = _framing_hint(camera, _tokens(query))
+    if framing:
+        query = f"{query} {framing}"
 
-    want_video = mode == "video" or (mode == "hybrid" and pace in _MOTION_PACES)
+    content_bias = _content_video_bias(query) if mode == "hybrid" else 0
+    want_video = mode == "video" or (
+        mode == "hybrid" and content_bias >= 0 and (pace in _MOTION_PACES or content_bias > 0)
+    )
     if want_video:
-        result = _best_video_candidate(query, mood, allow_illustration, orientation, target_ar, exclude, min_duration_ms=min_duration_ms)
+        result = _best_video_candidate(query, mood, allow_illustration, orientation, target_ar, exclude,
+                                        min_duration_ms=min_duration_ms, avoid_tokens=avoid_tokens)
         if result:
             return result
         # No video candidate cleared the bar — fall through to image so the
         # beat still gets a visual.
 
-    result = _best_image_candidate(query, mood, allow_illustration, orientation, target_ar, exclude)
+    result = _best_image_candidate(query, mood, allow_illustration, orientation, target_ar, exclude, avoid_tokens=avoid_tokens)
     if result:
         return result
     print(f"[media] ✗ no visual for \"{query}\"")

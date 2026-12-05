@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "total_duration_s": 129.1,
+  "beats": [
+    {
+      "id": "step_1",
+      "duration_ms": 7600,
+      "audio_start_s": 0
+    },
+    {
+      "id": "step_2",
+      "duration_ms": 8100,
+      "audio_start_s": 7.6
+    },
+    {
+      "id": "step_3",
+      "duration_ms": 8600,
+      "audio_start_s": 15.7
+    },
+    {
+      "id": "step_4",
+      "duration_ms": 7600,
+      "audio_start_s": 24.3
+    },
+    {
+      "id": "step_5",
+      "duration_ms": 8100,
+      "audio_start_s": 31.9
+    },
+    {
+      "id": "step_6",
+      "duration_ms": 8600,
+      "audio_start_s": 40
+    },
+    {
+      "id": "step_7",
+      "duration_ms": 7600,
+      "audio_start_s": 48.6
+    },
+    {
+      "id": "step_8",
+      "duration_ms": 8100,
+      "audio_start_s": 56.2
+    },
+    {
+      "id": "step_9",
+      "duration_ms": 8600,
+      "audio_start_s": 64.3
+    },
+    {
+      "id": "step_10",
+      "duration_ms": 7600,
+      "audio_start_s": 72.9
+    },
+    {
+      "id": "step_11",
+      "duration_ms": 8100,
+      "audio_start_s": 80.5
+    },
+    {
+      "id": "step_12",
+      "duration_ms": 8600,
+      "audio_start_s": 88.6
+    },
+    {
+      "id": "step_13",
+      "duration_ms": 7600,
+      "audio_start_s": 97.2
+    },
+    {
+      "id": "step_14",
+      "duration_ms": 8100,
+      "audio_start_s": 104.8
+    },
+    {
+      "id": "step_15",
+      "duration_ms": 8600,
+      "audio_start_s": 112.9
+    },
+    {
+      "id": "step_16",
+      "duration_ms": 7600,
+      "audio_start_s": 121.5
+    }
+  ]
+}

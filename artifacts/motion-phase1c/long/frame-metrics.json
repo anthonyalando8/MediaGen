@@ -1,0 +1,124 @@
+{
+  "fixture": "long",
+  "preview_vs_decoded": {
+    "before_entry": {
+      "mae_0_255": 1.3466,
+      "rmse_0_255": 1.5088,
+      "psnr_db": 44.5583,
+      "changed_pixel_fraction": 0.999236
+    },
+    "during_entry": {
+      "mae_0_255": 2.5013,
+      "rmse_0_255": 3.0675,
+      "psnr_db": 38.3951,
+      "changed_pixel_fraction": 0.979738
+    },
+    "settled": {
+      "mae_0_255": 2.1647,
+      "rmse_0_255": 6.4051,
+      "psnr_db": 32.0002,
+      "changed_pixel_fraction": 0.985478
+    },
+    "mid_beat": {
+      "mae_0_255": 2.1493,
+      "rmse_0_255": 6.4652,
+      "psnr_db": 31.9192,
+      "changed_pixel_fraction": 0.992338
+    },
+    "internal_event": {
+      "mae_0_255": 2.1482,
+      "rmse_0_255": 6.4621,
+      "psnr_db": 31.9233,
+      "changed_pixel_fraction": 0.9924
+    },
+    "exit": {
+      "mae_0_255": 3.0915,
+      "rmse_0_255": 6.6852,
+      "psnr_db": 31.6285,
+      "changed_pixel_fraction": 0.993873
+    },
+    "transition_overlap": {
+      "mae_0_255": 1.7353,
+      "rmse_0_255": 3.6531,
+      "psnr_db": 36.8776,
+      "changed_pixel_fraction": 0.982809
+    }
+  },
+  "preview_motion": {
+    "before_entry_to_during_entry": {
+      "mae_0_255": 2.3708,
+      "rmse_0_255": 3.8368,
+      "psnr_db": 36.4513,
+      "changed_pixel_fraction": 0.997859
+    },
+    "during_entry_to_settled": {
+      "mae_0_255": 3.1668,
+      "rmse_0_255": 9.3679,
+      "psnr_db": 28.698,
+      "changed_pixel_fraction": 0.999084
+    },
+    "settled_to_mid_beat": {
+      "mae_0_255": 0.0,
+      "rmse_0_255": 0.0,
+      "psnr_db": 99.0,
+      "changed_pixel_fraction": 0.0
+    },
+    "mid_beat_to_internal_event": {
+      "mae_0_255": 0.0,
+      "rmse_0_255": 0.0,
+      "psnr_db": 99.0,
+      "changed_pixel_fraction": 0.0
+    },
+    "internal_event_to_exit": {
+      "mae_0_255": 1.9669,
+      "rmse_0_255": 1.9817,
+      "psnr_db": 42.1899,
+      "changed_pixel_fraction": 0.980652
+    },
+    "exit_to_transition_overlap": {
+      "mae_0_255": 3.0125,
+      "rmse_0_255": 12.5575,
+      "psnr_db": 26.1527,
+      "changed_pixel_fraction": 0.039336
+    }
+  },
+  "decoded_motion": {
+    "before_entry_to_during_entry": {
+      "mae_0_255": 3.2865,
+      "rmse_0_255": 4.2123,
+      "psnr_db": 35.6404,
+      "changed_pixel_fraction": 0.976736
+    },
+    "during_entry_to_settled": {
+      "mae_0_255": 2.1724,
+      "rmse_0_255": 8.31,
+      "psnr_db": 29.7388,
+      "changed_pixel_fraction": 0.071651
+    },
+    "settled_to_mid_beat": {
+      "mae_0_255": 0.184,
+      "rmse_0_255": 0.8217,
+      "psnr_db": 49.8369,
+      "changed_pixel_fraction": 0.054082
+    },
+    "mid_beat_to_internal_event": {
+      "mae_0_255": 0.07,
+      "rmse_0_255": 0.3518,
+      "psnr_db": 57.2042,
+      "changed_pixel_fraction": 0.026042
+    },
+    "internal_event_to_exit": {
+      "mae_0_255": 1.0264,
+      "rmse_0_255": 1.0858,
+      "psnr_db": 47.4161,
+      "changed_pixel_fraction": 0.040532
+    },
+    "exit_to_transition_overlap": {
+      "mae_0_255": 3.976,
+      "rmse_0_255": 11.9905,
+      "psnr_db": 26.554,
+      "changed_pixel_fraction": 0.98483
+    }
+  },
+  "video_motion": {}
+}

@@ -72,7 +72,7 @@ export const pullQuote: TextRepresentation = {
         const box = blockBox(ctx, layer.anchor_y ?? 0.5);
         out.push(...centeredTextNodes(
           layer.text!, win.start, win.dur, box, ctx.fill,
-          rolePx("body", W, H), floorPxFor("body", W, H), 700, ctx.beat.id ?? "",
+          rolePx("body", W, H), floorPxFor("body", W, H), 700, ctx.beat.id ?? "", "quote",
         ));
       }
     }

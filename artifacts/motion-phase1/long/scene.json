@@ -1,0 +1,1581 @@
+{
+  "video_id": "phase1-long",
+  "schema": "scene/3.0",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": "SeaBytes",
+  "theme": "tech_blue",
+  "assets": [
+    {
+      "id": "step_1-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_2-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_3-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_4-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_5-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_6-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_7-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_8-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_9-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_10-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_11-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_12-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_13-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_14-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_15-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "step_16-asset",
+      "kind": "image",
+      "url": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='100%' height='100%' fill='%23121a2b'/></svg>",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "beats": [
+    {
+      "id": "step_1",
+      "scene": "hook",
+      "archetype": "title_card",
+      "duration_ms": 7600,
+      "camera": "push_in",
+      "transition": "fade",
+      "pattern_interrupt": null,
+      "text_intent": "title",
+      "layout": "left",
+      "intensity": 0.45,
+      "keyword": "WHY PRESSURE MOVES WATER",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_1-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.64,
+        "query": "step_1 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_1-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "push_in"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "WHY PRESSURE MOVES WATER",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_2",
+      "scene": "insight",
+      "archetype": "text_over_dimmed",
+      "duration_ms": 8100,
+      "camera": "static",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "caption",
+      "layout": "center",
+      "intensity": 0.5700000000000001,
+      "keyword": "STEP 2",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_2-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.6900000000000001,
+        "query": "step_2 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_2-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "static"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 2",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_3",
+      "scene": "insight",
+      "archetype": "comparison",
+      "duration_ms": 8600,
+      "camera": "pull_out",
+      "transition": "blur_wipe",
+      "pattern_interrupt": null,
+      "text_intent": "comparison",
+      "layout": "right",
+      "intensity": 0.69,
+      "keyword": "STEP 3",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_3-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.74,
+        "query": "step_3 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_3-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "pull_out"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 3",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_4",
+      "scene": "insight",
+      "archetype": "definition_card",
+      "duration_ms": 7600,
+      "camera": "tilt_up",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "definition",
+      "layout": "left",
+      "intensity": 0.81,
+      "keyword": "STEP 4",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_4-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.79,
+        "query": "step_4 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_4-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "tilt_up"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 4",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_5",
+      "scene": "insight",
+      "archetype": "split_screen",
+      "duration_ms": 8100,
+      "camera": "static",
+      "transition": "fade",
+      "pattern_interrupt": null,
+      "text_intent": "comparison",
+      "layout": "center",
+      "intensity": 0.45,
+      "keyword": "STEP 5",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_5-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.8400000000000001,
+        "query": "step_5 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_5-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "static"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 5",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_6",
+      "scene": "insight",
+      "archetype": "lower_third",
+      "duration_ms": 8600,
+      "camera": "handheld",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "lower_third",
+      "layout": "right",
+      "intensity": 0.5700000000000001,
+      "keyword": "STEP 6",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_6-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.64,
+        "query": "step_6 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_6-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "handheld"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 6",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_7",
+      "scene": "insight",
+      "archetype": "title_card",
+      "duration_ms": 7600,
+      "camera": "push_in",
+      "transition": "blur_wipe",
+      "pattern_interrupt": null,
+      "text_intent": "title",
+      "layout": "left",
+      "intensity": 0.69,
+      "keyword": "STEP 7",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_7-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.6900000000000001,
+        "query": "step_7 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_7-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "push_in"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 7",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_8",
+      "scene": "insight",
+      "archetype": "text_over_dimmed",
+      "duration_ms": 8100,
+      "camera": "static",
+      "transition": "cut",
+      "pattern_interrupt": "flash",
+      "text_intent": "caption",
+      "layout": "center",
+      "intensity": 0.81,
+      "keyword": "STEP 8",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_8-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.74,
+        "query": "step_8 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_8-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "static"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 8",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_9",
+      "scene": "insight",
+      "archetype": "comparison",
+      "duration_ms": 8600,
+      "camera": "pull_out",
+      "transition": "fade",
+      "pattern_interrupt": null,
+      "text_intent": "comparison",
+      "layout": "right",
+      "intensity": 0.45,
+      "keyword": "STEP 9",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_9-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.79,
+        "query": "step_9 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_9-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "pull_out"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 9",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_10",
+      "scene": "insight",
+      "archetype": "definition_card",
+      "duration_ms": 7600,
+      "camera": "tilt_up",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "definition",
+      "layout": "left",
+      "intensity": 0.5700000000000001,
+      "keyword": "STEP 10",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_10-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.8400000000000001,
+        "query": "step_10 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_10-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "tilt_up"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 10",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_11",
+      "scene": "insight",
+      "archetype": "split_screen",
+      "duration_ms": 8100,
+      "camera": "static",
+      "transition": "blur_wipe",
+      "pattern_interrupt": null,
+      "text_intent": "comparison",
+      "layout": "center",
+      "intensity": 0.69,
+      "keyword": "STEP 11",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_11-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.64,
+        "query": "step_11 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_11-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "static"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 11",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_12",
+      "scene": "insight",
+      "archetype": "lower_third",
+      "duration_ms": 8600,
+      "camera": "handheld",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "lower_third",
+      "layout": "right",
+      "intensity": 0.81,
+      "keyword": "STEP 12",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_12-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.6900000000000001,
+        "query": "step_12 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_12-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "handheld"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 12",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_13",
+      "scene": "insight",
+      "archetype": "title_card",
+      "duration_ms": 7600,
+      "camera": "push_in",
+      "transition": "fade",
+      "pattern_interrupt": null,
+      "text_intent": "title",
+      "layout": "left",
+      "intensity": 0.45,
+      "keyword": "STEP 13",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_13-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.74,
+        "query": "step_13 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_13-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "push_in"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 13",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_14",
+      "scene": "insight",
+      "archetype": "text_over_dimmed",
+      "duration_ms": 8100,
+      "camera": "static",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "caption",
+      "layout": "center",
+      "intensity": 0.5700000000000001,
+      "keyword": "STEP 14",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_14-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.79,
+        "query": "step_14 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_14-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "static"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 14",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_15",
+      "scene": "insight",
+      "archetype": "comparison",
+      "duration_ms": 8600,
+      "camera": "pull_out",
+      "transition": "blur_wipe",
+      "pattern_interrupt": null,
+      "text_intent": "comparison",
+      "layout": "right",
+      "intensity": 0.69,
+      "keyword": "STEP 15",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_15-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.8400000000000001,
+        "query": "step_15 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_15-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "pull_out"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 15",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    },
+    {
+      "id": "step_16",
+      "scene": "payoff",
+      "archetype": "definition_card",
+      "duration_ms": 7600,
+      "camera": "tilt_up",
+      "transition": "cut",
+      "pattern_interrupt": null,
+      "text_intent": "definition",
+      "layout": "left",
+      "intensity": 0.81,
+      "keyword": "STEP 16",
+      "body": "Pressure rises, the valve opens, and water moves toward the lower-pressure side.",
+      "word_times": [
+        {
+          "text": "Pressure",
+          "start_s": 0.2,
+          "end_s": 0.7
+        },
+        {
+          "text": "rises,",
+          "start_s": 0.7,
+          "end_s": 1.1
+        },
+        {
+          "text": "the",
+          "start_s": 1.5,
+          "end_s": 1.7
+        },
+        {
+          "text": "valve",
+          "start_s": 1.7,
+          "end_s": 2.1
+        },
+        {
+          "text": "opens,",
+          "start_s": 2.1,
+          "end_s": 2.6
+        },
+        {
+          "text": "and",
+          "start_s": 3,
+          "end_s": 3.2
+        },
+        {
+          "text": "water",
+          "start_s": 3.2,
+          "end_s": 3.6
+        },
+        {
+          "text": "moves",
+          "start_s": 3.6,
+          "end_s": 4
+        }
+      ],
+      "visual": {
+        "asset_id": "step_16-asset",
+        "kind": "image",
+        "fit": "cover",
+        "relevance": 0.64,
+        "query": "step_16 water pressure explanation"
+      },
+      "layers": [
+        {
+          "role": "background",
+          "asset_id": "step_16-asset",
+          "kind": "image",
+          "fit": "cover",
+          "in": 0,
+          "out": null,
+          "animation": {
+            "camera": "tilt_up"
+          }
+        },
+        {
+          "role": "scrim",
+          "shape": "rect",
+          "opacity": 0.5,
+          "in": 0,
+          "out": null
+        },
+        {
+          "role": "text",
+          "text": "STEP 16",
+          "reveal": "fade",
+          "size": "hero",
+          "in": 0,
+          "out": null
+        }
+      ]
+    }
+  ]
+}

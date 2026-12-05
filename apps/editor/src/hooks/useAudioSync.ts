@@ -54,6 +54,7 @@ export function useAudioSync() {
         id: t.id, assetId: t.assetId, startFrame: t.startFrame,
         endFrame: t.endFrame, volume: t.volume, muted: t.muted, solo: t.solo,
         loop: t.loop, trimIn: t.trimIn, trimOut: t.trimOut,
+        gainAutomation: t.gainAutomation,
       })));
       if (fingerprint !== lastTracksRef.current) {
         lastTracksRef.current = fingerprint;
@@ -64,6 +65,7 @@ export function useAudioSync() {
             trimIn: t.trimIn, trimOut: t.trimOut,
             volume: t.volume, fadeIn: t.fadeIn, fadeOut: t.fadeOut,
             loop: t.loop, muted: t.muted, solo: t.solo,
+            gainAutomation: t.gainAutomation,
           })),
           resolveUrl
         );

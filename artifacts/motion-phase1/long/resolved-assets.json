@@ -1,0 +1,130 @@
+[
+  {
+    "id": "step_1-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.64,
+    "query": "step_1 water pressure explanation"
+  },
+  {
+    "id": "step_2-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.6900000000000001,
+    "query": "step_2 water pressure explanation"
+  },
+  {
+    "id": "step_3-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.74,
+    "query": "step_3 water pressure explanation"
+  },
+  {
+    "id": "step_4-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.79,
+    "query": "step_4 water pressure explanation"
+  },
+  {
+    "id": "step_5-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.8400000000000001,
+    "query": "step_5 water pressure explanation"
+  },
+  {
+    "id": "step_6-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.64,
+    "query": "step_6 water pressure explanation"
+  },
+  {
+    "id": "step_7-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.6900000000000001,
+    "query": "step_7 water pressure explanation"
+  },
+  {
+    "id": "step_8-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.74,
+    "query": "step_8 water pressure explanation"
+  },
+  {
+    "id": "step_9-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.79,
+    "query": "step_9 water pressure explanation"
+  },
+  {
+    "id": "step_10-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.8400000000000001,
+    "query": "step_10 water pressure explanation"
+  },
+  {
+    "id": "step_11-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.64,
+    "query": "step_11 water pressure explanation"
+  },
+  {
+    "id": "step_12-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.6900000000000001,
+    "query": "step_12 water pressure explanation"
+  },
+  {
+    "id": "step_13-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.74,
+    "query": "step_13 water pressure explanation"
+  },
+  {
+    "id": "step_14-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.79,
+    "query": "step_14 water pressure explanation"
+  },
+  {
+    "id": "step_15-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.8400000000000001,
+    "query": "step_15 water pressure explanation"
+  },
+  {
+    "id": "step_16-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.64,
+    "query": "step_16 water pressure explanation"
+  }
+]

@@ -12,6 +12,7 @@
 // with whatever formats exist under prompts/formats/ — no hardcoded enum.
 
 import { compileSceneToProject } from "./scene-import";
+import { buildSceneMotionManifest } from "./scene-motion-manifest";
 import type { Project } from "core";
 
 /** Base URL of the Python scene API. Override via VITE_SCENE_API if you host it elsewhere. */
@@ -218,6 +219,13 @@ export async function generateScene(opts: GenerateOptions): Promise<{ scene: any
 /** Compile a previously-generated raw scene into a ready-to-load Project (same compiler as Import Scene…). */
 export function compileGeneratedScene(scene: any): Project {
   return compileSceneToProject(scene);
+}
+
+/** Compile plus the machine-readable Phase-1 capability trace. Kept additive
+ * so callers that only need a Project retain their existing behavior. */
+export function compileGeneratedSceneWithManifest(scene: any) {
+  const project = compileSceneToProject(scene);
+  return { project, manifest: buildSceneMotionManifest(scene, project) };
 }
 
 /**

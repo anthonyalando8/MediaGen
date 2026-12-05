@@ -76,6 +76,22 @@ export function imageBox(node: Node, ctx: EvalCtx): Rect {
     return { x: boxX * frameW, y: boxY * frameH, width: boxW * frameW, height: boxH * frameH };
   }
 
+  // "cover"/"fill" target the full available frame outright — `updateSprite`
+  // (renderer-webgl/adapter/scene-graph.ts) does the crop-to-fill/stretch of
+  // the texture INTO this box per `fit` already. Pre-shrinking the box here
+  // to the asset's own aspect ratio (the `contain` computation below) would
+  // hand `updateSprite` a box whose aspect ratio already equals the
+  // texture's — collapsing `cover`'s `Math.max(boxW/texW, boxH/texH)` to the
+  // same value `contain`'s `Math.min(...)` would produce, silently turning
+  // "fill the frame, crop overflow" into "letterbox/pillarbox" the instant
+  // real asset dimensions are known. Only `contain` wants the shrunk box
+  // (that's what makes the gizmo outline hug the visible content instead of
+  // the padding around it).
+  const fit = (node.props.fit as Fit) ?? "contain";
+  if (fit !== "contain") {
+    return { x: 0, y: 0, width: frameW, height: frameH };
+  }
+
   const assetId = node.source?.assetId;
   const dims = assetId ? ctx.resolveAsset?.(assetId) : undefined;
 

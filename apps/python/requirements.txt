@@ -22,3 +22,7 @@ whisper-timestamped
 openai-whisper
 fastapi>=0.110,<1.0
 uvicorn[standard]>=0.27,<1.0
+
+# test runner (kept in the service environment so the bind-mounted test suite
+# can be collected and run against the exact dependencies used in Docker)
+pytest>=8.0,<9.0

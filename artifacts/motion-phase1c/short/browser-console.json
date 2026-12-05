@@ -1,0 +1,14 @@
+﻿[
+    {
+        "level":  "warn",
+        "text":  "[SceneGraphAdapter] transitionGroup \"ai9bVbur5EEJ\": rendering its \"to\" side into toTexture while at least one Sprite still has an empty/zero-size texture — this frame\u0027s (and every subsequent frame\u0027s, until it loads) transition blend will show whatever that texture currently holds, likely a black or uninitialized flash. Assets referenced by this transition\u0027s \"to\" side: [{\"assetId\":\"valve-asset\"}]"
+    },
+    {
+        "level":  "error",
+        "text":  "[VideoDecodeCursor] STALL — end-of-stream flush() never resolved\n{\n  \"submittedUpTo\": 59,\n  \"totalSamples\": 60,\n  \"decodedIdx\": [\n    41,\n    44,\n    45,\n    46,\n    47,\n    48,\n    49,\n    50,\n    51,\n    52,\n    53,\n    56\n  ],\n  \"pendingIdx\": [\n    54,\n    55,\n    57,\n    58,\n    59\n  ],\n  \"decoderState\": \"configured\",\n  \"decodeQueueSize\": 0\n}"
+    },
+    {
+        "level":  "warn",
+        "text":  "[VideoDecodeCursor] end-of-stream flush() unrecoverable — holding the last decoded frame for the remaining tail instead of failing the export Error: VideoDecodeCursor: end-of-stream flush() stalled after 8000ms\n    at http://localhost:5174/@fs/D:/Projects/seabytes/packages/media/src/decode-cursor.ts:158:18\n    at http://localhost:5174/@fs/D:/Projects/seabytes/packages/media/src/decode-cursor.ts:244:16"
+    }
+]

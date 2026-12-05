@@ -218,6 +218,15 @@ function ExportWindowInner() {
       };
       const resolveAudioUrl = (assetId: string): string | undefined =>
         assets.find((a) => a.id === assetId)?.master;
+      // Same shape/purpose as store/selectors.ts's renderTreeAt() — without
+      // this, imageBox() (packages/nodekinds) never learns an asset's real
+      // width/height during export, so export and live preview can resolve
+      // different crop/fit geometry for the same node.
+      const resolveAsset = (assetId: string): { width: number; height: number } | undefined => {
+        const asset = assets.find((a) => a.id === assetId);
+        if (!asset || asset.width === undefined || asset.height === undefined) return undefined;
+        return { width: asset.width, height: asset.height };
+      };
 
       // Override createCanvas so the render target is a VISIBLE canvas inside
       // the preview — this is what makes the export "play" as it encodes.
@@ -241,6 +250,7 @@ function ExportWindowInner() {
         {
           comp: c,
           registry,
+          resolveAsset,
           resolveAudioUrl,
           outputSize: runOut,
           videoBitrate: runBitrate,

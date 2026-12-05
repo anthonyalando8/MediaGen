@@ -58,3 +58,7 @@ wheels/
 # OS
 .DS_Store
 Thumbs.db
+
+# Browser download leftovers from verification runs
+*.crdownload
+artifacts/**/downloads.htm

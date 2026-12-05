@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pressure-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.82,
+    "query": "pressure water pressure explanation"
+  },
+  {
+    "id": "comparison-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.76,
+    "query": "comparison water pressure explanation"
+  },
+  {
+    "id": "valve-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.71,
+    "query": "valve water pressure explanation"
+  },
+  {
+    "id": "sequence-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.68,
+    "query": "sequence water pressure explanation"
+  },
+  {
+    "id": "result-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.88,
+    "query": "result water pressure explanation"
+  },
+  {
+    "id": "summary-asset",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "relevance": 0.74,
+    "query": "summary water pressure explanation"
+  }
+]

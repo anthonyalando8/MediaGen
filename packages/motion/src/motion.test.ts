@@ -27,12 +27,12 @@ describe("kenBurns", () => {
     expect(channels.map((c) => c.path).sort()).toEqual(["transform.position", "transform.scale"]);
   });
 
-  it("each channel has 2 keyframes spanning the full span", () => {
+  it("each channel has 2 keyframes spanning through the last visible frame", () => {
     const channels = kenBurns(CTX);
     for (const ch of channels) {
       expect(ch.keys).toHaveLength(2);
       expect(ch.keys[0].frame).toBe(SPAN.start);
-      expect(ch.keys[1].frame).toBe((SPAN.start as number) + (SPAN.duration as number));
+      expect(ch.keys[1].frame).toBe((SPAN.start as number) + (SPAN.duration as number) - 1);
     }
   });
 });

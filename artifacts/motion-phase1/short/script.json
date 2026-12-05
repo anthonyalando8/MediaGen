@@ -1,0 +1,35 @@
+{
+  "title": "How water pressure moves through a valve",
+  "beats": [
+    {
+      "id": "pressure",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    },
+    {
+      "id": "comparison",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    },
+    {
+      "id": "valve",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    },
+    {
+      "id": "sequence",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    },
+    {
+      "id": "result",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    },
+    {
+      "id": "summary",
+      "type": "insight",
+      "text": "Pressure rises, the valve opens, and water moves toward the lower-pressure side."
+    }
+  ]
+}

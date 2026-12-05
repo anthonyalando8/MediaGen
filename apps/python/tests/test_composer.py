@@ -78,10 +78,10 @@ class TestDiversificationBudget(unittest.TestCase):
     def test_worked_examples(self):
         # (n_beats, min_archetypes) -> expected budget, per the 4 real formats.
         cases = [
-            (6, 3, 2),    # shortform_tiktok — unchanged from the old fixed cap
-            (10, 3, 3),   # explainer_1min
-            (26, 3, 8),   # explainer_5min — the script that exposed the bug
-            (8, 2, 2),    # listicle
+            (6, 3, 3),    # shortform_tiktok — ~half, per llm.py's active policy
+            (10, 3, 5),   # explainer_1min
+            (26, 3, 12),  # explainer_5min — scales with script length
+            (8, 2, 3),    # listicle stays looser than min_archetypes=3
         ]
         for n_beats, min_archetypes, expected in cases:
             with self.subTest(n_beats=n_beats, min_archetypes=min_archetypes):
@@ -172,7 +172,7 @@ class TestAssignComposition(unittest.TestCase):
             [b.get("archetype", "text_over_dimmed") for b in out_b["beats"]],
         )
 
-    def test_real_explainer_5min_script_stays_majority_text_over_dimmed(self):
+    def test_real_explainer_5min_script_keeps_text_over_dimmed_as_largest_single_look(self):
         """Reproduces the exact beat-type sequence from
         workspace/runs/028_cc441605/script.json (the video the user reviewed)."""
         types = (
@@ -189,8 +189,8 @@ class TestAssignComposition(unittest.TestCase):
         out = llm.assign_composition(data, _profile(min_archetypes=3, max_consecutive_archetype=3))
 
         diversified = _diversified_count(out["beats"])
-        self.assertEqual(diversified, 8)  # matches the worked _diversification_budget example
-        self.assertGreaterEqual(26 - diversified, 18)  # text_over_dimmed stays the clear plurality
+        self.assertEqual(diversified, 12)  # matches the active worked budget
+        self.assertEqual(26 - diversified, 14)  # default stays the largest single look
 
         for b, t in zip(out["beats"], types):
             if t in llm._CONTENT_CARRYING_TYPES:

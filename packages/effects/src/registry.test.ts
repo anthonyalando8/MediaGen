@@ -110,9 +110,9 @@ describe("builtin transitions — structural sanity (§6: '~6 transitions')", ()
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it("every transition's GLSL references uFrom, uTo, and uProgress — the shared signature (§6)", () => {
+  it("every transition's GLSL references Pixi's implicit FROM texture, uTo, and uProgress", () => {
     for (const def of builtinTransitions) {
-      expect(def.glsl, def.preset).toContain("uFrom");
+      expect(def.glsl, def.preset).toContain("uTexture");
       expect(def.glsl, def.preset).toContain("uTo");
       expect(def.glsl, def.preset).toContain("uProgress");
       expect(def.glsl, def.preset).toContain("void main(void)");

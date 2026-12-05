@@ -229,4 +229,88 @@ describe("AudioEngine", () => {
       expect(() => engine.reset()).not.toThrow();
     });
   });
+
+  // gainAutomation (music ducking) — the live-playback counterpart to
+  // packages/export/src/audio-render.ts's identical scheduling. The one
+  // real wrinkle live playback has that export doesn't: playback can START
+  // MID-TRACK (the user scrubbed, then hit play), so the engine has to
+  // figure out which automation value should already be in effect, not
+  // just schedule from the beginning.
+  describe("gainAutomation", () => {
+    it("starting fresh from frame 0 schedules the first keyframe immediately and ramps the rest", async () => {
+      const engine = new AudioEngine();
+      await engine.loadAsset({ id: "a1", url: "http://x/a1.mp3", kind: "audio" });
+      engine.update(
+        [track({
+          gainAutomation: [
+            { atMs: 0, gainDb: 0 },
+            { atMs: 1000, gainDb: -14 },
+          ],
+        })],
+        () => "http://x/a1.mp3",
+      );
+      ctx.currentTime = 5; // arbitrary real AudioContext "now" when play starts
+      engine.setPlaying(true);
+
+      const calls = ctx.createdGains[0].gain.calls;
+      expect(calls[0]).toMatchObject({ method: "setValueAtTime", value: 1 });
+      expect(calls[0].time).toBeCloseTo(5);
+      expect(calls[1].method).toBe("linearRampToValueAtTime");
+      expect(calls[1].value).toBeCloseTo(Math.pow(10, -14 / 20));
+      expect(calls[1].time).toBeCloseTo(6); // 5s (now) + 1000ms
+    });
+
+    it("resuming mid-track (scrubbed into the ducked window, then play) applies the CURRENT ducked value immediately, not the track's starting value", async () => {
+      const engine = new AudioEngine();
+      await engine.loadAsset({ id: "a1", url: "http://x/a1.mp3", kind: "audio" });
+      engine.update(
+        [track({
+          gainAutomation: [
+            { atMs: 0, gainDb: 0 },
+            { atMs: 1000, gainDb: -14 },
+            { atMs: 2000, gainDb: 0 },
+          ],
+        })],
+        () => "http://x/a1.mp3",
+      );
+      // Scrub to 1.5s in (between the -14dB and the release-to-0dB
+      // keyframes) WHILE PAUSED — just records position, no scheduling yet.
+      engine.seek(45, 30);
+      ctx.currentTime = 100; // arbitrary real "now" when play is hit
+      engine.setPlaying(true);
+
+      const calls = ctx.createdGains[0].gain.calls;
+      // The value in effect at 1.5s in is the -14dB keyframe (the most
+      // recent one at/before that point) — applied immediately at "now".
+      expect(calls[0]).toMatchObject({ method: "setValueAtTime" });
+      expect(calls[0].value).toBeCloseTo(Math.pow(10, -14 / 20));
+      expect(calls[0].time).toBeCloseTo(100);
+      // And the still-future release-to-0dB keyframe (at 2s) is ramped to
+      // 0.5s later (100 + (2s - 1.5s already elapsed)).
+      expect(calls[1]).toMatchObject({ method: "linearRampToValueAtTime" });
+      expect(calls[1].value).toBeCloseTo(1);
+      expect(calls[1].time).toBeCloseTo(100.5);
+    });
+
+    it("mute silences a track that has gainAutomation, same as any other track", async () => {
+      const engine = new AudioEngine();
+      await engine.loadAsset({ id: "a1", url: "http://x/a1.mp3", kind: "audio" });
+      engine.update(
+        [track({ muted: true, gainAutomation: [{ atMs: 0, gainDb: 0 }, { atMs: 1000, gainDb: -14 }] })],
+        () => "http://x/a1.mp3",
+      );
+      engine.setPlaying(true);
+
+      const calls = ctx.createdGains[0].gain.calls;
+      expect(calls.every((c) => c.value === 0)).toBe(true);
+    });
+
+    it("a track with no gainAutomation is completely unaffected (back-compat)", async () => {
+      const engine = await engineWithLoadedTrack();
+      const calls = ctx.createdGains[0].gain.calls;
+      // Default track() has fadeIn:0/fadeOut:0 -> the flat single setValueAtTime path.
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toMatchObject({ method: "setValueAtTime", value: 1 });
+    });
+  });
 });

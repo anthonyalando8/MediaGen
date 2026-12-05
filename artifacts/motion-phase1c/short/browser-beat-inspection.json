@@ -1,0 +1,2158 @@
+﻿{
+    "00-pressure-title_card":  {
+                                   "frame":  63,
+                                   "total":  9,
+                                   "text":  [
+                                                {
+                                                    "id":  "ywrKr0tLe06d",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   806,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "WHY PRESSURE"
+                                                },
+                                                {
+                                                    "id":  "JSz1bbDKDjDo",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   903.28,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "MOVES WATER"
+                                                },
+                                                {
+                                                    "id":  "oBlRnEh9yuoZ",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   1039,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "Pressure rises, the valve opens, and water"
+                                                },
+                                                {
+                                                    "id":  "war2YNkxd5Ko",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   1077.4,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "moves toward the lower-pressure side."
+                                                },
+                                                {
+                                                    "id":  "6hLUFInJpHl2",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   1805,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "SeaBytes"
+                                                }
+                                            ],
+                                   "media":  [
+                                                 {
+                                                     "id":  "R836dMxGZiyl",
+                                                     "t":  "image",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1.02207299270073,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1.02207299270073,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ],
+                                                     "box":  {
+                                                                 "x":  0,
+                                                                 "y":  0,
+                                                                 "width":  1080,
+                                                                 "height":  1920
+                                                             }
+                                                 }
+                                             ],
+                                   "transition":  [
+
+                                                  ],
+                                   "effects":  [
+                                                   {
+                                                       "id":  "ZKsvgFUYG7qc-adj",
+                                                       "t":  "effectGroup",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "passes":  [
+                                                                      {
+                                                                          "kind":  "effect",
+                                                                          "ref":  "day-for-night",
+                                                                          "uniforms":  {
+                                                                                           "exposure":  1,
+                                                                                           "coolness":  0.35,
+                                                                                           "desaturate":  0.15,
+                                                                                           "shadowLift":  0
+                                                                                       }
+                                                                      }
+                                                                  ]
+                                                   }
+                                               ],
+                                   "all":  [
+                                               {
+                                                   "id":  "8zxyGkEHrTfP",
+                                                   "t":  "group",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "ZKsvgFUYG7qc-adj",
+                                                   "t":  "effectGroup",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "passes":  [
+                                                                  {
+                                                                      "kind":  "effect",
+                                                                      "ref":  "day-for-night",
+                                                                      "uniforms":  {
+                                                                                       "exposure":  1,
+                                                                                       "coolness":  0.35,
+                                                                                       "desaturate":  0.15,
+                                                                                       "shadowLift":  0
+                                                                                   }
+                                                                  }
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "R836dMxGZiyl",
+                                                   "t":  "image",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1.02207299270073,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1.02207299270073,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "box":  {
+                                                               "x":  0,
+                                                               "y":  0,
+                                                               "width":  1080,
+                                                               "height":  1920
+                                                           }
+                                               },
+                                               {
+                                                   "id":  "2cqQhqAKd-nT",
+                                                   "t":  "shape",
+                                                   "opacity":  0.5,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "ywrKr0tLe06d",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  806,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "WHY PRESSURE"
+                                               },
+                                               {
+                                                   "id":  "JSz1bbDKDjDo",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  903.28,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "MOVES WATER"
+                                               },
+                                               {
+                                                   "id":  "oBlRnEh9yuoZ",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1039,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "Pressure rises, the valve opens, and water"
+                                               },
+                                               {
+                                                   "id":  "war2YNkxd5Ko",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1077.4,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "moves toward the lower-pressure side."
+                                               },
+                                               {
+                                                   "id":  "6hLUFInJpHl2",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1805,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "SeaBytes"
+                                               }
+                                           ]
+                               },
+    "01-comparison-comparison":  {
+                                     "frame":  204,
+                                     "total":  5,
+                                     "text":  [
+                                                  {
+                                                      "id":  "vWdjoBEYPlyR",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     86,
+                                                                     0,
+                                                                     1,
+                                                                     1805,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "SeaBytes"
+                                                  }
+                                              ],
+                                     "media":  [
+                                                   {
+                                                       "id":  "HyyNfxm9a1hk",
+                                                       "t":  "image",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      32.50898203592815,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "box":  {
+                                                                   "x":  0,
+                                                                   "y":  0,
+                                                                   "width":  1080,
+                                                                   "height":  1920
+                                                               }
+                                                   }
+                                               ],
+                                     "transition":  [
+
+                                                    ],
+                                     "effects":  [
+                                                     {
+                                                         "id":  "bws1p27Y0e2S-adj",
+                                                         "t":  "effectGroup",
+                                                         "opacity":  1,
+                                                         "matrix":  [
+                                                                        1,
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        1,
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        1
+                                                                    ],
+                                                         "passes":  [
+                                                                        {
+                                                                            "kind":  "effect",
+                                                                            "ref":  "day-for-night",
+                                                                            "uniforms":  {
+                                                                                             "exposure":  1,
+                                                                                             "coolness":  0.35,
+                                                                                             "desaturate":  0.15,
+                                                                                             "shadowLift":  0
+                                                                                         }
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                                     "all":  [
+                                                 {
+                                                     "id":  "ai9bVbur5EEJ",
+                                                     "t":  "group",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ]
+                                                 },
+                                                 {
+                                                     "id":  "bws1p27Y0e2S-adj",
+                                                     "t":  "effectGroup",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ],
+                                                     "passes":  [
+                                                                    {
+                                                                        "kind":  "effect",
+                                                                        "ref":  "day-for-night",
+                                                                        "uniforms":  {
+                                                                                         "exposure":  1,
+                                                                                         "coolness":  0.35,
+                                                                                         "desaturate":  0.15,
+                                                                                         "shadowLift":  0
+                                                                                     }
+                                                                    }
+                                                                ]
+                                                 },
+                                                 {
+                                                     "id":  "HyyNfxm9a1hk",
+                                                     "t":  "image",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1,
+                                                                    32.50898203592815,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ],
+                                                     "box":  {
+                                                                 "x":  0,
+                                                                 "y":  0,
+                                                                 "width":  1080,
+                                                                 "height":  1920
+                                                             }
+                                                 },
+                                                 {
+                                                     "id":  "bzb4_6KQhyEM",
+                                                     "t":  "shape",
+                                                     "opacity":  0.5,
+                                                     "matrix":  [
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ]
+                                                 },
+                                                 {
+                                                     "id":  "vWdjoBEYPlyR",
+                                                     "t":  "text",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1,
+                                                                    0,
+                                                                    86,
+                                                                    0,
+                                                                    1,
+                                                                    1805,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ],
+                                                     "text":  "SeaBytes"
+                                                 }
+                                             ]
+                                 },
+    "02-valve-text_over_dimmed":  {
+                                      "frame":  354,
+                                      "total":  18,
+                                      "text":  [
+                                                   {
+                                                       "id":  "-Mkyk-LuSLQY",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      691.091796875,
+                                                                      0,
+                                                                      1,
+                                                                      384,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "STEP 3"
+                                                   },
+                                                   {
+                                                       "id":  "_3OeRapFJUs0",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      101.91015625,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "Pressure"
+                                                   },
+                                                   {
+                                                       "id":  "_mNPRoZzH3wa",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      330.96875,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "rises,"
+                                                   },
+                                                   {
+                                                       "id":  "-Vrbmlp_g9W2",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      473.265625,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "the"
+                                                   },
+                                                   {
+                                                       "id":  "1O7Mm_OWJM1m",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      571.23828125,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "valve"
+                                                   },
+                                                   {
+                                                       "id":  "I7qBSoB_zaFR",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      715.6953125,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "opens,"
+                                                   },
+                                                   {
+                                                       "id":  "PdSKbDyMT_Ij",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      898.3515625,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "and"
+                                                   },
+                                                   {
+                                                       "id":  "gjIeQtVW6IcB",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      379.44921875,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "water"
+                                                   },
+                                                   {
+                                                       "id":  "OnXSkdIuTStg",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      536.8125,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "moves"
+                                                   },
+                                                   {
+                                                       "id":  "9MEZ5hXuxiFN",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      717.1171875,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "toward"
+                                                   },
+                                                   {
+                                                       "id":  "EX6eAoRknQSK",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      911.421875,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "the"
+                                                   },
+                                                   {
+                                                       "id":  "JnmgBMNJ-ccD",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      488.22265625,
+                                                                      0,
+                                                                      1,
+                                                                      1257.3600000000001,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "lower-pressure"
+                                                   },
+                                                   {
+                                                       "id":  "wiBaiACFH02z",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      878.2265625,
+                                                                      0,
+                                                                      1,
+                                                                      1257.3600000000001,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "side."
+                                                   },
+                                                   {
+                                                       "id":  "QR8-GyXPJ4iY",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      86,
+                                                                      0,
+                                                                      1,
+                                                                      1805,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "SeaBytes"
+                                                   }
+                                               ],
+                                      "media":  [
+                                                    {
+                                                        "id":  "LDl650qA55XP",
+                                                        "t":  "image",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1.0343183216783216,
+                                                                       0,
+                                                                       0,
+                                                                       0,
+                                                                       1.0343183216783216,
+                                                                       0,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "box":  {
+                                                                    "x":  0,
+                                                                    "y":  0,
+                                                                    "width":  1080,
+                                                                    "height":  1920
+                                                                }
+                                                    }
+                                                ],
+                                      "transition":  [
+
+                                                     ],
+                                      "effects":  [
+                                                      {
+                                                          "id":  "7vzj8YgQUqCD-adj",
+                                                          "t":  "effectGroup",
+                                                          "opacity":  1,
+                                                          "matrix":  [
+                                                                         1,
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         1,
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         1
+                                                                     ],
+                                                          "passes":  [
+                                                                         {
+                                                                             "kind":  "effect",
+                                                                             "ref":  "day-for-night",
+                                                                             "uniforms":  {
+                                                                                              "exposure":  1,
+                                                                                              "coolness":  0.35,
+                                                                                              "desaturate":  0.15,
+                                                                                              "shadowLift":  0
+                                                                                          }
+                                                                         }
+                                                                     ]
+                                                      }
+                                                  ],
+                                      "all":  [
+                                                  {
+                                                      "id":  "EH0e5mVvgWG8",
+                                                      "t":  "group",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ]
+                                                  },
+                                                  {
+                                                      "id":  "7vzj8YgQUqCD-adj",
+                                                      "t":  "effectGroup",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "passes":  [
+                                                                     {
+                                                                         "kind":  "effect",
+                                                                         "ref":  "day-for-night",
+                                                                         "uniforms":  {
+                                                                                          "exposure":  1,
+                                                                                          "coolness":  0.35,
+                                                                                          "desaturate":  0.15,
+                                                                                          "shadowLift":  0
+                                                                                      }
+                                                                     }
+                                                                 ]
+                                                  },
+                                                  {
+                                                      "id":  "LDl650qA55XP",
+                                                      "t":  "image",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1.0343183216783216,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1.0343183216783216,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "box":  {
+                                                                  "x":  0,
+                                                                  "y":  0,
+                                                                  "width":  1080,
+                                                                  "height":  1920
+                                                              }
+                                                  },
+                                                  {
+                                                      "id":  "FmW_NGZyBd0W",
+                                                      "t":  "shape",
+                                                      "opacity":  0.5,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ]
+                                                  },
+                                                  {
+                                                      "id":  "-Mkyk-LuSLQY",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     691.091796875,
+                                                                     0,
+                                                                     1,
+                                                                     384,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "STEP 3"
+                                                  },
+                                                  {
+                                                      "id":  "_3OeRapFJUs0",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     101.91015625,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "Pressure"
+                                                  },
+                                                  {
+                                                      "id":  "_mNPRoZzH3wa",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     330.96875,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "rises,"
+                                                  },
+                                                  {
+                                                      "id":  "-Vrbmlp_g9W2",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     473.265625,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "the"
+                                                  },
+                                                  {
+                                                      "id":  "1O7Mm_OWJM1m",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     571.23828125,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "valve"
+                                                  },
+                                                  {
+                                                      "id":  "I7qBSoB_zaFR",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     715.6953125,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "opens,"
+                                                  },
+                                                  {
+                                                      "id":  "PdSKbDyMT_Ij",
+                                                      "t":  "text",
+                                                      "opacity":  0.45,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     898.3515625,
+                                                                     0,
+                                                                     1,
+                                                                     1114,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "and"
+                                                  },
+                                                  {
+                                                      "id":  "gjIeQtVW6IcB",
+                                                      "t":  "text",
+                                                      "opacity":  0.45,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     379.44921875,
+                                                                     0,
+                                                                     1,
+                                                                     1185.68,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "water"
+                                                  },
+                                                  {
+                                                      "id":  "OnXSkdIuTStg",
+                                                      "t":  "text",
+                                                      "opacity":  0.45,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     536.8125,
+                                                                     0,
+                                                                     1,
+                                                                     1185.68,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "moves"
+                                                  },
+                                                  {
+                                                      "id":  "9MEZ5hXuxiFN",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     717.1171875,
+                                                                     0,
+                                                                     1,
+                                                                     1185.68,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "toward"
+                                                  },
+                                                  {
+                                                      "id":  "EX6eAoRknQSK",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     911.421875,
+                                                                     0,
+                                                                     1,
+                                                                     1185.68,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "the"
+                                                  },
+                                                  {
+                                                      "id":  "JnmgBMNJ-ccD",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     488.22265625,
+                                                                     0,
+                                                                     1,
+                                                                     1257.3600000000001,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "lower-pressure"
+                                                  },
+                                                  {
+                                                      "id":  "wiBaiACFH02z",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     878.2265625,
+                                                                     0,
+                                                                     1,
+                                                                     1257.3600000000001,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "side."
+                                                  },
+                                                  {
+                                                      "id":  "QR8-GyXPJ4iY",
+                                                      "t":  "text",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     86,
+                                                                     0,
+                                                                     1,
+                                                                     1805,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "text":  "SeaBytes"
+                                                  }
+                                              ]
+                                  },
+    "03-sequence-list_card":  {
+                                  "frame":  517,
+                                  "total":  6,
+                                  "text":  [
+                                               {
+                                                   "id":  "-kL8sXNxH8My",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  380,
+                                                                  0,
+                                                                  1,
+                                                                  899,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "STEP 4"
+                                               },
+                                               {
+                                                   "id":  "OU0o_PLezt3A",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1805,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "SeaBytes"
+                                               }
+                                           ],
+                                  "media":  [
+                                                {
+                                                    "id":  "j36PfHDgmBY4",
+                                                    "t":  "image",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1.0164175257731958,
+                                                                   0,
+                                                                   0,
+                                                                   0,
+                                                                   1.0164175257731958,
+                                                                   0,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "box":  {
+                                                                "x":  0,
+                                                                "y":  0,
+                                                                "width":  1080,
+                                                                "height":  1920
+                                                            }
+                                                }
+                                            ],
+                                  "transition":  [
+
+                                                 ],
+                                  "effects":  [
+                                                  {
+                                                      "id":  "6WwMqcmHTD3g-adj",
+                                                      "t":  "effectGroup",
+                                                      "opacity":  1,
+                                                      "matrix":  [
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1,
+                                                                     0,
+                                                                     0,
+                                                                     0,
+                                                                     1
+                                                                 ],
+                                                      "passes":  [
+                                                                     {
+                                                                         "kind":  "effect",
+                                                                         "ref":  "day-for-night",
+                                                                         "uniforms":  {
+                                                                                          "exposure":  1,
+                                                                                          "coolness":  0.35,
+                                                                                          "desaturate":  0.15,
+                                                                                          "shadowLift":  0
+                                                                                      }
+                                                                     }
+                                                                 ]
+                                                  }
+                                              ],
+                                  "all":  [
+                                              {
+                                                  "id":  "P6c27W7CHpHP",
+                                                  "t":  "group",
+                                                  "opacity":  1,
+                                                  "matrix":  [
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ]
+                                              },
+                                              {
+                                                  "id":  "6WwMqcmHTD3g-adj",
+                                                  "t":  "effectGroup",
+                                                  "opacity":  1,
+                                                  "matrix":  [
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ],
+                                                  "passes":  [
+                                                                 {
+                                                                     "kind":  "effect",
+                                                                     "ref":  "day-for-night",
+                                                                     "uniforms":  {
+                                                                                      "exposure":  1,
+                                                                                      "coolness":  0.35,
+                                                                                      "desaturate":  0.15,
+                                                                                      "shadowLift":  0
+                                                                                  }
+                                                                 }
+                                                             ]
+                                              },
+                                              {
+                                                  "id":  "j36PfHDgmBY4",
+                                                  "t":  "image",
+                                                  "opacity":  1,
+                                                  "matrix":  [
+                                                                 1.0164175257731958,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1.0164175257731958,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ],
+                                                  "box":  {
+                                                              "x":  0,
+                                                              "y":  0,
+                                                              "width":  1080,
+                                                              "height":  1920
+                                                          }
+                                              },
+                                              {
+                                                  "id":  "WaEEW5vBHU_l",
+                                                  "t":  "shape",
+                                                  "opacity":  0.5,
+                                                  "matrix":  [
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1,
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ]
+                                              },
+                                              {
+                                                  "id":  "-kL8sXNxH8My",
+                                                  "t":  "text",
+                                                  "opacity":  1,
+                                                  "matrix":  [
+                                                                 1,
+                                                                 0,
+                                                                 380,
+                                                                 0,
+                                                                 1,
+                                                                 899,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ],
+                                                  "text":  "STEP 4"
+                                              },
+                                              {
+                                                  "id":  "OU0o_PLezt3A",
+                                                  "t":  "text",
+                                                  "opacity":  1,
+                                                  "matrix":  [
+                                                                 1,
+                                                                 0,
+                                                                 86,
+                                                                 0,
+                                                                 1,
+                                                                 1805,
+                                                                 0,
+                                                                 0,
+                                                                 1
+                                                             ],
+                                                  "text":  "SeaBytes"
+                                              }
+                                          ]
+                              },
+    "04-result-full_bleed_video":  {
+                                       "frame":  675,
+                                       "total":  17,
+                                       "text":  [
+                                                    {
+                                                        "id":  "OYEyEC8MDAvv",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       93.955078125,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "Pressure"
+                                                    },
+                                                    {
+                                                        "id":  "9RGIbYJxddiw",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       323.013671875,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "rises,"
+                                                    },
+                                                    {
+                                                        "id":  "HjARERqFzcOj",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       465.310546875,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "the"
+                                                    },
+                                                    {
+                                                        "id":  "gguEJDJkbVcY",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       563.283203125,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "valve"
+                                                    },
+                                                    {
+                                                        "id":  "rjIkwBjTtKyV",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       707.740234375,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "opens,"
+                                                    },
+                                                    {
+                                                        "id":  "U1JUMiDiNx8G",
+                                                        "t":  "text",
+                                                        "opacity":  0.45,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       890.396484375,
+                                                                       0,
+                                                                       1,
+                                                                       1114,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "and"
+                                                    },
+                                                    {
+                                                        "id":  "-dsB1iL5LawX",
+                                                        "t":  "text",
+                                                        "opacity":  0.45,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       232.724609375,
+                                                                       0,
+                                                                       1,
+                                                                       1185.68,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "water"
+                                                    },
+                                                    {
+                                                        "id":  "Uayj5RR673k-",
+                                                        "t":  "text",
+                                                        "opacity":  0.45,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       390.087890625,
+                                                                       0,
+                                                                       1,
+                                                                       1185.68,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "moves"
+                                                    },
+                                                    {
+                                                        "id":  "lElY-EOYOsiZ",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       570.392578125,
+                                                                       0,
+                                                                       1,
+                                                                       1185.68,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "toward"
+                                                    },
+                                                    {
+                                                        "id":  "muGjsjQG1amQ",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       764.697265625,
+                                                                       0,
+                                                                       1,
+                                                                       1185.68,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "the"
+                                                    },
+                                                    {
+                                                        "id":  "SrCgZSIczCr1",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       287.111328125,
+                                                                       0,
+                                                                       1,
+                                                                       1257.3600000000001,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "lower-pressure"
+                                                    },
+                                                    {
+                                                        "id":  "Nf1_Pg_ppc8a",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       677.115234375,
+                                                                       0,
+                                                                       1,
+                                                                       1257.3600000000001,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "side."
+                                                    },
+                                                    {
+                                                        "id":  "siaQnb96xPpF",
+                                                        "t":  "text",
+                                                        "opacity":  1,
+                                                        "matrix":  [
+                                                                       1,
+                                                                       0,
+                                                                       86,
+                                                                       0,
+                                                                       1,
+                                                                       1805,
+                                                                       0,
+                                                                       0,
+                                                                       1
+                                                                   ],
+                                                        "text":  "SeaBytes"
+                                                    }
+                                                ],
+                                       "media":  [
+                                                     {
+                                                         "id":  "LlZ9BlevD8YS",
+                                                         "t":  "video",
+                                                         "opacity":  1,
+                                                         "matrix":  [
+                                                                        1,
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        1,
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        1
+                                                                    ],
+                                                         "box":  {
+                                                                     "x":  0,
+                                                                     "y":  0,
+                                                                     "width":  1080,
+                                                                     "height":  1920
+                                                                 }
+                                                     }
+                                                 ],
+                                       "transition":  [
+
+                                                      ],
+                                       "effects":  [
+                                                       {
+                                                           "id":  "HgcnFRYiduI--adj",
+                                                           "t":  "effectGroup",
+                                                           "opacity":  1,
+                                                           "matrix":  [
+                                                                          1,
+                                                                          0,
+                                                                          0,
+                                                                          0,
+                                                                          1,
+                                                                          0,
+                                                                          0,
+                                                                          0,
+                                                                          1
+                                                                      ],
+                                                           "passes":  [
+                                                                          {
+                                                                              "kind":  "effect",
+                                                                              "ref":  "day-for-night",
+                                                                              "uniforms":  {
+                                                                                               "exposure":  1,
+                                                                                               "coolness":  0.35,
+                                                                                               "desaturate":  0.15,
+                                                                                               "shadowLift":  0
+                                                                                           }
+                                                                          }
+                                                                      ]
+                                                       }
+                                                   ],
+                                       "all":  [
+                                                   {
+                                                       "id":  "uBWOmNgnoimh",
+                                                       "t":  "group",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "id":  "HgcnFRYiduI--adj",
+                                                       "t":  "effectGroup",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "passes":  [
+                                                                      {
+                                                                          "kind":  "effect",
+                                                                          "ref":  "day-for-night",
+                                                                          "uniforms":  {
+                                                                                           "exposure":  1,
+                                                                                           "coolness":  0.35,
+                                                                                           "desaturate":  0.15,
+                                                                                           "shadowLift":  0
+                                                                                       }
+                                                                      }
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "id":  "LlZ9BlevD8YS",
+                                                       "t":  "video",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "box":  {
+                                                                   "x":  0,
+                                                                   "y":  0,
+                                                                   "width":  1080,
+                                                                   "height":  1920
+                                                               }
+                                                   },
+                                                   {
+                                                       "id":  "maSwHcdTHgsg",
+                                                       "t":  "shape",
+                                                       "opacity":  0.5,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "id":  "OYEyEC8MDAvv",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      93.955078125,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "Pressure"
+                                                   },
+                                                   {
+                                                       "id":  "9RGIbYJxddiw",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      323.013671875,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "rises,"
+                                                   },
+                                                   {
+                                                       "id":  "HjARERqFzcOj",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      465.310546875,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "the"
+                                                   },
+                                                   {
+                                                       "id":  "gguEJDJkbVcY",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      563.283203125,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "valve"
+                                                   },
+                                                   {
+                                                       "id":  "rjIkwBjTtKyV",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      707.740234375,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "opens,"
+                                                   },
+                                                   {
+                                                       "id":  "U1JUMiDiNx8G",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      890.396484375,
+                                                                      0,
+                                                                      1,
+                                                                      1114,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "and"
+                                                   },
+                                                   {
+                                                       "id":  "-dsB1iL5LawX",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      232.724609375,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "water"
+                                                   },
+                                                   {
+                                                       "id":  "Uayj5RR673k-",
+                                                       "t":  "text",
+                                                       "opacity":  0.45,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      390.087890625,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "moves"
+                                                   },
+                                                   {
+                                                       "id":  "lElY-EOYOsiZ",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      570.392578125,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "toward"
+                                                   },
+                                                   {
+                                                       "id":  "muGjsjQG1amQ",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      764.697265625,
+                                                                      0,
+                                                                      1,
+                                                                      1185.68,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "the"
+                                                   },
+                                                   {
+                                                       "id":  "SrCgZSIczCr1",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      287.111328125,
+                                                                      0,
+                                                                      1,
+                                                                      1257.3600000000001,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "lower-pressure"
+                                                   },
+                                                   {
+                                                       "id":  "Nf1_Pg_ppc8a",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      677.115234375,
+                                                                      0,
+                                                                      1,
+                                                                      1257.3600000000001,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "side."
+                                                   },
+                                                   {
+                                                       "id":  "siaQnb96xPpF",
+                                                       "t":  "text",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      86,
+                                                                      0,
+                                                                      1,
+                                                                      1805,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "text":  "SeaBytes"
+                                                   }
+                                               ]
+                                   },
+    "05-summary-lower_third":  {
+                                   "frame":  817,
+                                   "total":  7,
+                                   "text":  [
+                                                {
+                                                    "id":  "A4yJ8e6MEsdf",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   1563,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "STEP 6"
+                                                },
+                                                {
+                                                    "id":  "2S2oxYRB_d92",
+                                                    "t":  "text",
+                                                    "opacity":  1,
+                                                    "matrix":  [
+                                                                   1,
+                                                                   0,
+                                                                   86,
+                                                                   0,
+                                                                   1,
+                                                                   1805,
+                                                                   0,
+                                                                   0,
+                                                                   1
+                                                               ],
+                                                    "text":  "SeaBytes"
+                                                }
+                                            ],
+                                   "media":  [
+                                                 {
+                                                     "id":  "z5OOpF6LVLQi",
+                                                     "t":  "image",
+                                                     "opacity":  1,
+                                                     "matrix":  [
+                                                                    1.0264,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1.0264,
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    1
+                                                                ],
+                                                     "box":  {
+                                                                 "x":  0,
+                                                                 "y":  0,
+                                                                 "width":  1080,
+                                                                 "height":  1920
+                                                             }
+                                                 }
+                                             ],
+                                   "transition":  [
+
+                                                  ],
+                                   "effects":  [
+                                                   {
+                                                       "id":  "sVm9tP845Sce-adj",
+                                                       "t":  "effectGroup",
+                                                       "opacity":  1,
+                                                       "matrix":  [
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      1
+                                                                  ],
+                                                       "passes":  [
+                                                                      {
+                                                                          "kind":  "effect",
+                                                                          "ref":  "day-for-night",
+                                                                          "uniforms":  {
+                                                                                           "exposure":  1,
+                                                                                           "coolness":  0.35,
+                                                                                           "desaturate":  0.15,
+                                                                                           "shadowLift":  0
+                                                                                       }
+                                                                      }
+                                                                  ]
+                                                   }
+                                               ],
+                                   "all":  [
+                                               {
+                                                   "id":  "35fuU8vjiPmR",
+                                                   "t":  "group",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "sVm9tP845Sce-adj",
+                                                   "t":  "effectGroup",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "passes":  [
+                                                                  {
+                                                                      "kind":  "effect",
+                                                                      "ref":  "day-for-night",
+                                                                      "uniforms":  {
+                                                                                       "exposure":  1,
+                                                                                       "coolness":  0.35,
+                                                                                       "desaturate":  0.15,
+                                                                                       "shadowLift":  0
+                                                                                   }
+                                                                  }
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "z5OOpF6LVLQi",
+                                                   "t":  "image",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1.0264,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1.0264,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "box":  {
+                                                               "x":  0,
+                                                               "y":  0,
+                                                               "width":  1080,
+                                                               "height":  1920
+                                                           }
+                                               },
+                                               {
+                                                   "id":  "J2Zu5ZOzcQ1f",
+                                                   "t":  "shape",
+                                                   "opacity":  0.5,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1,
+                                                                  0,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "XTgZzBhiTaBZ",
+                                                   "t":  "shape",
+                                                   "opacity":  0.55,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  60,
+                                                                  0,
+                                                                  1,
+                                                                  1536,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ]
+                                               },
+                                               {
+                                                   "id":  "A4yJ8e6MEsdf",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1563,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "STEP 6"
+                                               },
+                                               {
+                                                   "id":  "2S2oxYRB_d92",
+                                                   "t":  "text",
+                                                   "opacity":  1,
+                                                   "matrix":  [
+                                                                  1,
+                                                                  0,
+                                                                  86,
+                                                                  0,
+                                                                  1,
+                                                                  1805,
+                                                                  0,
+                                                                  0,
+                                                                  1
+                                                              ],
+                                                   "text":  "SeaBytes"
+                                               }
+                                           ]
+                               }
+}

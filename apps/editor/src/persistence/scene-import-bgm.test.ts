@@ -73,4 +73,45 @@ describe("compileSceneToProject — background music", () => {
     const comp = project.comps[project.rootCompId];
     expect((comp.audioTracks ?? []).find((t) => t.name === "Background music")).toBeUndefined();
   });
+
+  // music_automation — previously documented as "not read here yet" (no
+  // time-varying gain concept existed on AudioTrack); now compiled directly
+  // into the bgm track's gainAutomation.
+  it("compiles scene.music_automation into the bgm track's gainAutomation, atMs/gainDb mapped directly from at_ms/gain_db", () => {
+    const project = compileSceneToProject(baseScene({
+      bgm: { asset_id: "bgm", volume: 0.1 },
+      music_automation: [
+        { at_ms: 0, gain_db: 0 },
+        { at_ms: 500, gain_db: -14 },
+        { at_ms: 1500, gain_db: 0 },
+      ],
+    }));
+    const comp = project.comps[project.rootCompId];
+    const bgmTrack = (comp.audioTracks ?? []).find((t) => t.name === "Background music");
+    expect(bgmTrack!.gainAutomation).toEqual([
+      { atMs: 0, gainDb: 0 },
+      { atMs: 500, gainDb: -14 },
+      { atMs: 1500, gainDb: 0 },
+    ]);
+  });
+
+  it("omits gainAutomation entirely when scene.music_automation is absent (back-compat with every scene generated before this feature existed)", () => {
+    const project = compileSceneToProject(baseScene({ bgm: { asset_id: "bgm" } }));
+    const comp = project.comps[project.rootCompId];
+    const bgmTrack = (comp.audioTracks ?? []).find((t) => t.name === "Background music");
+    expect(bgmTrack!.gainAutomation).toBeUndefined();
+  });
+
+  it("omits gainAutomation when scene.music_automation is an empty array", () => {
+    const project = compileSceneToProject(baseScene({ bgm: { asset_id: "bgm" }, music_automation: [] }));
+    const comp = project.comps[project.rootCompId];
+    const bgmTrack = (comp.audioTracks ?? []).find((t) => t.name === "Background music");
+    expect(bgmTrack!.gainAutomation).toBeUndefined();
+  });
+
+  it("music_automation with no scene.bgm present compiles no track at all — nothing to attach automation to", () => {
+    const project = compileSceneToProject(baseScene({ music_automation: [{ at_ms: 0, gain_db: 0 }] }));
+    const comp = project.comps[project.rootCompId];
+    expect((comp.audioTracks ?? []).find((t) => t.name === "Background music")).toBeUndefined();
+  });
 });

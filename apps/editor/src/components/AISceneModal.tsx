@@ -30,7 +30,7 @@ import {
 import { useEditorStoreApi } from "../store/context";
 import {
   generateScene,
-  compileGeneratedScene,
+  compileGeneratedSceneWithManifest,
   listFormats,
   listVoices,
   previewVoice,
@@ -410,7 +410,12 @@ function AISceneModalInner() {
     if (!scene) return;
     audioRef.current?.pause();
     try {
-      const project = compileGeneratedScene(scene);
+      const { project, manifest } = compileGeneratedSceneWithManifest(scene);
+      // Persist the exact manifest alongside the generated-project load so it
+      // remains inspectable/exportable after the modal closes. Failure (for
+      // example private-mode quota) must not block project import.
+      try { localStorage.setItem("seabytes:last-motion-manifest", JSON.stringify(manifest, null, 2)); } catch { /* diagnostics are best-effort */ }
+      console.info("[SeaBytes motion manifest]", manifest);
       store.getState().loadProjectDocument(project);
       closeAIScene();
       reset();

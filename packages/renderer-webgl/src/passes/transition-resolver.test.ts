@@ -9,18 +9,18 @@ function fakeTexture(): Texture {
 
 describe("resolveTransitionFilter", () => {
   it("returns undefined for an unrecognized transition ref, rather than throwing", () => {
-    expect(resolveTransitionFilter("not-a-real-transition", {}, 0.5, fakeTexture())).toBeUndefined();
+    expect(resolveTransitionFilter("test-node", "not-a-real-transition", {}, 0.5, fakeTexture())).toBeUndefined();
   });
 
   it("never throws for any registered builtin transition (wipe-linear/radial, dip, slam, whip, cross-dissolve, cut, push), even in an environment where GlProgram construction fails (headless test env — no real WebGL context)", () => {
     for (const def of transitionRegistry.list()) {
-      expect(() => resolveTransitionFilter(def.preset, {}, 0.5, fakeTexture())).not.toThrow();
+      expect(() => resolveTransitionFilter(`test-${def.preset}`, def.preset, {}, 0.5, fakeTexture())).not.toThrow();
     }
   });
 
   it("reuses the same compiled GlProgram across multiple calls for the same transition (doesn't recompile per resolve)", () => {
-    const a = resolveTransitionFilter("wipe-linear", {}, 0.2, fakeTexture());
-    const b = resolveTransitionFilter("wipe-linear", {}, 0.8, fakeTexture());
+    const a = resolveTransitionFilter("reuse-test", "wipe-linear", {}, 0.2, fakeTexture());
+    const b = resolveTransitionFilter("reuse-test", "wipe-linear", {}, 0.8, fakeTexture());
     // Either both resolve (real GL context available) or both don't
     // (headless) — never a mix, since the underlying GlProgram is a
     // memoized singleton per transition (getTransitionProgram).
@@ -47,6 +47,6 @@ describe("resolveTransitionFilter", () => {
     // covers buildEffectUniforms's own value-mapping correctness
     // directly; this just confirms transition-resolver.ts actually calls
     // it rather than skipping uniform mapping entirely).
-    expect(() => resolveTransitionFilter("wipe-linear", { angle: 1.2, feather: 0.1 }, 0.5, fakeTexture())).not.toThrow();
+    expect(() => resolveTransitionFilter("props-test", "wipe-linear", { angle: 1.2, feather: 0.1 }, 0.5, fakeTexture())).not.toThrow();
   });
 });

@@ -47,6 +47,13 @@
 // All tracks are scheduled simultaneously from the same AudioContext.currentTime
 // anchor, so they play in perfect sync.
 
+/** dB -> linear gain multiplier (0dB = 1.0 = unity). Kept in sync with
+ * packages/export/src/audio-render.ts's identical helper — see this file's
+ * own gainAutomation scheduling for why the two aren't a shared import. */
+function dbToLinear(db: number): number {
+  return Math.pow(10, db / 20);
+}
+
 export interface AudioAssetRef {
   id:    string;
   url:   string;
@@ -66,6 +73,8 @@ export interface AudioTrackState {
   loop:       boolean;
   muted:      boolean;
   solo:       boolean;
+  /** See core's AudioTrack module doc — ducking envelope, dB offset on top of `volume`, track-relative `atMs`. */
+  gainAutomation?: { atMs: number; gainDb: number }[];
 }
 
 interface ScheduledTrack {
@@ -269,14 +278,48 @@ export class AudioEngine {
       const startAt = now + delay;
       const endAt   = startAt + duration;
 
-      if (track.fadeIn > 0 && !effectiveMute) {
+      if (track.gainAutomation && track.gainAutomation.length > 0 && !effectiveMute) {
+        // Ducking envelope — replaces the flat fadeIn/fadeOut ramps below
+        // for this track (see AudioTrack's "KNOWN SIMPLIFICATION" doc).
+        // Unlike export's one-pass-from-t=0 render, LIVE playback can
+        // resume mid-track (the user scrubbed, then hit play) — `audioOffset`
+        // (already computed above) is how far into the source buffer this
+        // particular scheduling call starts reading, which — for the
+        // trimIn=0 tracks gainAutomation is meant for (BGM/ducking tracks
+        // don't use trimIn) — equals elapsed TRACK-relative time. So
+        // `originSec` below is the AudioContext time at which this track's
+        // own t=0 would have sounded, letting every keyframe's track-
+        // relative `atMs` map onto the same absolute clock regardless of
+        // where playback actually started from.
+        const originSec = startAt - audioOffset;
+        const points = track.gainAutomation
+          .map((kf) => ({ t: originSec + kf.atMs / 1000, v: targetGain * dbToLinear(kf.gainDb) }))
+          .filter((p) => p.t <= endAt);
+        // The value in effect AT startAt is the last keyframe at or before
+        // it (correctly resuming mid-duck), or the first keyframe if
+        // playback starts before any automation point exists yet.
+        let initial = points.length > 0 ? points[0].v : targetGain;
+        let firstFutureIdx = points.length;
+        for (let i = 0; i < points.length; i++) {
+          if (points[i].t <= startAt) {
+            initial = points[i].v;
+          } else {
+            firstFutureIdx = i;
+            break;
+          }
+        }
+        gain.gain.setValueAtTime(initial, startAt);
+        for (let i = firstFutureIdx; i < points.length; i++) {
+          gain.gain.linearRampToValueAtTime(points[i].v, Math.max(points[i].t, startAt));
+        }
+      } else if (track.fadeIn > 0 && !effectiveMute) {
         gain.gain.setValueAtTime(0, startAt);
         gain.gain.linearRampToValueAtTime(targetGain, startAt + track.fadeIn);
       } else {
         gain.gain.setValueAtTime(targetGain, startAt);
       }
 
-      if (track.fadeOut > 0 && !effectiveMute) {
+      if (!(track.gainAutomation && track.gainAutomation.length > 0) && track.fadeOut > 0 && !effectiveMute) {
         gain.gain.setValueAtTime(targetGain, endAt - track.fadeOut);
         gain.gain.linearRampToValueAtTime(0, endAt);
       }
