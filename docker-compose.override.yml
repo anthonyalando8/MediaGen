@@ -40,6 +40,10 @@ services:
   editor:
     build:
       target: dev
+    environment:
+      # Poll for source changes: bind-mount file events don't reach the
+      # container on Windows/macOS hosts (see apps/editor/vite.config.ts).
+      VITE_USE_POLLING: "1"
     volumes:
       - ./apps/editor:/app/apps/editor
       - ./tsconfig.base.json:/app/tsconfig.base.json:ro

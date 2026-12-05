@@ -241,23 +241,51 @@ export function kineticTextNodes(text: string, start: number, dur: number, box: 
   });
 }
 
+/** Max fraction of frame height a wrapped (multi-line) lower third may use. */
+const LOWER_THIRD_MAX_H = 0.22;
+/** A wrapped lower third never climbs above this fraction of frame height. */
+const SAFE_TOP_FRAC = 0.5;
+
 /** Broadcast lower-third: text-sized bar + left-aligned label near the bottom.
- * (Verbatim `lowerThirdNodes`.) */
+ *
+ * Short labels render on one line, shrinking toward the display floor. Text
+ * still too wide at the floor (a full sentence routed here by
+ * `text_intent: "lower_third"`) wraps into a multi-line band that grows UP
+ * from the single-line band's bottom edge, instead of one line running off
+ * the frame. `*emphasis*` markers are stripped, as wrapLines does elsewhere. */
 export function lowerThirdNodes(text: string, start: number, dur: number, W: number, H: number, fill: ColorOKLCH, accent: ColorOKLCH): Node[] {
+  const label = text.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+  if (!label) return [];
   const margin = Math.round(W * 0.08);
   const maxLabelW = W - margin * 2;
   const floor = floorPxFor("display", W, H);
-  let fs = rolePx("lowerThird", W, H);
-  while (measureText(text, fs, 700) > maxLabelW && fs > floor) {
+  const startFs = rolePx("lowerThird", W, H);
+  let fs = startFs;
+  while (measureText(label, fs, 700) > maxLabelW && fs > floor) {
     fs = Math.max(floor, Math.min(fs - 1, Math.round(fs * _FONT_SCALE_SHRINK_STEP)));
   }
-  const bandH = Math.round(fs * 2.2);
-  const bandY = Math.round(H * 0.8);
+
+  let lines = [{ text: label, width: measureText(label, fs, 700) }];
+  let lineH = fs;
+  let bandH = Math.round(fs * 2.2);
+  let bandY = Math.round(H * 0.8);
+  if (lines[0].width > maxLabelW) {
+    const bandBottom = bandY + bandH;
+    const fit = fitTextToBox(label, maxLabelW, Math.round(H * LOWER_THIRD_MAX_H), 700, startFs, floor, LINE_H_BODY);
+    fs = fit.fs;
+    lines = fit.lines;
+    lineH = Math.round(fit.lineH);
+    const vPad = Math.round(fs * 0.6);
+    bandH = lineH * lines.length + vPad * 2 - (lineH - fs);
+    bandY = Math.max(Math.round(H * SAFE_TOP_FRAC), bandBottom - bandH);
+  }
+
   const pad = Math.round(fs * 0.6);
-  const labelW = Math.min(measureText(text, fs, 700), maxLabelW);
+  const labelW = Math.min(lines.reduce((m, l) => Math.max(m, l.width), 0), maxLabelW);
   const barW = Math.min(W - margin, labelW + pad * 2);
   const barX = Math.max(0, margin - pad);
   const entF = Math.min(8, Math.max(3, Math.round(dur * 0.1)));
+  const firstY = bandY + Math.round((bandH - (lineH * (lines.length - 1) + fs)) / 2);
 
   const bar: Node = {
     id: createId(),
@@ -276,18 +304,21 @@ export function lowerThirdNodes(text: string, start: number, dur: number, W: num
     }],
   } as unknown as Node;
 
-  const label = textNode({
-    name: "Lower third label",
-    text,
-    x: margin, y: bandY + Math.round((bandH - fs) / 2),
-    fontSize: fs, weight: 700, align: "left", fill: fill === accent ? accent : fill,
-    start, duration: dur,
-    posKeys: [
-      { frame: start, value: { x: margin - Math.round(W * 0.03), y: bandY + Math.round((bandH - fs) / 2), z: 0 } },
-      { frame: start + entF, value: { x: margin, y: bandY + Math.round((bandH - fs) / 2), z: 0 } },
-    ],
-    opacityKeys: [{ frame: start, value: 0 }, { frame: start + entF, value: 1 }],
+  const labels = lines.map((line, i) => {
+    const y = firstY + i * lineH;
+    return textNode({
+      name: lines.length === 1 ? "Lower third label" : `Lower third label ${i + 1}`,
+      text: line.text,
+      x: margin, y,
+      fontSize: fs, weight: 700, align: "left", fill: fill === accent ? accent : fill,
+      start, duration: dur,
+      posKeys: [
+        { frame: start, value: { x: margin - Math.round(W * 0.03), y, z: 0 } },
+        { frame: start + entF, value: { x: margin, y, z: 0 } },
+      ],
+      opacityKeys: [{ frame: start, value: 0 }, { frame: start + entF, value: 1 }],
+    });
   });
 
-  return [bar, label];
+  return [bar, ...labels];
 }

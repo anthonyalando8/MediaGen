@@ -93,6 +93,9 @@ const api: Phase1cApi = {
   async loadScene(name, scene) {
     renderer?.destroy();
     stage.replaceChildren();
+    // Text layout measures glyphs at compile time; measuring before the Inter
+    // webfont has loaded uses the narrower fallback and words then overlap.
+    await Promise.all(["400", "500", "600", "700"].map((w) => document.fonts.load(`${w} 40px Inter`)));
     const project = compileSceneToProject(scene);
     const root = project.comps[project.rootCompId];
     canvas = document.createElement("canvas");
