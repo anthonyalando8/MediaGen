@@ -24,9 +24,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
-  Download, FileText, Film, ImageIcon, Loader2, Play, RotateCcw, Sparkles, Square,
-  Trash2, Upload, Wand2, X, XCircle,
+  BookOpen, Check, Clapperboard, CornerDownLeft, Download, Feather, FileText, Film, ImageIcon,
+  Layers, Lightbulb, ListChecks, ListOrdered, Loader2, Megaphone, Play, Presentation, RefreshCw,
+  RotateCcw, Smartphone, Sparkles, Square, Trash2, TriangleAlert, Trophy, UploadCloud,
+  UserRound, Wand2, X, XCircle,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import "../styles/ai-studio.css";
 import { useEditorStoreApi } from "../store/context";
 import {
   generateScene,
@@ -79,6 +83,60 @@ const ORIENTATIONS: { id: Orientation; label: string }[] = [
   { id: "square", label: "Square" },
 ];
 
+// Visual identity per format id (prompts/formats/<id>/). Labels and
+// descriptions come from the server; an unknown future format falls back to
+// DEFAULT_LOOK, so nothing here has to list every format.
+const DEFAULT_LOOK: { icon: LucideIcon; hue: string } = { icon: Clapperboard, hue: "var(--accent)" };
+const FORMAT_LOOK: Record<string, { icon: LucideIcon; hue: string }> = {
+  shortform_tiktok: { icon: Smartphone, hue: "#f472b6" },
+  ad_commercial: { icon: Megaphone, hue: "#fb923c" },
+  calm_narrative: { icon: Feather, hue: "#5eead4" },
+  documentary: { icon: Clapperboard, hue: "#fbbf24" },
+  explainer_1min: { icon: Lightbulb, hue: "#60a5fa" },
+  explainer_5min: { icon: BookOpen, hue: "#818cf8" },
+  expose: { icon: Presentation, hue: "#f87171" },
+  howto_steps: { icon: ListChecks, hue: "#4ade80" },
+  listicle_top5: { icon: Trophy, hue: "#facc15" },
+  listicle: { icon: ListOrdered, hue: "#c084fc" },
+};
+
+const MEDIA_ICONS: Record<MediaMode, LucideIcon> = { auto: Wand2, image: ImageIcon, video: Film, hybrid: Layers };
+
+const PRESENTER_MODES: { id: "auto" | "host" | "minimal"; label: string }[] = [
+  { id: "auto", label: "Balanced" },
+  { id: "host", label: "Character-led" },
+  { id: "minimal", label: "Intro & outro" },
+];
+
+const SOURCE_KINDS: { id: SourceKind; label: string; title: string }[] = [
+  { id: "plain_text", label: "Article / blog", title: "Prose: the AI restructures it into beats" },
+  { id: "markdown", label: "Markdown", title: "Headings and lists are read as structure" },
+  { id: "script", label: "My own script", title: "One line per beat, kept close to your wording" },
+];
+
+const EXAMPLE_TOPICS = [
+  "Why the QWERTY keyboard won",
+  "How a single typo cost NASA a rocket",
+  "5 habits that quietly ruin your sleep",
+];
+
+/** A failed generation's message (often a multi-line server traceback) →
+ * a short title and summary for the alert, with the full text kept for the
+ * "Show full error" disclosure. Nothing is hidden: details is the raw text. */
+function describeError(msg: string, phase: Phase): { title: string; summary: string; details: string } {
+  const lines = msg.split("\n").map((l) => l.trim()).filter(Boolean);
+  const first = (lines[0] ?? msg).replace(/^(RuntimeError|ValueError|KeyError|Exception):\s*/, "").replace(/^\[\w+\]\s*/, "");
+  // "No usable script after 3 attempts:" says nothing alone; add the next line.
+  const lead = first.endsWith(":") && lines[1] ? `${first} ${lines[1]}` : first;
+  let title = phase === "input" ? "Generation failed" : "Something went wrong";
+  if (/Could not reach the scene server/i.test(msg)) title = "Can't reach the scene server";
+  else if (/provider\(s\) failed|Too Many Requests|\b429\b|\b503\b|Payment Required|overloaded/i.test(msg))
+    title = "The AI providers are busy or unavailable. Wait a minute, then retry.";
+  else if (/No usable script|valid JSON/i.test(msg)) title = "The AI couldn't write a usable script";
+  const summary = lead.length > 240 ? `${lead.slice(0, 240)}…` : lead;
+  return { title, summary, details: lines.length > 1 || lead.length > 240 ? msg : "" };
+}
+
 /** ArrayBuffer -> base64, chunked so a multi-MB PDF doesn't blow the call
  * stack on `String.fromCharCode(...bytes)` (spreading a huge typed array as
  * call args is the actual failure mode this avoids). */
@@ -126,7 +184,7 @@ function AISceneModalInner() {
   const [scene, setScene] = useState<any>(null);
   const [title, setTitle] = useState("");
   const abortRef = useRef<AbortController | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Source mode: a short topic phrase (default, unchanged) vs. existing
   // content (article/blog/markdown/own script, or an uploaded file) that
@@ -320,6 +378,11 @@ function AISceneModalInner() {
   }, []);
 
   const hasContent = inputMode === "content" && !!(sourcePdfBase64 || sourceText.trim());
+  const canGenerate = inputMode === "topic" ? !!topic.trim() : hasContent;
+  const sourceWords = useMemo(() => (sourceText.trim() ? sourceText.trim().split(/\s+/).length : 0), [sourceText]);
+  const errorInfo = useMemo(() => describeError(error, phase), [error, phase]);
+  const [sourceDrag, setSourceDrag] = useState(false);
+  const [photoDrag, setPhotoDrag] = useState(false);
 
   // Reads an image file client-side via readAsDataURL — already a full
   // `data:image/...;base64,...` string, so no separate mime field or
@@ -458,11 +521,9 @@ function AISceneModalInner() {
   }, [playing, voUrls]);
 
   const pct = progress?.pct ?? 0;
-  // Preview's beat grid wants the full viewport width to breathe; the
-  // input/running forms read better capped like a normal form instead of
-  // stretching edge-to-edge on a wide monitor.
-  const contentStyle: React.CSSProperties | undefined =
-    phase === "preview" ? undefined : { maxWidth: 720, margin: "0 auto" };
+  // Each phase sizes itself: the studio and running views cap their own
+  // width (ai-studio.css); the preview grid uses the full viewport.
+
 
   const card: React.CSSProperties = {
     width: "100%", height: "100%",
@@ -491,376 +552,323 @@ function AISceneModalInner() {
             without minHeight:0 a flex child never shrinks below its content
             size, so overflowY:auto would never actually kick in. */}
         <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: 24 }}>
-        <div style={contentStyle}>
-          {phase === "input" && (
-            <>
-              {/* Source mode: a short topic phrase vs. existing content */}
-              <div style={{ display: "flex", gap: 6, marginBottom: 16, padding: 3,
-                background: "var(--surface-0)", border: "1px solid var(--border)", borderRadius: 9 }}>
-                {([
-                  { id: "topic" as const, label: "Topic", icon: Wand2 },
-                  { id: "content" as const, label: "Your own content", icon: FileText },
-                ]).map(({ id, label, icon: Icon }) => {
-                  const selected = inputMode === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setInputMode(id)}
-                      style={{
-                        flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-                        padding: "7px 10px", borderRadius: 7, fontSize: 12.5, fontWeight: 600,
-                        cursor: "pointer", fontFamily: "var(--font-ui)", border: "none",
-                        background: selected ? "var(--surface-1)" : "transparent",
-                        color: selected ? "var(--text-0)" : "var(--text-2)",
-                        boxShadow: selected ? "0 1px 3px rgba(0,0,0,0.2)" : "none",
-                      }}
-                    >
-                      <Icon size={13} /> {label}
-                    </button>
-                  );
-                })}
+        <div>
+          {error && (
+            <div className="ais-error" role="alert"
+              style={{ maxWidth: phase === "preview" ? undefined : 1180, margin: "0 auto 20px" }}>
+              <TriangleAlert size={18} className="ais-error__icon" />
+              <div className="ais-error__body">
+                <div className="ais-error__title">{errorInfo.title}</div>
+                <div className="ais-error__msg">{errorInfo.summary}</div>
+                {errorInfo.details && (
+                  <details>
+                    <summary>Show full error</summary>
+                    <pre>{errorInfo.details}</pre>
+                  </details>
+                )}
               </div>
-
-              {/* Format picker */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Video format
-              </label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 6 }}>
-                {inputMode === "content" && (
-                  <button
-                    type="button"
-                    onClick={() => setAutoFormat(true)}
-                    title="Let the server pick a format from how long your content is"
-                    style={{
-                      display: "flex", alignItems: "center", gap: 5,
-                      padding: "7px 12px", borderRadius: 8, fontSize: 12.5, fontWeight: 600,
-                      cursor: "pointer", fontFamily: "var(--font-ui)",
-                      border: `1px solid ${autoFormat ? "var(--accent)" : "var(--border)"}`,
-                      background: autoFormat ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--surface-0)",
-                      color: autoFormat ? "var(--accent)" : "var(--text-1)",
-                    }}
-                  >
-                    <Wand2 size={12} /> Auto
+              <div className="ais-error__actions">
+                {phase === "input" && canGenerate && (
+                  <button type="button" className="btn btn-outline" style={{ gap: 6 }} onClick={() => void run()}>
+                    <RefreshCw size={13} /> Retry
                   </button>
                 )}
-                {formats.map((f) => {
-                  const selected = f.id === format && !(inputMode === "content" && autoFormat);
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => { setFormat(f.id); setAutoFormat(false); }}
-                      title={f.description}
-                      style={{
-                        padding: "7px 12px", borderRadius: 8, fontSize: 12.5, fontWeight: 600,
-                        cursor: "pointer", fontFamily: "var(--font-ui)",
-                        border: `1px solid ${selected ? "var(--accent)" : "var(--border)"}`,
-                        background: selected ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--surface-0)",
-                        color: selected ? "var(--accent)" : "var(--text-1)",
-                      }}
-                    >
-                      {f.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <p style={{ fontSize: 11.5, color: "var(--text-2)", lineHeight: 1.5, margin: "0 2px 6px", minHeight: 16 }}>
-                {inputMode === "content" && autoFormat
-                  ? "Picked automatically once generation starts, based on how long your content is."
-                  : activeFormat?.description || "\u00a0"}
-              </p>
-              {!(inputMode === "content" && autoFormat) && activeFormat?.profile_summary && (
-                <p style={{ fontSize: 11, color: "var(--text-2)", lineHeight: 1.5, margin: "0 2px 16px",
-                  fontFamily: "var(--font-mono)", opacity: 0.85 }}>
-                  voice: {activeFormat.profile_summary.voice} \u00b7 motion: {activeFormat.profile_summary.motion} \u00b7 media: {activeFormat.profile_summary.media}
-                </p>
-              )}
-
-              {/* Media mode */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Media
-              </label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
-                {MEDIA_MODES.map((m) => {
-                  const selected = m.id === mediaMode;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => setMediaMode(m.id)}
-                      style={{
-                        padding: "6px 11px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                        cursor: "pointer", fontFamily: "var(--font-ui)",
-                        border: `1px solid ${selected ? "var(--accent)" : "var(--border)"}`,
-                        background: selected ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--surface-0)",
-                        color: selected ? "var(--accent)" : "var(--text-1)",
-                      }}
-                    >
-                      {m.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Orientation */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Orientation
-              </label>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 16 }}>
-                <button
-                  type="button"
-                  onClick={() => setOrientation("")}
-                  style={{
-                    padding: "6px 11px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                    cursor: "pointer", fontFamily: "var(--font-ui)",
-                    border: `1px solid ${orientation === "" ? "var(--accent)" : "var(--border)"}`,
-                    background: orientation === "" ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--surface-0)",
-                    color: orientation === "" ? "var(--accent)" : "var(--text-1)",
-                  }}
-                >
-                  Format default
-                </button>
-                {ORIENTATIONS.map((o) => {
-                  const selected = o.id === orientation;
-                  return (
-                    <button
-                      key={o.id}
-                      type="button"
-                      onClick={() => setOrientation(o.id)}
-                      style={{
-                        padding: "6px 11px", borderRadius: 8, fontSize: 12, fontWeight: 600,
-                        cursor: "pointer", fontFamily: "var(--font-ui)",
-                        border: `1px solid ${selected ? "var(--accent)" : "var(--border)"}`,
-                        background: selected ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "var(--surface-0)",
-                        color: selected ? "var(--accent)" : "var(--text-1)",
-                      }}
-                    >
-                      {o.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Voice */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Voice
-              </label>
-              <div style={{ display: "flex", gap: 7, marginBottom: 16 }}>
-                <select
-                  value={voiceId}
-                  onChange={(e) => setVoiceId(e.target.value)}
-                  style={{ flex: 1, height: 34, padding: "0 10px", borderRadius: 8,
-                    border: "1px solid var(--border)", background: "var(--surface-0)",
-                    color: "var(--text-0)", fontSize: 12.5, fontFamily: "var(--font-ui)" }}
-                >
-                  <option value="">Automatic (genre decides)</option>
-                  {voiceGroups.map((g) => (
-                    <optgroup key={g.label} label={g.label}>
-                      {g.voices.map((v) => (
-                        <option key={v.id} value={v.id}>{v.label}</option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  title="Preview voice"
-                  onClick={() => void previewSelectedVoice()}
-                  disabled={!voiceId || previewingVoice}
-                  style={{ display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 34, height: 34, borderRadius: 8, border: "1px solid var(--border)",
-                    background: "var(--surface-0)", color: "var(--text-1)",
-                    cursor: !voiceId || previewingVoice ? "default" : "pointer",
-                    opacity: !voiceId || previewingVoice ? 0.4 : 1 }}
-                >
-                  {previewingVoice ? <Loader2 size={14} className="spin" /> : <Play size={14} />}
+                <button type="button" className="ais-icon-btn" onClick={() => setError("")} title="Dismiss" aria-label="Dismiss error">
+                  <X size={14} />
                 </button>
               </div>
+            </div>
+          )}
 
-              {/* Character presenter — optional animated host. */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Presenter <span style={{ opacity: 0.6, fontWeight: 400 }}>(optional)</span>
-              </label>
-              <div style={{ display: "flex", gap: 7, marginBottom: 16 }}>
-                <select
-                  value={presenter}
-                  onChange={(e) => setPresenter(e.target.value)}
-                  style={{ flex: 1, height: 34, padding: "0 10px", borderRadius: 8,
-                    border: "1px solid var(--border)", background: "var(--surface-0)",
-                    color: "var(--text-0)", fontSize: 12.5, fontFamily: "var(--font-ui)" }}
-                >
-                  {PRESENTERS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-                </select>
-                <select
-                  value={presenterMode}
-                  disabled={!presenter}
-                  onChange={(e) => setPresenterMode(e.target.value as "auto" | "host" | "minimal")}
-                  title="How much the presenter appears"
-                  style={{ width: 150, height: 34, padding: "0 10px", borderRadius: 8,
-                    border: "1px solid var(--border)", background: "var(--surface-0)", opacity: presenter ? 1 : 0.5,
-                    color: "var(--text-0)", fontSize: 12.5, fontFamily: "var(--font-ui)" }}
-                >
-                  <option value="auto">Balanced</option>
-                  <option value="host">Character-led</option>
-                  <option value="minimal">Intro &amp; outro</option>
-                </select>
-              </div>
-
-              {/* Product photo — optional. Used for the poster (reveal/CTA)
-                  beats instead of a stock search; harmless to leave empty
-                  for formats that don't use poster_card at all. */}
-              <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                Product photo <span style={{ opacity: 0.6, fontWeight: 400 }}>(optional)</span>
-              </label>
-              {productImageDataUrl ? (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-                  <img src={productImageDataUrl} alt="" style={{ width: 42, height: 42, borderRadius: 8,
-                    objectFit: "cover", border: "1px solid var(--border)", flexShrink: 0 }} />
-                  <span style={{ fontSize: 12.5, color: "var(--text-0)", overflow: "hidden", textOverflow: "ellipsis",
-                    whiteSpace: "nowrap", flex: 1 }}>
-                    {productImageName}
-                  </span>
-                  <button type="button" onClick={clearProductImage} title="Remove photo"
-                    style={{ display: "flex", background: "transparent", border: "none", color: "var(--text-2)", cursor: "pointer", padding: 2 }}>
-                    <X size={14} />
-                  </button>
-                </div>
-              ) : (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-                  <button type="button" onClick={() => productImageInputRef.current?.click()} className="btn btn-outline" style={{ gap: 6, fontSize: 12 }}>
-                    <Upload size={13} /> Upload a product photo
-                  </button>
-                  <span style={{ fontSize: 11, color: "var(--text-2)" }}>Used for the reveal/CTA beats instead of stock photos</span>
-                  <input
-                    ref={productImageInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleProductImageChosen(f); }}
-                    style={{ display: "none" }}
-                  />
-                </div>
-              )}
-              {productImageError && (
-                <p style={{ fontSize: 11.5, color: "var(--danger, #f0654a)", margin: "-10px 2px 16px" }}>{productImageError}</p>
-              )}
-
-              {inputMode === "topic" ? (
-                <>
-                  {/* Topic */}
-                  <label style={{ fontSize: 12, color: "var(--text-2)", display: "block", marginBottom: 7 }}>
-                    What should the video be about?
-                  </label>
-                  <input
-                    ref={inputRef}
-                    value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") void run(); }}
-                    placeholder="e.g. why linux beats windows for developers"
-                    style={{ width: "100%", height: 42, padding: "0 12px", boxSizing: "border-box",
-                      borderRadius: 8, border: "1px solid var(--border-strong, var(--border))",
-                      background: "var(--surface-0)", color: "var(--text-0)", fontSize: 14, fontFamily: "var(--font-ui)" }}
-                  />
-                  <p style={{ fontSize: 11.5, color: "var(--text-2)", lineHeight: 1.5, margin: "10px 2px 0" }}>
-                    Writes a script in the chosen format, generates the voiceover, fetches matching visuals,
-                    then shows a preview here before importing. Takes up to a couple of minutes.
-                  </p>
-                </>
-              ) : (
-                <>
-                  {/* Existing content: paste text, or upload a file */}
-                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 7 }}>
-                    <label style={{ fontSize: 12, color: "var(--text-2)" }}>
-                      Paste an article, blog post, or your own script
-                    </label>
-                    <select
-                      value={sourceKind}
-                      onChange={(e) => setSourceKind(e.target.value as SourceKind)}
-                      disabled={!!sourcePdfBase64}
-                      title="How to read the pasted/uploaded text"
-                      style={{ height: 24, padding: "0 6px", borderRadius: 6, fontSize: 11,
-                        border: "1px solid var(--border)", background: "var(--surface-0)",
-                        color: "var(--text-1)", fontFamily: "var(--font-ui)",
-                        opacity: sourcePdfBase64 ? 0.5 : 1 }}
-                    >
-                      <option value="plain_text">Article / blog</option>
-                      <option value="markdown">Markdown</option>
-                      <option value="script">My own script (line per beat)</option>
-                    </select>
+          {phase === "input" && (
+            <div className="ais-studio">
+              <div className="ais-main">
+                {/* Hero + mode switch */}
+                <div className="ais-hero">
+                  <div>
+                    <h2>
+                      {inputMode === "topic"
+                        ? <>Turn an idea into a <span>video</span></>
+                        : <>Bring your content. <span>Make it a video.</span></>}
+                    </h2>
+                    <p>
+                      {inputMode === "topic"
+                        ? "Describe it. The AI writes the script, voices it and finds the visuals."
+                        : "Paste or upload what you've written. The AI restructures it into a paced video script."}
+                    </p>
                   </div>
+                  <div className="ais-modes" role="tablist" aria-label="Source" data-mode={inputMode}>
+                    <span className="ais-modes__pill" aria-hidden />
+                    {([
+                      { id: "topic" as const, label: "Topic", icon: Wand2 },
+                      { id: "content" as const, label: "Your own content", icon: FileText },
+                    ]).map(({ id, label, icon: Icon }) => (
+                      <button key={id} type="button" role="tab" aria-selected={inputMode === id}
+                        onClick={() => setInputMode(id)}>
+                        <Icon size={14} /> {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-                  {sourcePdfBase64 ? (
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, height: 42, padding: "0 12px",
-                      borderRadius: 8, border: "1px solid var(--border-strong, var(--border))", background: "var(--surface-0)" }}>
-                      <FileText size={15} style={{ color: "var(--accent)", flexShrink: 0 }} />
-                      <span style={{ fontSize: 13, color: "var(--text-0)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>
-                        {sourceFileName}
+                {/* Composer */}
+                {inputMode === "topic" ? (
+                  <div key="topic" className="ais-composer ais-composer--topic ais-fade">
+                    <div className="ais-composer__inner">
+                      <label className="ais-composer__head" htmlFor="ais-topic">
+                        <Sparkles size={13} /> Your idea
+                      </label>
+                      <textarea
+                        id="ais-topic"
+                        ref={inputRef}
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void run(); } }}
+                        placeholder="Describe the video you want: a question, a story, a product, an argument… e.g. why the QWERTY keyboard was designed to slow typists down"
+                        rows={4}
+                      />
+                      <div className="ais-composer__foot">
+                        {!topic.trim() ? (
+                          <div className="ais-examples">
+                            <span className="ais-examples__label">Try:</span>
+                            {EXAMPLE_TOPICS.map((ex) => (
+                              <button key={ex} type="button" className="ais-chip" onClick={() => { setTopic(ex); inputRef.current?.focus(); }}>
+                                {ex}
+                              </button>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="ais-hint"><CornerDownLeft size={11} style={{ verticalAlign: -1 }} /> Enter to generate · Shift+Enter for a new line</span>
+                        )}
+                        <span className="ais-composer__meta">{topic.length} chars</span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div key="content" className="ais-fade" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    <div
+                      className="ais-composer ais-composer--content"
+                      data-drag={sourceDrag}
+                      onDragOver={(e) => { e.preventDefault(); setSourceDrag(true); }}
+                      onDragLeave={() => setSourceDrag(false)}
+                      onDrop={(e) => {
+                        e.preventDefault(); setSourceDrag(false);
+                        const f = e.dataTransfer.files?.[0]; if (f) void handleFileChosen(f);
+                      }}
+                    >
+                      <div className="ais-composer__inner">
+                        <div className="ais-composer__head">
+                          <FileText size={13} /> Source content
+                        </div>
+                        {sourcePdfBase64 ? (
+                          <div className="ais-file">
+                            <div className="ais-file__icon"><FileText size={18} /></div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div className="ais-file__name">{sourceFileName}</div>
+                              <div className="ais-file__sub">PDF · text is extracted on the server when you generate</div>
+                            </div>
+                            <button type="button" className="ais-icon-btn" onClick={clearSourceFile} title="Remove file" aria-label="Remove file">
+                              <X size={15} />
+                            </button>
+                          </div>
+                        ) : (
+                          <textarea
+                            value={sourceText}
+                            onChange={(e) => { setSourceText(e.target.value); setSourceFileName(null); }}
+                            placeholder="Paste an article, blog post, notes or your own script. Or drop a .txt, .md or .pdf file here. The AI restructures it into beats; it doesn't read it out verbatim."
+                            rows={10}
+                            aria-label="Source content"
+                          />
+                        )}
+                        <div className="ais-composer__foot">
+                          <div className="ais-examples" role="group" aria-label="How to read the text">
+                            {SOURCE_KINDS.map((k) => (
+                              <button key={k.id} type="button" className="ais-chip" aria-pressed={sourceKind === k.id}
+                                disabled={!!sourcePdfBase64} title={k.title} onClick={() => setSourceKind(k.id)}>
+                                {k.label}
+                              </button>
+                            ))}
+                          </div>
+                          <span className="ais-composer__meta">
+                            {sourcePdfBase64 ? "PDF attached" : `${sourceWords} words${sourceFileName ? ` · ${sourceFileName}` : ""}`}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button" className="ais-drop" onClick={() => fileInputRef.current?.click()}>
+                      <span className="ais-drop__icon"><UploadCloud size={18} /></span>
+                      <span>
+                        <span className="ais-drop__title" style={{ display: "block" }}>
+                          {sourcePdfBase64 || sourceFileName ? "Replace file" : "Upload a file instead"}
+                        </span>
+                        <span className="ais-drop__sub" style={{ display: "block" }}>.txt · .md · .pdf, or drag it onto the box above</span>
                       </span>
-                      <button type="button" onClick={clearSourceFile} title="Remove file"
-                        style={{ display: "flex", background: "transparent", border: "none", color: "var(--text-2)", cursor: "pointer", padding: 2 }}>
+                    </button>
+                    <input ref={fileInputRef} type="file" accept=".txt,.md,.markdown,.pdf" style={{ display: "none" }}
+                      onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFileChosen(f); }} />
+                    {sourceFileError && <p className="ais-field-error">{sourceFileError}</p>}
+                  </div>
+                )}
+
+                {/* Format gallery */}
+                <section aria-labelledby="ais-format-title">
+                  <h3 className="ais-section-title" id="ais-format-title">
+                    Video format <small>{formats.length} styles</small>
+                  </h3>
+                  <div className="ais-formats">
+                    {inputMode === "content" && (
+                      <button type="button" className="ais-format" aria-pressed={autoFormat}
+                        onClick={() => setAutoFormat(true)}
+                        title="Let the server pick a format from how long your content is">
+                        {autoFormat && <span className="ais-format__check"><Check size={11} strokeWidth={3} /></span>}
+                        <span className="ais-format__icon"><Wand2 size={16} /></span>
+                        <span className="ais-format__label">Auto</span>
+                        <span className="ais-format__desc">Picked when generation starts, based on how long your content is.</span>
+                      </button>
+                    )}
+                    {formats.map((f) => {
+                      const selected = f.id === format && !(inputMode === "content" && autoFormat);
+                      const look = FORMAT_LOOK[f.id] ?? DEFAULT_LOOK;
+                      const Icon = look.icon;
+                      return (
+                        <button key={f.id} type="button" className="ais-format" aria-pressed={selected}
+                          style={{ "--hue": look.hue } as React.CSSProperties}
+                          onClick={() => { setFormat(f.id); setAutoFormat(false); }}
+                          title={f.description}>
+                          {selected && <span className="ais-format__check"><Check size={11} strokeWidth={3} /></span>}
+                          <span className="ais-format__icon"><Icon size={16} /></span>
+                          <span className="ais-format__label">{f.label}</span>
+                          <span className="ais-format__desc">{f.description}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {!(inputMode === "content" && autoFormat) && activeFormat?.profile_summary && (
+                    <p className="ais-format-profile">
+                      voice: {activeFormat.profile_summary.voice} · motion: {activeFormat.profile_summary.motion} · media: {activeFormat.profile_summary.media}
+                    </p>
+                  )}
+                </section>
+              </div>
+
+              {/* Direction rail */}
+              <aside className="ais-rail" aria-label="Direction">
+                <h3 className="ais-rail__title">Direction</h3>
+
+                <div>
+                  <div className="ais-field__label">Media</div>
+                  <div className="ais-tiles ais-tiles--4" role="group" aria-label="Media">
+                    {MEDIA_MODES.map((m) => {
+                      const Icon = MEDIA_ICONS[m.id];
+                      return (
+                        <button key={m.id} type="button" className="ais-tile" aria-pressed={mediaMode === m.id}
+                          onClick={() => setMediaMode(m.id)}>
+                          <Icon size={16} /> {m.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="ais-field__label">Orientation</div>
+                  <div className="ais-tiles ais-tiles--4" role="group" aria-label="Orientation">
+                    {([{ id: "" as const, label: "Default" }, ...ORIENTATIONS]).map((o) => (
+                      <button key={o.id || "default"} type="button" className="ais-tile" aria-pressed={orientation === o.id}
+                        title={o.id ? undefined : "Use the format's own orientation"}
+                        onClick={() => setOrientation(o.id)}>
+                        <span className={`ais-aspect ais-aspect--${o.id || "default"}`} /> {o.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="ais-field__label" htmlFor="ais-voice">Voice <small>{voices.length ? `${voices.length} voices` : ""}</small></label>
+                  <div className="ais-select-row">
+                    <select id="ais-voice" className="ais-select" value={voiceId} onChange={(e) => setVoiceId(e.target.value)}>
+                      <option value="">Automatic (genre decides)</option>
+                      {voiceGroups.map((g) => (
+                        <optgroup key={g.label} label={g.label}>
+                          {g.voices.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
+                        </optgroup>
+                      ))}
+                    </select>
+                    <button type="button" className="ais-play" title={voiceId ? "Preview voice" : "Pick a voice to preview it"}
+                      aria-label="Preview voice" onClick={() => void previewSelectedVoice()} disabled={!voiceId || previewingVoice}>
+                      {previewingVoice ? <Loader2 size={15} className="spin" /> : <Play size={15} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="ais-field__label">Presenter <small>optional</small></div>
+                  <div className="ais-presenters" role="group" aria-label="Presenter">
+                    {PRESENTERS.map((p) => (
+                      <button key={p.id || "none"} type="button" className="ais-avatar" aria-pressed={presenter === p.id}
+                        onClick={() => setPresenter(p.id)}>
+                        <span className="ais-avatar__face">{p.id ? p.label[0] : <UserRound size={16} style={{ opacity: 0.5 }} />}</span>
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="ais-segment" role="group" aria-label="How much the presenter appears"
+                    title={presenter ? "How much the presenter appears" : "Pick a presenter first"}>
+                    {PRESENTER_MODES.map((m) => (
+                      <button key={m.id} type="button" aria-pressed={presenterMode === m.id} disabled={!presenter}
+                        onClick={() => setPresenterMode(m.id)}>
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="ais-field__label">Product photo <small>optional</small></div>
+                  {productImageDataUrl ? (
+                    <div className="ais-photo">
+                      <img src={productImageDataUrl} alt="" />
+                      <span>{productImageName}</span>
+                      <button type="button" className="ais-icon-btn" onClick={clearProductImage} title="Remove photo" aria-label="Remove photo">
                         <X size={14} />
                       </button>
                     </div>
                   ) : (
-                    <textarea
-                      value={sourceText}
-                      onChange={(e) => { setSourceText(e.target.value); setSourceFileName(null); }}
-                      placeholder="Paste the full text here — the AI restructures it into beats, it doesn't just read it verbatim…"
-                      rows={6}
-                      style={{ width: "100%", padding: "10px 12px", boxSizing: "border-box", resize: "vertical",
-                        borderRadius: 8, border: "1px solid var(--border-strong, var(--border))",
-                        background: "var(--surface-0)", color: "var(--text-0)", fontSize: 13, lineHeight: 1.5,
-                        fontFamily: "var(--font-ui)" }}
-                    />
-                  )}
-
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="btn btn-outline"
-                      style={{ gap: 6, fontSize: 12 }}
-                    >
-                      <Upload size={13} /> {sourcePdfBase64 || sourceFileName ? "Replace file" : "Upload a file instead"}
+                    <button type="button" className="ais-drop" data-drag={photoDrag}
+                      onClick={() => productImageInputRef.current?.click()}
+                      onDragOver={(e) => { e.preventDefault(); setPhotoDrag(true); }}
+                      onDragLeave={() => setPhotoDrag(false)}
+                      onDrop={(e) => {
+                        e.preventDefault(); setPhotoDrag(false);
+                        const f = e.dataTransfer.files?.[0]; if (f) handleProductImageChosen(f);
+                      }}>
+                      <span className="ais-drop__icon"><ImageIcon size={17} /></span>
+                      <span>
+                        <span className="ais-drop__title" style={{ display: "block" }}>Upload or drop an image</span>
+                        <span className="ais-drop__sub" style={{ display: "block" }}>Used for the reveal/CTA beats instead of stock photos</span>
+                      </span>
                     </button>
-                    <span style={{ fontSize: 11, color: "var(--text-2)" }}>.txt · .md · .pdf</span>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".txt,.md,.markdown,.pdf"
-                      onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFileChosen(f); }}
-                      style={{ display: "none" }}
-                    />
-                  </div>
-                  {sourceFileError && (
-                    <p style={{ fontSize: 11.5, color: "var(--danger, #f0654a)", margin: "8px 2px 0" }}>{sourceFileError}</p>
                   )}
-                  <p style={{ fontSize: 11.5, color: "var(--text-2)", lineHeight: 1.5, margin: "10px 2px 0" }}>
-                    Restructures your content into a video script (same meaning, video-ready pacing),
-                    then generates voiceover + visuals same as the Topic mode.
-                  </p>
-                </>
-              )}
-            </>
+                  <input ref={productImageInputRef} type="file" accept="image/*" style={{ display: "none" }}
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) handleProductImageChosen(f); }} />
+                  {productImageError && <p className="ais-field-error">{productImageError}</p>}
+                </div>
+              </aside>
+            </div>
           )}
 
           {phase === "running" && progress && (
-            <div style={{ padding: "6px 2px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 4 }}>
-                <Loader2 size={16} className="spin" style={{ color: "var(--accent)" }} />
-                <span style={{ fontSize: 13.5, fontWeight: 600 }}>{progress.label}</span>
-                <span style={{ flex: 1 }} />
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--text-2)" }}>
-                  {progress.step}/{progress.total_steps} · {pct}%
-                </span>
+            <div className="ais-running" role="status" aria-live="polite">
+              <div className="ais-orb" aria-hidden />
+              <div className="ais-running__label">{progress.label}</div>
+              <div className="ais-running__detail">{progress.detail || " "}</div>
+              <div className="ais-running__topic">
+                {inputMode === "topic" ? `“${topic.trim()}”` : sourceFileName || `${sourceWords} words of your content`}
               </div>
-              <div style={{ fontSize: 11, color: "var(--text-2)", minHeight: 14, marginBottom: 10, fontFamily: "var(--font-mono)" }}>
-                {progress.detail || "\u00a0"}
-              </div>
-              <div style={{ height: 8, borderRadius: 4, background: "var(--surface-0)", overflow: "hidden" }}>
-                <div style={{ height: "100%", width: `${pct}%`, borderRadius: 4,
-                  background: "linear-gradient(90deg, var(--accent), var(--accent-strong, var(--accent)))",
-                  transition: "width 300ms ease" }} />
+              <div className="ais-progress" aria-hidden><div style={{ width: `${pct}%` }} /></div>
+              <div className="ais-steps">
+                <span>step {progress.step}/{progress.total_steps}</span>
+                <span>{pct}%</span>
               </div>
             </div>
           )}
@@ -975,13 +983,6 @@ function AISceneModalInner() {
             </div>
           )}
 
-          {error && (
-            <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 8,
-              background: "rgba(240,101,74,0.08)", border: "1px solid rgba(240,101,74,0.3)",
-              color: "var(--text-1)", fontSize: 12, lineHeight: 1.5 }}>
-              {error}
-            </div>
-          )}
         </div>
         </div>
 
@@ -999,18 +1000,21 @@ function AISceneModalInner() {
               </button>
             </>
           ) : (
-            <>
+            <div className="ais-actionbar">
+              <div className="ais-summary" aria-label="Current settings">
+                <span><Clapperboard size={12} /> {inputMode === "content" && autoFormat ? "Auto format" : activeFormat?.label}</span>
+                <span>{MEDIA_MODES.find((m) => m.id === mediaMode)?.label} media</span>
+                <span>{orientation ? ORIENTATIONS.find((o) => o.id === orientation)?.label : "Format orientation"}</span>
+                {presenter && <span><UserRound size={12} /> {PRESENTERS.find((p) => p.id === presenter)?.label}</span>}
+              </div>
+              {!canGenerate && (
+                <span className="ais-hint">{inputMode === "topic" ? "Describe your idea to start" : "Add some content to start"}</span>
+              )}
               <button type="button" onClick={close} className="btn btn-outline">Close</button>
-              <button
-                type="button"
-                onClick={() => void run()}
-                disabled={inputMode === "topic" ? !topic.trim() : !hasContent}
-                className="btn btn-primary"
-                style={{ gap: 6 }}
-              >
-                <Sparkles size={14} /> Generate
+              <button type="button" className="ais-generate" onClick={() => void run()} disabled={!canGenerate}>
+                <Sparkles size={15} /> Generate video
               </button>
-            </>
+            </div>
           )}
         </div>
       </div>
